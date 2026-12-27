@@ -9,7 +9,12 @@
   function line(p, shut) { return "M" + p.map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join("L") + (shut ? "Z" : ""); }
   function path(c, d, color, w, g, more) { var a = { d: d, fill: "none", stroke: color, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }; for (var k in more) a[k] = more[k]; return c.el("path", a, g); }
   function note(c, x, y, str, color, size, anchor, g) { return c.text(x, y, str, { fill: color || FG, "font-size": F(size || 16), "text-anchor": anchor || "middle", stroke: INK, "stroke-width": 5, "paint-order": "stroke", "stroke-linejoin": "round" }, g); }
-  function big(c, x, y, str, color, size, anchor, g) { return c.text(x, y, str, { fill: color || FG, "font-size": F(size || 24), "font-weight": 600, "text-anchor": anchor || "start" }, g); }
+  function low(n, str) { // "C_p" with the p set as a real subscript
+    if (n.lowText === str) return n; n.lowText = str; n.textContent = "";
+    str.split(/_(\w)/).forEach(function (w, i) { if (!w) return; var t = document.createElementNS("http://www.w3.org/2000/svg", "tspan"); t.textContent = w; if (i % 2) { t.setAttribute("font-size", "70%"); t.setAttribute("dy", "0.3em"); } else if (i) t.setAttribute("dy", "-0.21em"); n.appendChild(t); }); return n;
+  }
+  function same(n) { return n; }
+  function big(c, x, y, str, color, size, anchor, g) { return (/_\w/.test(str) ? low : same)(c.text(x, y, str, { fill: color || FG, "font-size": F(size || 24), "font-weight": 600, "text-anchor": anchor || "start" }, g), str); }
   function part(c, at) { var g = c.soft(c.el("g", {}), "opacity .45s"); g.style.opacity = 0; (c.data.parts = c.data.parts || []).push([at, g]); return g; }
   function showParts(c, p) { (c.data.parts || []).forEach(function (q) { q[1].style.opacity = p >= q[0] ? 1 : 0; }); }
   function loop(p) { // a closed shape as 141 evenly spaced points, so any shape can turn into any other
@@ -111,7 +116,7 @@
     var S = { X: function (v) { return b[0] + (v - xr[0]) / (xr[1] - xr[0]) * b[2]; }, Y: function (v) { return b[1] + b[3] - (v - yr[0]) / (yr[1] - yr[0]) * b[3]; } };
     xt.forEach(function (v) { path(c, "M" + S.X(v) + "," + b[1] + "v" + b[3], EDGE, 1, g); c.text(S.X(v), b[1] + b[3] + F(18), num(v, dx || 0), { fill: DIM, "font-size": F(13), "text-anchor": "middle" }, g); });
     yt.forEach(function (v) { path(c, "M" + b[0] + "," + S.Y(v) + "h" + b[2], v === 0 ? WALL : EDGE, v === 0 ? 1.6 : 1, g); c.text(b[0] - 9, S.Y(v) + 5, num(v, dy || 0), { fill: DIM, "font-size": F(13), "text-anchor": "end" }, g); });
-    if (xl) c.text(b[0] + b[2], b[1] + b[3] + F(18) + F(17), xl, { fill: DIM, "font-size": F(13), "text-anchor": "end" }, g); if (yl) c.text(b[0] - 6, b[1] - 11, yl, { fill: FG, "font-size": F(14) }, g);
+    if (xl) c.text(b[0] + b[2], b[1] + b[3] + F(18) + F(17), xl, { fill: DIM, "font-size": F(13), "text-anchor": "end" }, g); if (yl) low(c.text(b[0] - 6, b[1] - 11, yl, { fill: FG, "font-size": F(14) }, g), yl);
     return S;
   }
   // Air as drifting dots. Each lane bends around the body at (bx, by); a blunt body leaves a churning wake.
@@ -219,7 +224,7 @@
         // The drawing moves smoothly; the numbers shown are always real readings.
         var d = c.data, S = d.S, r = at(d.k, d.u), o = d.o, col = TIPS[d.k].color, n = Math.floor(d.u + 1e-6) + 1, p = this.pts(S, d.k, 3, n); o.a = r[0]; d.foil.setAttribute("d", line(foilPts(o), 1)); p.push([S.X(r[0]), S.Y(r[3])]);
         d.curve.setAttribute("d", line(p)); d.curve.setAttribute("stroke", col); d.ghost.setAttribute("d", line(this.pts(S, d.k, 3))); set(d.dot, { cx: S.X(r[0]), cy: S.Y(r[3]), fill: col }); var k = 25, y = o.cy, L = r[1] * k, D = r[2] * k; aim(d.L, o.cx, y, o.cx, y - L); aim(d.D, o.cx + 4, y, o.cx + 4 + D, y); set(d.lt, { x: o.cx - 14, y: y - L * 0.75, opacity: Math.abs(L) > 14 ? 1 : 0 }); set(d.dt, { x: o.cx + 16 + D, y: y - 12, opacity: D > 11 ? 1 : 0 });
-        var peak = d.k === "plate" ? 22 : 21, m = TIPS[d.k].rows[Math.round(d.u)]; d.bend = overWing(o, r[3], U.clamp(d.u - peak)); d.t[0].textContent = num(m[0], 1) + "°"; d.t[1].textContent = "lift " + num(m[1], 2) + NB + "N"; d.t[2].textContent = "drag " + num(m[2], 2) + NB + "N"; d.t[3].textContent = "C_L " + num(m[3], 2); d.t[3].setAttribute("fill", col); d.box.querySelector(".v").textContent = num(m[0], 1) + "°"; d.box.querySelector("input").value = d.u;
+        var peak = d.k === "plate" ? 22 : 21, m = TIPS[d.k].rows[Math.round(d.u)]; d.bend = overWing(o, r[3], U.clamp(d.u - peak)); d.t[0].textContent = num(m[0], 1) + "°"; d.t[1].textContent = "lift " + num(m[1], 2) + NB + "N"; d.t[2].textContent = "drag " + num(m[2], 2) + NB + "N"; low(d.t[3], "C_L " + num(m[3], 2)); d.t[3].setAttribute("fill", col); d.box.querySelector(".v").textContent = num(m[0], 1) + "°"; d.box.querySelector("input").value = d.u;
       },
       update: function (c, p) { if (!c.data.mine) c.data.u = 21 * ease(sg(p, 0.08, 0.9)); this.draw(c); },
       tick: function (c, t) { blow(c, t, [[c.data.f, 200, c.data.bend]]); }
@@ -285,9 +290,9 @@
         onSeg(panel(c, seg("Angle of the wing", [["0", "0°"], ["1", "8°"], ["2", "12°"], ["3", "16°"]])), function (v) { d.mine = true; d.go = +v; if (still()) { d.q = d.go; self.draw(c); } }); c.caption("Arrows out are suction, arrows in are pressure. Drawn the way I logged the taps, with the two sides swapped");
       },
       draw: function (c) {
-        var d = c.data, i = Math.min(2, Math.floor(d.q)), f = d.q - i, o = d.o, S = d.S, low = Math.min.apply(0, CP[Math.round(d.q)].lo); o.a = mix(ANG[i], ANG[i + 1], f); d.foil.setAttribute("d", line(foilPts(o), 1));
+        var d = c.data, i = Math.min(2, Math.floor(d.q)), f = d.q - i, o = d.o, S = d.S, least = Math.min.apply(0, CP[Math.round(d.q)].lo); o.a = mix(ANG[i], ANG[i + 1], f); d.foil.setAttribute("d", line(foilPts(o), 1));
         ["up", "lo"].forEach(function (s) { d.l[s].setAttribute("d", line(X[s].map(function (x, j) { var v = mix(CP[i][s][j], CP[i + 1][s][j], f), k = skin(o, x, s), L = Math.abs(v) * 27; set(d.dt[s][j], { cx: k.x, cy: k.y }); if (v < 0) aim(d.a[s][j], k.x, k.y, k.x + k.nx * L, k.y + k.ny * L); else aim(d.a[s][j], k.x + k.nx * (L + 5), k.y + k.ny * (L + 5), k.x + k.nx * 5, k.y + k.ny * 5); set(d.pt[s][j], { cx: S.X(x), cy: S.Y(v) }); return [S.X(x), S.Y(v)]; }))); });
-        d.t[0].textContent = Math.round(o.a) + "°"; d.t[2].textContent = Math.abs(d.q - Math.round(d.q)) < 0.01 ? "C_p " + num(low, 2) : ""; press(d.box, d.box.querySelector('[data-v="' + Math.round(d.q) + '"]'));
+        d.t[0].textContent = Math.round(o.a) + "°"; low(d.t[2], Math.abs(d.q - Math.round(d.q)) < 0.01 ? "C_p " + num(least, 2) : ""); press(d.box, d.box.querySelector('[data-v="' + Math.round(d.q) + '"]'));
       },
       update: function (c, p) { if (!c.data.mine) c.data.q = ease(sg(p, 0.1, 0.24)) + ease(sg(p, 0.34, 0.48)) + ease(sg(p, 0.58, 0.72)); this.draw(c); },
       tick: function (c) { var d = c.data; if (d.mine && d.go !== undefined && Math.abs(d.go - d.q) > 0.002) { d.q += (d.go - d.q) * 0.12; if (Math.abs(d.go - d.q) < 0.005) d.q = d.go; this.draw(c); } }
