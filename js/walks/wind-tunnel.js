@@ -1,5 +1,5 @@
 // Wind tunnel walkthrough. The tunnel, the models and the airflow are drawn as illustrations; every number
-// (drag, lift and pressure coefficients, forces) comes from my three lab reports.
+// (drag, lift and pressure coefficients, forces) comes from the five lab reports.
 (function () {
   var U = Walk.u, sg = U.seg, mix = U.mix, ease = U.ease, set = U.set, still = U.still;
   var BLUE = "#76c3ef", YELLOW = "#ecd77a", RED = "#ff7a9a", GREEN = "#62d2b0", PURPLE = "#b8a4f4",
@@ -65,6 +65,18 @@
     { up: [0.084, 0.546, 0.840, 0.756, 0.462, 0.252, 0.000, 0.168, 0.042, 0.168], lo: [-4.202, -3.277, -1.765, -1.597, -0.966, -0.546, -0.252, -0.252, -0.126, -0.084] },
     { up: [1.050, 0.798, 0.798, 0.588, 0.336, 0.126, 0.000, -0.042, -0.210, -0.168], lo: [-0.588, -0.714, -0.588, -0.630, -0.630, -0.420, -0.588, -0.714, -0.672, -0.630] }];
 
+  // Aero Lab 3, at 20 m/s: the angle and the lift (N) of each model airplane, straight from the balance.
+  var PLANES = {
+    low: { color: BLUE, a: [-5.2, -4.1, -2.8, -1.9, -1.1, -0.2, 1.0, 2.0, 3.1, 4.0, 4.9, 6.0, 6.9, 7.9, 9.0, 9.9, 11.0, 12.0, 12.9, 13.9, 14.9, 15.9, 17.1, 18.0, 19.1, 20.0], L: [-1.78, -0.98, -1.12, -0.74, -0.44, -0.05, 0.34, 0.63, 0.89, 1.11, 1.37, 1.64, 1.86, 2.12, 2.39, 2.59, 2.70, 2.85, 2.96, 3.14, 2.89, 2.81, 2.56, 2.47, 2.44, 2.43] },
+    high: { color: YELLOW, a: [-5.1, -3.9, -2.9, -1.9, -0.9, 0.0, 1.0, 1.9, 2.9, 4.0, 5.0, 5.9, 6.9, 7.9, 9.1, 10.1, 11.1, 12.0, 13.0, 13.9, 15.0, 16.0, 17.1, 18.1, 19.0, 20.0], L: [-1.87, -1.66, -1.54, -1.34, -1.07, -0.81, -0.54, -0.20, 0.23, 0.56, 0.83, 1.07, 1.33, 1.52, 1.86, 2.08, 2.33, 2.57, 2.76, 2.98, 3.21, 3.41, 3.58, 3.74, 3.18, 3.18] }
+  };
+
+  // Aero Lab 4, at 33 m/s, every degree from -5 to 15: lift coefficient and drag (N) with the flap at each angle.
+  var FLAP = [
+    { f: 0, color: GREEN, cl: [-0.07, -0.06, 0.09, 0.10, 0.13, 0.28, 0.29, 0.40, 0.46, 0.47, 0.39, 0.40, 0.47, 0.40, 0.34, 0.39, 0.35, 0.35, 0.46, 0.47, 0.46], D: [-2.08, -3.11, -3.54, -3.62, -3.89, -4.58, -4.48, -3.79, -3.41, -3.43, -3.97, -3.74, -3.63, -4.03, -3.98, -3.34, -3.13, -2.59, -2.23, -2.05, -1.96] },
+    { f: 22.5, color: PURPLE, cl: [0.35, 0.45, 0.52, 0.63, 0.73, 0.86, 0.98, 1.06, 1.13, 1.21, 1.29, 1.39, 1.45, 1.51, 1.58, 1.14, 1.73, 1.81, 1.89, 1.94, 2.00], D: [1.98, 1.70, 1.86, 1.89, 2.28, 2.35, 2.61, 2.71, 2.94, 2.87, 2.95, 3.54, 3.70, 3.46, 4.49, 1.92, 5.15, 5.83, 6.29, 6.78, 7.71] },
+    { f: 45, color: RED, cl: [0.86, 0.96, 1.06, 1.14, 1.27, 1.48, 1.41, 1.77, 1.82, 2.37, 2.12, 2.41, 2.31, 2.21, 1.80, 2.51, 2.53, 2.46, 2.54, 2.43, 2.43], D: [6.29, 6.57, 6.64, 6.72, 6.92, 7.14, -13.90, -2.38, -4.50, -1.43, -2.61, -5.32, -2.69, -2.97, 6.39, 2.21, 5.49, 3.26, 4.09, 6.20, -0.01] }];
+
   // ---------- Drawing helpers ----------
   // A cambered airfoil (illustration only): upper and lower surface points at x/c.
   function foil(xc) {
@@ -75,6 +87,11 @@
   // Foil frame o = {cx, cy, chord, piv (x/c it turns about), a (degrees, nose up)}.
   function put(o, x, y) { var a = o.a * Math.PI / 180, lx = (x - o.piv) * o.chord, ly = y * o.chord; return [o.cx + lx * Math.cos(a) + ly * Math.sin(a), o.cy + lx * Math.sin(a) - ly * Math.cos(a)]; }
   function foilPts(o) { var up = [], lo = [], i; for (i = 0; i <= 40; i++) { var s = foil((1 - Math.cos(Math.PI * i / 40)) / 2); up.push(put(o, s.up[0], s.up[1])); lo.push(put(o, s.lo[0], s.lo[1])); } return up.reverse().concat(lo.slice(1)); }
+  function flapPts(o, deg) { // the same wing with the last 30% of it hinged down by deg degrees
+    var h = 0.7, up = [], lo = [], a = -deg * Math.PI / 180, y0 = (foil(h).up[1] + foil(h).lo[1]) / 2;
+    function turn(q) { if (q[0] <= h) return put(o, q[0], q[1]); var x = q[0] - h, y = q[1] - y0; return put(o, h + x * Math.cos(a) - y * Math.sin(a), y0 + x * Math.sin(a) + y * Math.cos(a)); }
+    for (var i = 0; i <= 60; i++) { var s = foil((1 - Math.cos(Math.PI * i / 60)) / 2); up.push(turn(s.up)); lo.push(turn(s.lo)); } return up.reverse().concat(lo.slice(1));
+  }
   function skin(o, xc, side) { // a surface point and the direction straight out of it
     var a = foil(Math.max(0.0005, xc - 0.002))[side], b = foil(xc + 0.002)[side], p = foil(xc)[side], tx = b[0] - a[0], ty = b[1] - a[1], L = Math.hypot(tx, ty), n = side === "up" ? [-ty / L, tx / L] : [ty / L, -tx / L], s = put(o, p[0], p[1]), e = put(o, p[0] + n[0], p[1] + n[1]), M = Math.hypot(e[0] - s[0], e[1] - s[1]);
     return { x: s[0], y: s[1], nx: (e[0] - s[0]) / M, ny: (e[1] - s[1]) / M };
@@ -117,6 +134,7 @@
   // The drawings that steps hand to each other.
   var ROOM = box(190, 170, 370, 190), SCALE = box(285, 412, 180, 44), CUBE = box(95, 190, 170, 170), RULE = box(330, 120, 420, 92);
   var PLATE = box(246, 114, 10, 104), DROP = drop(262, 424, 52);
+  var WINGS = { low: [[50, 286], [370, 286], [370, 300], [50, 300]], high: [[430, 200], [750, 200], [750, 214], [430, 214]] };
   var PLAN = { plate: [[110, 150], [240, 150], [240, 358], [110, 358]], raked: [[480, 150], [610, 150], [610, 431], [565, 431], [480, 358]] };
 
   Walk.define({
@@ -128,7 +146,7 @@
         c.el("rect", { x: 722, y: 140, width: 46, height: 250, rx: 8, fill: CARD, stroke: WALL, "stroke-width": 2 }, c.room); c.data.fan = path(c, "", DIM, 5, c.room); path(c, "M375,280 V412", WALL, 6, c.room);
         path(c, line(ROOM, 1), BLUE, 1.6, null, { "stroke-dasharray": "7 6" }); c.el("path", { d: line(foilPts(o), 1), fill: FG }); path(c, line(SCALE, 1), GREEN, 2, null, { fill: INK }); note(c, 375, 412 + 22 + F(5), "force balance", GREEN, 16);
         note(c, 375, 156, "test section", BLUE, 16); note(c, 36, 90, "air in", DIM, 16, "start"); note(c, 745, 128, "fan", DIM, 16);
-        var g = part(c, 0.12); ["the drag of two shapes", "the lift of a wing", "the pressure on its skin"].forEach(function (s, i) { var h = i ? part(c, 0.12 + 0.25 * i) : g, x = [130, 400, 670][i], col = [PURPLE, YELLOW, RED][i]; big(c, x, 522, "lab " + (i + 1), col, 19, "middle", h); s.split(i === 0 ? " of " : i === 1 ? " of " : " on ").forEach(function (w, j) { c.text(x, 522 + F(21) * (j + 1), j ? [" of ", " of ", " on "][i].trim() + " " + w : w, { fill: FG, "font-size": F(15), "text-anchor": "middle" }, h); }); });
+        [["the drag", "of two shapes", PURPLE], ["the lift", "of a wing", YELLOW], ["the pressure", "on its surface", RED], ["two model", "airplanes", GREEN], ["a wing", "with a flap", BLUE]].forEach(function (q, i) { var h = part(c, 0.1 + 0.15 * i), x = 84 + 158 * i; big(c, x, 522, "lab " + (i + 1), q[2], 19, "middle", h); [q[0], q[1]].forEach(function (w, j) { c.text(x, 522 + F(21) * (j + 1), w, { fill: FG, "font-size": F(15), "text-anchor": "middle" }, h); }); });
         c.caption("Illustration of the tunnel");
       },
       update: function (c, p) { showParts(c, p); },
@@ -286,6 +304,67 @@
         big(c, 410, 474, "C_L = " + MINUS + "0.66 " + MINUS + " 0.21 = " + MINUS + "0.87", YELLOW, ph ? 19 : 24, "middle", v); c.text(410, 474 + F(30), "lift = " + MINUS + "0.87 × 238 Pa × 0.045 m² = " + MINUS + "9.3 N", { "font-size": F(ph ? 15 : 19), "text-anchor": "middle" }, z); c.caption("The area between each curve and zero, added up tap by tap");
       },
       update: function (c, p) { var d = c.data, b = this.B, k = ease(sg(p, 0.08, 0.42)); showParts(c, p); d.clip.setAttribute("width", b[2] * k); d.bar.setAttribute("d", "M" + (b[0] + b[2] * k) + "," + b[1] + "v" + b[3]); d.bar.setAttribute("opacity", k > 0.01 && k < 0.99 ? 0.8 : 0); }
+    },
+
+    // ---------- 12 ----------
+    planes: {
+      enter: function (c) {
+        [[210, WINGS.low, BLUE, "Low wing", "the wing sits at the bottom"], [590, WINGS.high, YELLOW, "High wing", "the wing sits on top"]].forEach(function (q, i) {
+          var g = part(c, 0.06 + 0.24 * i), x = q[0]; path(c, "M" + x + ",176 V120", FG, 9, g); path(c, "M" + (x - 58) + ",186 H" + (x + 58), FG, 7, g); c.el("ellipse", { cx: x, cy: 250, rx: 40, ry: 52, fill: "#2a2621", stroke: FG, "stroke-width": 3 }, g); c.el("circle", { cx: x, cy: 250, r: 9, fill: FG }, g);
+          c.el("path", { d: line(q[1], 1), fill: q[2], "fill-opacity": 0.85, stroke: q[2], "stroke-width": 2 }); big(c, x, 432, q[3], q[2], 21, "middle", g); c.text(x, 432 + F(24), q[4], { fill: DIM, "font-size": F(15), "text-anchor": "middle" }, g);
+        });
+        var h = part(c, 0.58); [210, 590].forEach(function (x) { path(c, "M" + (x - 160) + ",350 H" + (x + 160) + " M" + (x - 160) + ",343 V357 M" + (x + 160) + ",343 V357", DIM, 1.6, h); note(c, x, 350 + F(22), "about 266 mm", DIM, 15, "middle", h); });
+        c.caption("Illustration of the two models, seen from the front");
+      },
+      update: function (c, p) { showParts(c, p); }
+    },
+
+    // ---------- 13 ----------
+    later: {
+      B: [90, 116, 640, 390],
+      pts: function (S, k) { var q = PLANES[k]; return q.a.map(function (a, i) { return [S.X(a), S.Y(q.L[i])]; }); },
+      enter: function (c) {
+        var self = this, d = c.data, S = d.S = chart(c, this.B, [-6, 21], [-2.2, 4.2], [-5, 0, 5, 10, 15, 20], [-2, -1, 0, 1, 2, 3, 4], "angle (°)", "lift (N)", 0, 0);
+        d.l = ["low", "high"].map(function (k) { var col = PLANES[k].color, p = self.pts(S, k); path(c, line(p), col, 1.6, null, { opacity: 0.3 }); return { p: p, l: path(c, "", col, 3.8), d: p.map(function (q) { return c.el("circle", { cx: q[0], cy: q[1], r: 4.4, fill: col, opacity: 0 }); }) }; });
+        note(c, S.X(5), S.Y(2.35), "low wing", BLUE, 17, "end"); note(c, S.X(6.2), S.Y(0.35), "high wing", YELLOW, 17, "start");
+        var g = part(c, 0.66), h = part(c, 0.8); note(c, S.X(16.2), S.Y(1.6), "low peaks at 3.14\u00a0N", BLUE, 16, "middle", g); path(c, "M" + S.X(13.9) + "," + (S.Y(3.14) + 10) + " L" + S.X(15) + "," + (S.Y(1.6) - F(18)), BLUE, 1.4, g, { opacity: 0.6 }); note(c, S.X(18.1) + 8, S.Y(3.74) - 16, "high peaks at 3.74\u00a0N", YELLOW, 16, "end", h);
+        c.caption("Our measurements at 20 m/s, straight from the balance");
+      },
+      update: function (c, p) {
+        var d = c.data, a = -5.3 + 25.4 * ease(sg(p, 0.06, 0.84)); showParts(c, p);
+        d.l.forEach(function (q, j) { var A = PLANES[j ? "high" : "low"].a, n = 0; while (n < A.length && A[n] <= a) n++; q.d.forEach(function (e, i) { e.setAttribute("opacity", i < n ? 1 : 0); }); var s = q.p.slice(0, n); if (n && n < A.length) { var f = (a - A[n - 1]) / (A[n] - A[n - 1]); s.push([mix(q.p[n - 1][0], q.p[n][0], f), mix(q.p[n - 1][1], q.p[n][1], f)]); } q.l.setAttribute("d", s.length > 1 ? line(s) : ""); });
+      }
+    },
+
+    // ---------- 14 ----------
+    flap: {
+      B: [90, 366, 440, 160],
+      pts: function (S, i) { return FLAP[i].cl.map(function (v, n) { return [S.X(n - 5), S.Y(v)]; }); },
+      enter: function (c) {
+        var self = this, d = c.data; d.o = { cx: 330, cy: 205, chord: 330, piv: 0.4, a: 6 }; d.q = 0; d.mine = false; path(c, "M40,92 H760 M40,318 H760", EDGE, 2, c.room); d.f = flow(c, 90, 122, 292, 40, 760); d.foil = c.el("path", { fill: "#2a2621", stroke: FG, "stroke-width": 2.6, "stroke-linejoin": "round" }); d.pin = c.el("circle", { r: 5, fill: YELLOW });
+        d.S = chart(c, this.B, [-5.6, 15.6], [-0.25, 2.75], [-5, 0, 5, 10, 15], [0, 1, 2], "angle (°)", "lift coefficient", 0, 0); d.l = FLAP.map(function (q, i) { return path(c, line(self.pts(d.S, i)), q.color, 3.4); });
+        d.t = big(c, 570, 392, "", FG, 26); d.r = FLAP.map(function (q, i) { return c.text(570, 392 + F(28) + i * F(25), num(q.f, i === 1 ? 1 : 0) + "°: peak " + num(Math.max.apply(0, q.cl), 2), { fill: q.color, "font-size": F(17), "font-weight": 600 }); });
+        onSeg(panel(c, seg("Flap", [["0", "0°"], ["1", "22.5°"], ["2", "45°"]])), function (v) { d.mine = true; d.go = +v; if (still()) { d.q = d.go; self.draw(c); } }); c.caption("Our measurements at 33 m/s. The wing and the air are illustrations");
+      },
+      draw: function (c) {
+        var d = c.data, n = Math.round(d.q), h = put(d.o, 0.7, 0.03); d.foil.setAttribute("d", line(flapPts(d.o, 22.5 * d.q), 1)); set(d.pin, { cx: h[0], cy: h[1] }); d.bend = overWing(d.o, 0.3 + 0.4 * d.q, 0); d.t.textContent = "flap " + num(FLAP[n].f, n === 1 ? 1 : 0) + "°";
+        d.l.forEach(function (e, i) { var k = U.clamp(d.q - i + 1); set(e, { opacity: i ? k : 1, "stroke-width": i === n ? 4.2 : 2.6 }); d.r[i].setAttribute("opacity", i ? k : 1); }); press(d.box, d.box.querySelector('[data-v="' + n + '"]'));
+      },
+      update: function (c, p) { if (!c.data.mine) c.data.q = ease(sg(p, 0.2, 0.42)) + ease(sg(p, 0.54, 0.76)); this.draw(c); },
+      tick: function (c, t) { var d = c.data; if (d.mine && d.go !== undefined && Math.abs(d.go - d.q) > 0.002) { d.q += (d.go - d.q) * 0.12; if (Math.abs(d.go - d.q) < 0.005) d.q = d.go; this.draw(c); } blow(c, t, [[d.f, 210, d.bend]]); }
+    },
+
+    // ---------- 15 ----------
+    wrong: {
+      B: [96, 116, 640, 390],
+      pts: function (S, i) { return FLAP[i].D.map(function (v, n) { return [S.X(n - 5), S.Y(v)]; }); },
+      enter: function (c) {
+        var self = this, d = c.data, b = this.B, S = d.S = chart(c, b, [-5.6, 15.6], [-15, 10], [-5, 0, 5, 10, 15], [-15, -10, -5, 0, 5, 10], "angle (°)", "drag (N)", 0, 0), g = part(c, 0.3), h = part(c, 0.55);
+        c.el("rect", { x: b[0], y: S.Y(0), width: b[2], height: S.Y(-15) - S.Y(0), fill: RED, "fill-opacity": 0.1 }, g); note(c, S.X(9.5), S.Y(-10.2), "drag can’t be", RED, 18, "middle", g); note(c, S.X(9.5), S.Y(-10.2) + F(23), "below zero", RED, 18, "middle", g);
+        d.l = FLAP.map(function (q, i) { return path(c, line(self.pts(S, i)), q.color, 3.4); }); note(c, S.X(-4.6), S.Y(8), "flap 45°", RED, 16, "start"); note(c, S.X(-4.6), S.Y(3.3), "flap 22.5°", PURPLE, 16, "start"); note(c, S.X(-4.6), S.Y(-5.9), "flap 0°", GREEN, 16, "start");
+        note(c, S.X(1) - 12, S.Y(-13.2), MINUS + "13.90 N", RED, 17, "end", h); c.el("circle", { cx: S.X(1), cy: S.Y(-13.9), r: 7, fill: RED, stroke: INK, "stroke-width": 2 }, h); c.caption("Our drag measurements at 33 m/s");
+      },
+      update: function (c, p) { showParts(c, p); }
     }
   });
 
@@ -302,6 +381,10 @@
     ratio: function (A, B, h, T) { var q = A.data.l[1]; T.hide(B.data.rk, q.a, q.da); T.line(0, A.sc.pts(A.data.S, "raked", 3), B.data.rp, go(h), { col: YELLOW, w: 3.8 }); },
     taps: function (A, B, h, T) { T.hide(A.data.rk); T.line(0, A.data.rp, loop(foilPts(B.data.o)), go(h), { col: [YELLOW, FG], w: [3.8, 2.6], o: off(h) }); },
     pressure: function (A, B, h, T) { T.hide(A.data.foil); T.line(0, loop(foilPts(A.data.o)), loop(foilPts(B.data.o)), go(h), { col: FG, w: 2.5, o: off(h) }); },
-    integral: function (A, B, h, T) { var d = A.data, i = Math.min(2, Math.floor(d.q)), f = d.q - i; T.hide(d.l.up, d.l.lo, B.data.lu, B.data.ll); ["up", "lo"].forEach(function (s, j) { T.line(j, X[s].map(function (x, n) { return [d.S.X(x), d.S.Y(mix(CP[i][s][n], CP[i + 1][s][n], f))]; }), B.data[s], go(h), { col: j ? RED : BLUE, w: 3.2 }); }); }
+    integral: function (A, B, h, T) { var d = A.data, i = Math.min(2, Math.floor(d.q)), f = d.q - i; T.hide(d.l.up, d.l.lo, B.data.lu, B.data.ll); ["up", "lo"].forEach(function (s, j) { T.line(j, X[s].map(function (x, n) { return [d.S.X(x), d.S.Y(mix(CP[i][s][n], CP[i + 1][s][n], f))]; }), B.data[s], go(h), { col: j ? RED : BLUE, w: 3.2 }); }); },
+    planes: function (A, B, h, T) { T.hide(A.data.lu, A.data.ll); T.line(0, A.data.up, loop(WINGS.low), go(h), { col: BLUE, w: 3.2, o: off(h) }); T.line(1, A.data.lo, loop(WINGS.high), go(h), { col: [RED, YELLOW], w: 3.2, o: off(h) }); },
+    later: function (A, B, h, T) { T.line(0, loop(WINGS.low), B.data.l[0].p, go(h), { col: BLUE, w: [3, 1.6], o: mix(1, 0.3, go(h)) * off(h) }); T.line(1, loop(WINGS.high), B.data.l[1].p, go(h), { col: YELLOW, w: [3, 1.6], o: mix(1, 0.3, go(h)) * off(h) }); },
+    flap: function (A, B, h, T) { var d = B.data; T.hide(A.data.l[0].l, A.data.l[1].l, d.l[0]); T.line(0, A.data.l[0].p, loop(flapPts(d.o, 0)), go(h), { col: [BLUE, FG], w: [3.8, 2.6], o: off(h) }); T.line(1, A.data.l[1].p, B.sc.pts(d.S, 0), go(h), { col: [YELLOW, GREEN], w: 3.6 }); },
+    wrong: function (A, B, h, T) { T.hide.apply(T, A.data.l.concat(B.data.l)); FLAP.forEach(function (q, i) { T.line(i, A.sc.pts(A.data.S, i), B.sc.pts(B.data.S, i), go(h), { col: q.color, w: 3.4 }); }); }
   });
 })();
