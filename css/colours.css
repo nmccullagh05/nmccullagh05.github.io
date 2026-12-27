@@ -1,0 +1,186 @@
+/* Two looks, loaded after the other stylesheets so these are the final colours.
+   Fun Mode: red, blue and yellow (everything down to the last block).
+   Fun Mode off, which is how the site starts: one grey tone with green highlights (the last block). */
+:root {
+  --c-storm: #1f4fd1;
+  --c-gait: #c8232c;
+  --c-beam: #a87c00;
+  --c-radio: #1f4fd1;
+  --c-cfd: #c8232c;
+  --c-hood: #a87c00;
+  --g1: #1f4fd1;
+  --g2: #1f4fd1;
+  --g3: #1f4fd1;
+  --g4: #c8232c;
+  --g5: #c8232c;
+  --accent: #1f4fd1;
+
+}
+[data-theme="dark"] {
+  --c-storm: #7f9cff;
+  --c-gait: #ff6b6b;
+  --c-beam: #f5cf3a;
+  --c-radio: #7f9cff;
+  --c-cfd: #ff6b6b;
+  --c-hood: #f5cf3a;
+  --g1: #7f9cff;
+  --g2: #7f9cff;
+  --g3: #7f9cff;
+  --g4: #ff6b6b;
+  --g5: #ff6b6b;
+  --accent: #7f9cff;
+
+}
+:root {
+  --pb: #1f4fd1;
+  --pr: #c8232c;
+  --py: #f2c200;
+  --pyt: #a87c00;
+}
+[data-theme="dark"] {
+  --pb: #7f9cff;
+  --pr: #ff6b6b;
+  --py: #f5cf3a;
+  --pyt: #f5cf3a;
+}
+:root, [data-theme="dark"] {
+  --band-count: 3;
+  --d1: #7f9cff; /* the same three, for the parts that are always dark */
+  --d2: #ff6b6b;
+  --d3: #f5cf3a;
+  --band-1: var(--pb);
+  --band-2: var(--pr);
+  --band-3: var(--pyt);
+  --bands: linear-gradient(100deg, var(--pb) 0 33.4%, var(--pr) 33.4% 66.7%, var(--py) 66.7% 100%);
+  --bands-t: linear-gradient(100deg, var(--pb) 0 33.4%, var(--pr) 33.4% 66.7%, var(--pyt) 66.7% 100%);
+  --bands-v: linear-gradient(180deg, var(--pb) 0 33.4%, var(--pr) 33.4% 66.7%, var(--py) 66.7% 100%);
+  --dbands: linear-gradient(100deg, var(--d1) 0 33.4%, var(--d2) 33.4% 66.7%, var(--d3) 66.7% 100%);
+  --dbands-v: linear-gradient(180deg, var(--d1) 0 33.4%, var(--d2) 33.4% 66.7%, var(--d3) 66.7% 100%);
+  --rainbow: var(--bands);
+}
+:root {
+  --name-grad: linear-gradient(100deg, #c8232c 0%, #c8232c 28.2%, #ba1b71 29.7%, #9c2aa5 31.2%, #6f3bc8 32.7%, #1f4fd1 34.2%, #1f4fd1 62.2%, #007baf 63.6%, #008e69 65%, #5f8a14 66.3%, #a87c00 67.7%, #a87c00 100%);
+}
+[data-theme="dark"] {
+  --name-grad: linear-gradient(100deg, #ff6b6b 0%, #ff6b6b 28.2%, #f26ea8 29.7%, #d67ad8 31.2%, #b08af6 32.7%, #7f9cff 34.2%, #7f9cff 62.2%, #00c0f7 63.6%, #00d9c1 65%, #91de75 66.3%, #f5cf3a 67.7%, #f5cf3a 100%);
+}
+.pagetitle, .hero h1, .about-hero h1, .project-hero h1, .notfound h1 {
+  background-image: var(--bands-t);
+}
+/* the name is plain ink; a letter knocked loose leaves a coloured shadow of itself in its slot */
+.bigname span { background-image: none; color: var(--ink); }
+.bigname .ch { background-image: none; color: var(--ink); }
+.bigname .ch.away {
+  visibility: visible;
+  background-image: var(--name-grad);
+  color: transparent;
+  opacity: 0.6;
+  filter: blur(1.5px);
+}
+.flyer { background-image: none; color: var(--ink); }
+.brand {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--ink);
+}
+.project-hero h1::after, .site-footer::before { background-image: var(--bands); }
+.site-header { border-image: var(--bands) 1; }
+.hce { border-image: var(--bands-v) 1; }
+.xp.trace::after { background-image: var(--bands-v); }
+.stack-dots {
+  background: var(--bands-v) 50% 13px / 2px calc((100% - 26px) * var(--prog, 0)) no-repeat,
+    linear-gradient(var(--line), var(--line)) 50% 13px / 2px calc(100% - 26px) no-repeat;
+}
+.eyebrow, .skills dt {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--pr);
+}
+.btn.primary, .walk-start .big-btn.main, .pill-link:hover {
+  background: var(--pr);
+  border-color: transparent;
+  color: #fff;
+}
+.tabs [role="tab"][aria-selected="true"] {
+  background: var(--pb);
+  border-color: transparent;
+  color: #fff;
+}
+[data-theme="dark"] .btn.primary, [data-theme="dark"] .walk-start .big-btn.main, [data-theme="dark"] .pill-link:hover, [data-theme="dark"] .tabs [role="tab"][aria-selected="true"] {
+  color: #12110f;
+}
+::selection { background: color-mix(in srgb, var(--py) 55%, transparent); }
+.glance li:nth-child(3n+1)::before { background: var(--d1); }
+.glance li:nth-child(3n+2)::before { background: var(--d2); }
+.glance li:nth-child(3n)::before { background: var(--d3); }
+.glance.reach a { background-image: var(--dbands); }
+.walk-rail button.cur { background: var(--d1); color: #12110f; }
+.controls input[type=range] { accent-color: var(--d2); }
+.code .ln.hl { background: color-mix(in srgb, var(--d1) 14%, transparent); box-shadow: inset 3px 0 0 var(--d1); }
+.code .ln.hl i { color: var(--d1); }
+body.read .walkband .step.active .box { box-shadow: inset 3px 0 0 var(--d1); }
+body.read .walkband .step .num, .walkband .step .num, .type-pick span, .step-code summary, .code-tab {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--d3);
+}
+body.read .walkband .step.active .box::before { background: var(--dbands-v); }
+.type-pick select:focus, .code-tab:focus-visible { outline-color: var(--d1); }
+.walkband::before, .walkband::after { background: var(--dbands); }
+.controls .seg button[aria-pressed="true"] { background: var(--d1); }
+
+/* ---------- Fun Mode off: one grey tone, green highlights ---------- */
+:root[data-fx="off"] {
+  --ink: #171717;
+  --ink-2: #4f4f4f;
+  --ink-3: #6a6a6a;
+  --body: #2d2d2d;
+  --paper: #f6f6f6;
+  --card: #ffffff;
+  --line: #dcdcdc;
+  --hi: #137a3a;
+  --d1: #4fd083;
+  --d2: #4fd083;
+  --d3: #4fd083;
+}
+:root[data-fx="off"][data-theme="dark"] {
+  --ink: #ededed;
+  --ink-2: #b4b4b4;
+  --ink-3: #909090;
+  --body: #d2d2d2;
+  --paper: #111111;
+  --card: #1a1a1a;
+  --line: #2f2f2f;
+  --hi: #4fd083;
+}
+:root[data-fx="off"], :root[data-fx="off"][data-theme="dark"] {
+  --c-storm: var(--hi);
+  --c-gait: var(--hi);
+  --c-beam: var(--hi);
+  --c-radio: var(--hi);
+  --c-cfd: var(--hi);
+  --c-hood: var(--hi);
+  --g1: var(--hi);
+  --g2: var(--hi);
+  --g3: var(--hi);
+  --g4: var(--hi);
+  --g5: var(--hi);
+  --pb: var(--hi);
+  --pr: var(--hi);
+  --py: var(--hi);
+  --pyt: var(--hi);
+  --band-1: var(--ink);
+  --band-2: var(--ink);
+  --band-3: var(--ink);
+  --accent: var(--hi);
+  --name-grad: linear-gradient(var(--ink), var(--ink));
+}
+[data-fx="off"] .note, [data-fx="off"] .pk-note, [data-fx="off"] .po-media.quote { background: #fff; color: #171717; }
+[data-fx="off"] .note small, [data-fx="off"] .pk-note small { color: #6a6a6a; }
+[data-fx="off"] .frame figcaption { color: #4f4f4f; }
+[data-fx="off"] .frame figcaption b { color: #171717; }
+[data-fx="off"] .pin.pile { --under: 5px 5px 0 -1px #efefef, 5px 5px 0 0 #c9c9c9, 10px 10px 0 -1px #e6e6e6, 10px 10px 0 0 #bdbdbd; }
+[data-fx="off"] .mw-star, [data-fx="off"] .mw-star svg { color: var(--d1); }

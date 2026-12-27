@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-fx="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testing how 3D-printed beams fail · Nathaniel McCullagh</title>
+  <meta name="description" content="Three-point bend tests of 3D-printed PLA I-beams on an Instron 68TM-30, and how they failed.">
+  <link rel="canonical" href="https://nmccullagh05.github.io/projects/beam-test/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nathaniel McCullagh">
+  <meta property="og:title" content="Testing how 3D-printed beams fail · Nathaniel McCullagh">
+  <meta property="og:description" content="Three-point bend tests of 3D-printed PLA I-beams on an Instron 68TM-30, and how they failed.">
+  <meta property="og:url" content="https://nmccullagh05.github.io/projects/beam-test/">
+  <meta property="og:image" content="https://nmccullagh05.github.io/img/beam-test/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#12110f">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preload" href="../../fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("fun")==="on")document.documentElement.removeAttribute("data-fx")}catch(e){}</script>
+  <link rel="stylesheet" href="../../css/style.css?v=154">
+  <link rel="stylesheet" href="../../css/walkthrough.css?v=154">
+  <link rel="stylesheet" href="../../css/colours.css?v=154">
+</head>
+<body class="read flow" data-root="../../" style="--hue: var(--c-beam)">
+  <header class="site-header">
+    <div class="bar">
+      <button class="theme-btn" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+      <a class="brand" href="../../">Nathaniel McCullagh</a>
+      <nav class="hdr-nav" aria-label="Site"><a href="../../projects/" aria-current="page">Portfolio</a><a href="../../about/">About</a><a href="../../beyond/">Beyond<span class="nav-long"> Engineering</span></a><a class="hdr-resume" href="../../resume/Nathaniel-McCullagh-Resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+    <div class="project-hero">
+      <a class="back" href="../">← Portfolio</a>
+      <h1>Testing how 3D-printed beams fail</h1>
+      <div class="summary">
+        <div><span class="sum-k">What I did</span><p>My team designed and 3D-printed plastic I-beams. I ran the machine that bent them, recorded the data for each trial, and led the analysis of how much force each one took.</p></div>
+        <div><span class="sum-k">Result</span><p>The first beam was crushed where the machine pressed on it because its supports were too close together. We moved the supports farther apart and tried again. The next two beams bent, folded, and cracked along the bottom at about 70&nbsp;lb of force.</p></div>
+      </div>
+      <div class="walk-start"><a class="big-btn main" href="#walkthrough"><span class="fx-on">Scroll to walk through it yourself</span><span class="fx-off">Walk through it step by step</span> <span aria-hidden="true">↓</span></a><a class="big-btn" href="#docs">Skip to the documentation <span aria-hidden="true">→</span></a><a class="big-btn" href="../../docs/beam-test/Nathaniel-McCullagh-Beam-Test-Walkthrough.pdf" download>Download this walkthrough (PDF) <span aria-hidden="true">⤓</span></a></div>
+      <dl class="facts">
+        <div><dt>Course</dt><dd>Engineering Foundations Studio I</dd></div>
+        <div><dt>When</dt><dd>Fall 2025</dd></div>
+        <div><dt>Role</dt><dd>Team of 3. I ran the Instron tests and led the analysis; teammates led design and printing</dd></div>
+        <div><dt>Tools</dt><dd>Instron 68TM-30, Bambu X1-Carbon, Fusion 360</dd></div>
+      </dl>
+    </div>
+    </div>
+
+    <section class="walkband" id="walkthrough">
+      <div class="walk-head fx-off"><div class="sec-label"><span class="num">↓</span>Walkthrough</div><p>This is the simple version, with text and pictures. To see each step move as you scroll, turn on <b>The Better Experience</b> at the top of the page.</p></div>
+      <div class="scrolly three nocode">
+        <div class="steps">
+        <section class="step tall short" data-scene="design">
+          <div class="box">
+            <span class="num">01</span>
+            <h2>An I-beam, on purpose</h2>
+            <p>For the same amount of plastic, an I-beam bends far less than a solid bar, because most of the material sits at the top and bottom, where bending pulls and pushes hardest. We designed ours in Fusion: <b>13 mm wide, 17 mm tall, and 165 mm long</b>.</p>
+          </div><figure class="still"><img src="../../img/beam-test/steps/01.webp" width="1084" height="732" loading="lazy" alt="Our I-beam's cross-section, 13 mm wide and 17 mm tall, 4.5 times as stiff as a square bar with the same plastic"><figcaption>Cross-section traced from our Fusion drawing. Ratio is for solid plastic</figcaption></figure>
+        </section>
+
+        <section class="step tall shots" data-scene="print">
+          <div class="box">
+            <span class="num">02</span>
+            <h2>Printed lying down</h2>
+            <p>A 3D printer melts plastic and draws with it, one thin layer on top of the last. We printed four beams in PLA on a Bambu X1-Carbon, at 20% infill: one for the Instron demo and three to test.</p><p>They lay <b>on their sides</b>, so the layers ended up side by side across the beam. The bond between two layers is the weak spot, a bit like the grain in wood.</p>
+          </div><figure class="still"><img src="../../img/beam-test/steps/02.webp" width="1192" height="593" loading="lazy" alt="A beam's 65 printed layers with support underneath, beside a photo of our four printed beams"><figcaption>Illustration. The beams are our own cross-section, to scale</figcaption></figure>
+        </section>
+
+        <section class="step tall short" data-scene="bend">
+          <div class="box">
+            <span class="num">03</span>
+            <h2>What a bend test does</h2>
+            <p>In a <b>three-point bend</b>, the beam rests on two supports and the machine pushes on the middle. The top gets squeezed, the bottom gets stretched, and both are strongest right under the push.</p>
+          </div><figure class="still"><img src="../../img/beam-test/steps/03.webp" width="1041" height="817" loading="lazy" alt="A beam on two supports bending under a push, squeezed on top and stretched underneath"><figcaption>Illustration. The sag is exaggerated</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="machine">
+          <div class="box">
+            <span class="num">04</span>
+            <h2>On the Instron</h2>
+            <p>I ran the tests on an <b>Instron 68TM-30</b>. It lowers the nose at a set speed and records the force the whole way down.</p>
+          </div><figure class="still"><img src="../../img/beam-test/steps/04.webp" width="834" height="859" loading="lazy" alt="The Instron with a green beam on its supports and the load nose above it"><figcaption>The Instron 68TM-30, ready for beams 2 and 3</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="short">
+          <div class="box">
+            <span class="num">05</span>
+            <h2>Test 1: supports close together</h2>
+            <p>We started with the supports <b>50&nbsp;mm</b> apart, the span from our Instron training, at 5&nbsp;mm/min. The force climbed to <b>0.53&nbsp;kN</b>, sagged, then climbed again.<span class="fx-on"> <b>Scroll</b> to run the test.</span></p>
+          </div><figure class="still"><img src="../../img/beam-test/steps/05.webp" width="1138" height="859" loading="lazy" alt="Beam 1 folded between close supports, above its force curve with a peak of 0.53 kN"><figcaption>Beam 1. Real force data, with the beam drawn to match</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="crushed">
+          <div class="box">
+            <span class="num">06</span>
+            <h2>That wasn't bending</h2>
+            <p>The beam had been <b>crushed</b> more than bent. With the supports so close, the nose sank into it before the rest of the beam could do much.</p>
+          </div><figure class="still"><img src="../../img/beam-test/steps/06.webp" width="810" height="864" loading="lazy" alt="Beam 1 after the test, squashed under the nose"><figcaption>Beam 1 after the test</figcaption></figure>
+        </section>
+
+        <section class="step tall short" data-scene="span">
+          <div class="box">
+            <span class="num">07</span>
+            <h2>Move the supports apart</h2>
+            <p>Bending depends on distance: the farther apart the supports, the less force it takes. The crushing told us to move the supports to <b>130&nbsp;mm</b> apart, 2.6 times farther. Working backward from those later tests, breaking beam 1 by bending alone would have taken about <b>0.8&nbsp;kN</b>. It gave out at 0.53.</p>
+          </div><figure class="still"><img src="../../img/beam-test/steps/07.webp" width="1046" height="783" loading="lazy" alt="The supports moved apart, above a curve of the force needed to break a beam falling as the distance grows"><figcaption>Blue band: our long-span results, scaled by M = F L / 4</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="long">
+          <div class="box">
+            <span class="num">08</span>
+            <h2>Tests 2 and 3: real bending</h2>
+            <p>Now both beams rose to one clean peak, <b>0.30 and 0.32&nbsp;kN</b>, then folded. I ran beam 3 three times faster. Its peak came out slightly higher, but one beam at each speed can't show whether speed was the reason.</p>
+          </div><figure class="still"><img src="../../img/beam-test/steps/08.webp" width="1205" height="841" loading="lazy" alt="Beams 2 and 3 bending, above their two force curves with peaks of 0.30 and 0.32 kN"><figcaption>Beams 2 and 3, on one clock. The force is our data</figcaption></figure>
+        </section>
+
+        <section class="step tall short" data-scene="drive">
+          <div class="box">
+            <span class="num">09</span>
+            <h2><span class="fx-on">Run the machine yourself</span><span class="fx-off">All three tests together</span></h2>
+            <p><span class="fx-on">Pick a beam and <b>drag the slider</b> to lower the nose.</span><span class="fx-off">This is beam 3, with the other two curves behind it.</span> Beams 2 and 3 never win back their peak. Beam 1 climbs back to 0.52&nbsp;kN, with the nose wedged deep between its close supports.</p>
+          </div><figure class="still"><img src="../../img/beam-test/steps/09.webp" width="1139" height="782" loading="lazy" alt="Beam 3 bending, with its force curve in blue in front of the other two"><figcaption>All three force curves, from our Instron data</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="broke">
+          <div class="box">
+            <span class="num">10</span>
+            <h2>Where it broke</h2>
+            <p>On the long span, the beams folded at a <b>hinge</b> under the nose. They cracked along the underside, where bending stretches the plastic, and some printed layers came apart.</p>
+          </div><figure class="still"><img src="../../img/beam-test/steps/10.webp" width="1182" height="785" loading="lazy" alt="A broken beam folded at a hinge under the nose"><figcaption>A long-span beam after its test</figcaption></figure>
+        </section>
+
+        <section class="step tall short" data-scene="next">
+          <div class="box">
+            <span class="num">11</span>
+            <h2>What I'd change</h2>
+            <p>Print one <b>standing up</b> and compare, since that changes which layer bonds carry the load. Then try denser infill, thicker flanges, and tougher plastics like PETG and ABS. And I'd test several beams at each setting.</p>
+          </div><figure class="still"><img src="../../img/beam-test/steps/11.webp" width="916" height="715" loading="lazy" alt="Two end views: our beam with its layers side by side, and one to try with its layers stacked top to bottom"><figcaption>End views, with the layer lines drawn far apart to show their direction</figcaption></figure>
+        </section>
+      </div>
+        <div class="stage"></div>
+      </div>
+    </section>
+    <nav class="walk-rail" id="walk-rail" aria-label="Jump to a step, or the top or bottom of the page"><button type="button" class="wr-end" data-jump="top" aria-label="Top of page" title="Top of page">↑</button><ol id="walk-rail-steps"></ol><button type="button" class="wr-end" data-jump="end" aria-label="Bottom of page" title="Bottom of page">↓</button></nav>
+
+    <div class="wrap">
+
+    <div class="fig-row">
+      <figure class="fig">
+        <img src="../../img/beam-test/setup.jpg" alt="Printed beam on the long span in the three-point bend fixture before loading">
+        <figcaption>Before: a beam on the long span.</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="../../img/beam-test/failure-260.jpg" alt="Printed beam on the long span folded into a V at the load point">
+        <figcaption>After: a hinge formed under the load point.</figcaption>
+      </figure>
+    </div>
+
+      <section class="docs" id="docs">
+        <div class="sec-label"><span class="num">↓</span>Project documents</div>
+        <div class="doc-list">
+          <a class="doc" href="../../docs/beam-test/Nathaniel-McCullagh-Beam-Test-Report.pdf" target="_blank" rel="noopener"><span class="d-kind">PDF · 6 pages</span><span class="d-title">Final report</span><span class="d-desc">The design in Fusion, the printing, the three Instron tests with every curve, and the failure analysis. Corrected December 2026.</span><span class="d-go">Open →</span></a>
+        </div>
+      </section>
+      <div class="pager">
+        <a href="../hood-hook/"><small>Previous</small><span>← Hood Hook: helping a hiker raise her hood</span></a>
+        <a class="next" href="../cfd-heat-exchanger/"><small>Next project</small><span>Simulating a heat exchanger →</span></a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span><span class="cmark">©</span> <span id="year">2026</span> Nathaniel McCullagh</span>
+      <span><a href="mailto:nathaniel.mccullagh@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/nathaniel-mccullagh" target="_blank" rel="noopener">LinkedIn</a> · <a href="../../resume/Nathaniel-McCullagh-Resume.pdf">Resume</a> · <a href="../../projects/">Portfolio</a> · <a href="../../beyond/">Beyond</a> · <a href="../../about/">About</a></span>
+    </div>
+  </footer>
+  <script src="../../js/site.js?v=154"></script>
+  <script src="../../js/effects.js?v=154"></script>
+  <script src="../../js/narration.js?v=154"></script>
+  <script src="../../js/flow.js?v=154"></script>
+  <script src="../../js/solid.js?v=154"></script>
+  <script src="../../js/walks/beam-test.js?v=154"></script>
+  <script src="../../js/walk-rail.js?v=154"></script>
+</body>
+</html>

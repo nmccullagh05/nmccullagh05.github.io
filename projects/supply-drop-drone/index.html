@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" data-fx="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building a wave-triggered emergency supply drone · Nathaniel McCullagh</title>
+  <meta name="description" content="A micro quadcopter my team built and flew, and the offline drop trigger I designed: it opens a trapdoor to release supplies when someone on the ground waves both arms overhead.">
+  <link rel="canonical" href="https://nmccullagh05.github.io/projects/supply-drop-drone/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nathaniel McCullagh">
+  <meta property="og:title" content="Building a wave-triggered emergency supply drone · Nathaniel McCullagh">
+  <meta property="og:description" content="A micro quadcopter my team built and flew, and the offline drop trigger I designed: it opens a trapdoor to release supplies when someone on the ground waves both arms overhead.">
+  <meta property="og:url" content="https://nmccullagh05.github.io/projects/supply-drop-drone/">
+  <meta property="og:image" content="https://nmccullagh05.github.io/img/supply-drop-drone/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#12110f">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preload" href="../../fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("fun")==="on")document.documentElement.removeAttribute("data-fx")}catch(e){}</script>
+  <link rel="stylesheet" href="../../css/style.css?v=154">
+  <link rel="stylesheet" href="../../css/walkthrough.css?v=154">
+  <link rel="stylesheet" href="../../css/colours.css?v=154">
+</head>
+<body class="read flow" data-root="../../" style="--hue: var(--c-cfd)">
+  <header class="site-header">
+    <div class="bar">
+      <button class="theme-btn" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+      <a class="brand" href="../../">Nathaniel McCullagh</a>
+      <nav class="hdr-nav" aria-label="Site"><a href="../../projects/" aria-current="page">Portfolio</a><a href="../../about/">About</a><a href="../../beyond/">Beyond<span class="nav-long"> Engineering</span></a><a class="hdr-resume" href="../../resume/Nathaniel-McCullagh-Resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+    <div class="project-hero">
+      <a class="back" href="../">← Portfolio</a>
+      <h1>Building a wave-triggered emergency supply drone</h1>
+      <div class="summary">
+        <div><span class="sum-k">What I did</span><p>My team built a small drone designed around bringing supplies to people in an emergency. I drew the wiring plan, soldered the electronics, and worked to fix bugs. I also designed the drop signal: a camera watches for someone waving both arms overhead, then tells a trapdoor to open.</p></div>
+        <div><span class="sum-k">Result</span><p>The drone successfully got off the ground, despite our shortcomings as drone pilots! The wave detector held an accuracy of approximately 80% and works offline. This is a minimum viable product, as we’ve only tested the detector on a bench.</p></div>
+      </div>
+      <div class="walk-start"><a class="big-btn main" href="#walkthrough"><span class="fx-on">Scroll to walk through it yourself</span><span class="fx-off">Walk through it step by step</span> <span aria-hidden="true">↓</span></a><a class="big-btn" href="#docs">Skip to the documentation <span aria-hidden="true">→</span></a><a class="big-btn" href="../../docs/supply-drop-drone/Nathaniel-McCullagh-Drone-Walkthrough.pdf" download>Download this walkthrough (PDF) <span aria-hidden="true">⤓</span></a></div>
+      <dl class="facts">
+        <div><dt>Course</dt><dd>Human-Centered Aerospace Engineering Fundamentals</dd></div>
+        <div><dt>When</dt><dd>Fall 2026</dd></div>
+        <div><dt>Role</dt><dd>Team of 3: build, wiring, and Betaflight setup; the wave detector</dd></div>
+        <div><dt>Tools</dt><dd>Soldering, Betaflight, ExpressLRS, MATLAB, Arduino, servos; detector code built with Claude Code</dd></div>
+      </dl>
+    </div>
+    </div>
+
+    <section class="walkband" id="walkthrough">
+      <div class="walk-head fx-off"><div class="sec-label"><span class="num">↓</span>Walkthrough</div><p>This is the simple version, with text and pictures. To see each step move as you scroll, turn on <b>The Better Experience</b> at the top of the page.</p></div>
+      <div class="scrolly three nocode">
+        <div class="steps">
+        <section class="step tall" data-scene="need">
+          <div class="box">
+            <span class="num">01</span>
+            <h2>The need</h2>
+            <p>After a disaster, roads, cell service, and Wi-Fi can all go down at once. Our idea: a drone that finds people and drops supplies to them, with <b>no internet at all</b>.</p>
+          </div><figure class="still"><img src="../../img/supply-drop-drone/steps/01.webp" width="1205" height="855" loading="lazy" alt="A person stranded on a roof in a flood, with cell service, Wi-Fi, and roads crossed out"><figcaption>An illustration</figcaption></figure>
+        </section>
+        <section class="step tall shots" data-scene="goal">
+          <div class="box">
+            <span class="num">02</span>
+            <h2>The goal</h2>
+            <p>Picture a flood. Someone is stuck on a roof and can’t call for help. A drone circles, <b>spots them</b> with its camera, sees them wave, and <b>drops the supplies they need</b>.</p>
+            <p>That person may have no phone, no signal, and no training. So we designed around the one thing they can still do: <b>wave</b>.</p>
+          </div><figure class="still"><img src="../../img/supply-drop-drone/steps/02.webp" width="1205" height="903" loading="lazy" alt="A drone’s camera spotting the person on the roof as they wave both arms"><figcaption>An illustration of the goal</figcaption></figure>
+        </section>
+        <section class="step tall" data-scene="kit">
+          <div class="box">
+            <span class="num">03</span>
+            <h2>The kit</h2>
+            <p>We started small, with a <b>micro quadcopter</b>: a ducted frame, one board that does the flying, the motor control and the radio, four brushless motors, and a one-cell LiPo battery.</p><p>We set a <b>3:1 thrust-to-weight</b> target, so the motors have spare thrust to climb, fight wind, and carry a payload.</p>
+          </div><figure class="still"><img src="../../img/supply-drop-drone/steps/03.webp" width="1033" height="874" loading="lazy" alt="Our kit laid out on a bench: controller, frame, flight board, motors, wires, and tools"><figcaption>Our kit on the bench</figcaption></figure>
+        </section>
+        <section class="step tall" data-scene="move">
+          <div class="box">
+            <span class="num">04</span>
+            <h2>How a quad moves</h2>
+            <p>Two props spin one way and two spin the other, so their twisting forces cancel. Speeding up all four makes it climb. Speeding up one side makes it <b>lean</b>, and it flies the way it leans.</p><p class="fx-on">Pick a move, then drag to look around.</p>
+          </div><figure class="still"><img src="../../img/supply-drop-drone/steps/04.webp" width="1027" height="749" loading="lazy" alt="A drone tipping forward because its back pair of props speeds up"><figcaption>Illustration. Green props speed up, pink slow down</figcaption></figure>
+        </section>
+        <section class="step tall" data-scene="fly">
+          <div class="box">
+            <span class="num">05</span>
+            <h2>Getting it to fly</h2>
+            <p>None of us had built a drone before. First I re-soldered the motors onto the right board. Then we swapped controllers, <b>reversed the props</b>, and remapped the arm switch in <b>Betaflight</b>, and it lifted off.</p><p>My lesson: check parts before plugging them in, and try simple fixes before drastic ones.</p>
+          </div><figure class="still"><img src="../../img/supply-drop-drone/steps/05.webp" width="512" height="853" loading="lazy" alt="The drone in the air above a classroom table"><figcaption>Our test flight</figcaption></figure>
+        </section>
+        <section class="step tall" data-scene="signal">
+          <div class="box">
+            <span class="num">06</span>
+            <h2>The drop signal</h2>
+            <p>The drone should drop only when someone on the ground <b>waves both arms over their head</b>. Waving both arms is a common way to call for help, and it’s much harder to trigger by accident than one waving hand.</p><p>So how does a computer tell the difference?</p>
+          </div><figure class="still"><img src="../../img/supply-drop-drone/steps/06.webp" width="1205" height="547" loading="lazy" alt="Two photos of Nathaniel: waving both arms, which means drop, and waving one arm, which isn’t the signal"><figcaption>Two of our test clips</figcaption></figure>
+        </section>
+        <section class="step tall" data-scene="map">
+          <div class="box">
+            <span class="num">07</span>
+            <h2>Three programs and a cable</h2>
+            <p>One MATLAB program <b>records</b> examples, one <b>trains</b> a model on them, and one <b>watches live</b>. When it’s sure, it sends one word down a USB cable to an <b>Arduino</b>, which moves the servos.</p><p>None of it needs the internet. I designed it and built the code with Claude Code.</p>
+          </div><figure class="still"><img src="../../img/supply-drop-drone/steps/07.webp" width="1205" height="764" loading="lazy" alt="The three programs, record, train, and watch live, with a laptop connected by USB cable to an Arduino and the servos"></figure>
+        </section>
+        <section class="step tall" data-scene="record">
+          <div class="box">
+            <span class="num">08</span>
+            <h2>Teach it by example</h2>
+            <p>We recorded <b>126 clips</b>, six seconds each. Half show someone waving both arms. Half show things that might fool it, like clapping, stretching, or a one-arm wave.</p><div class="cb"><span class="cf">Aero_record_waves.m</span><code><span class="cl">while toc(t0) &lt; clipSeconds</span><span class="cl">img = snapshot(cam);</span><span class="cl">clipLog(end+1, :) = {string(name), labels(pick), activities(pick), ...</span></code></div>
+          </div><figure class="still"><img src="../../img/supply-drop-drone/steps/08.webp" width="1139" height="708" loading="lazy" alt="A figure waving both arms beside a grid of 126 squares, one for each clip"><figcaption>Each square is one clip: 63 waving, and 63 not</figcaption></figure>
+        </section>
+        <section class="step tall" data-scene="people">
+          <div class="box">
+            <span class="num">09</span>
+            <h2>Find the people</h2>
+            <p>Every third frame, a ready-made neural network called <b>YOLO</b> boxes each person. The code keeps the top of the box, about head and shoulders.</p><p>That box is the ruler. Speeds are measured in box heights, so a wave counts the same near or far.</p><div class="cb"><span class="cf">Aero_wave_step.m</span><code><span class="cl">[body, ~, labels] = detect(detector, frame, 'Threshold', S.yoloMinScore);</span><span class="cl">body = double(body(labels == "person", :));</span><span class="cl">boxes = [cx - 0.135*H, body(:, 2), 0.27*H, 0.27*H];</span></code></div>
+          </div><figure class="still"><img src="../../img/supply-drop-drone/steps/09.webp" width="1095" height="817" loading="lazy" alt="A figure with a box around the head, used as the ruler, next to a smaller figure farther away with a smaller box"><figcaption>A drawing of what the camera sees</figcaption></figure>
+        </section>
+        <section class="step tall" data-scene="flow">
+          <div class="box">
+            <span class="num">10</span>
+            <h2>Measure the waving</h2>
+            <p><b>Optical flow</b> compares two frames and gives every pixel an arrow: which way it moved, and how fast.</p><p>Two zones catch raised arms. The strip over the face is left out, so nodding doesn’t count. Each zone boils down to three numbers.</p><div class="cb"><span class="cf">Aero_wave_step.m</span><code><span class="cl">flow = estimateFlow(state.flowModel, gray);</span><span class="cl">moving = hypot(vx, vy) &gt; minSpeed;</span><span class="cl">m = [mean(vx(moving)), mean(vy(moving)), fill];</span></code></div>
+          </div><figure class="still"><img src="../../img/supply-drop-drone/steps/10.webp" width="1095" height="864" loading="lazy" alt="A waving figure with a measuring zone on each side of the head, and three numbers for each zone"><figcaption>A drawing, using the detector’s own zone sizes and cutoff</figcaption></figure>
+        </section>
+        <section class="step tall" data-scene="features">
+          <div class="box">
+            <span class="num">11</span>
+            <h2>A wave as 107 numbers</h2>
+            <p>The last 1.5 seconds become 15 snapshots of 7 measurements, plus a count of left-right flips in each zone.</p><p>A wave shows up as <b>stripes</b>, because the arms keep changing direction.</p><div class="cb"><span class="cf">Aero_wave_features.m</span><code><span class="cl">tq = linspace(tNow - S.windowSeconds, tNow, S.featureSteps);</span><span class="cl">x = [reshape(V, 1, []), flipsL, flipsR];</span></code></div>
+          </div><figure class="still"><img src="../../img/supply-drop-drone/steps/11.webp" width="981" height="717" loading="lazy" alt="A grid of colored squares, seven measurements over the last 1.5 seconds, with stripes where the arms change direction"><figcaption>Real data from one of our clips. Blue: moving left or up. Pink: right or down</figcaption></figure>
+        </section>
+        <section class="step tall" data-scene="train">
+          <div class="box">
+            <span class="num">12</span>
+            <h2>Find the pattern</h2>
+            <p>Many of the 107 numbers rise and fall together. <b>PCA</b> finds the 30 combinations that vary the most, and <b>ridge regression</b> learns how much each one matters.</p><p>About a quarter of the clips stayed out of training, for a fair test.</p><div class="cb"><span class="cf">Aero_train_wave_model.m</span><code><span class="cl">coeff = pca(Ztrain);</span><span class="cl">A = [Ptrain, ones(size(Ptrain, 1), 1)];</span><span class="cl">w = (A' * A + lambda * eye(size(A, 2))) \ (A' * ytrain);</span></code></div>
+          </div><figure class="still"><img src="../../img/supply-drop-drone/steps/12.webp" width="1005" height="860" loading="lazy" alt="A scatter of waving and not-waving examples in two overlapping groups, with 93 clips to learn from and 32 to test"><figcaption>260 of our 2,730 examples. 125 clips used: the file for one is missing</figcaption></figure>
+        </section>
+        <section class="step tall" data-scene="score">
+          <div class="box">
+            <span class="num">13</span>
+            <h2>One score per person</h2>
+            <p>Live, the same math gives each person one score. Above <b>0.51</b> counts as waving.</p><p>On clips it had never seen, it judged <b>80.3%</b> of moments correctly. That’s good, but not good enough to drop something on one reading.</p><div class="cb"><span class="cf">Aero_wave_detector.m</span><code><span class="cl">z = (x - model.mu) ./ model.sigma;</span><span class="cl">score = [z * model.coeff, 1] * model.w;</span></code></div>
+          </div><figure class="still"><img src="../../img/supply-drop-drone/steps/13.webp" width="1070" height="731" loading="lazy" alt="Scores for waving and not waving on each side of a 0.51 cutoff, with 80.3% of moments right"><figcaption>620 moments from the 32 test clips; 5 fall off the edges of the chart</figcaption></figure>
+        </section>
+        <section class="step tall" data-scene="timer">
+          <div class="box">
+            <span class="num">14</span>
+            <h2>Three seconds to be sure</h2>
+            <p>So each person gets a timer. Their score has to stay up for <b>3 seconds</b>. A dip under half a second is forgiven. A longer one starts the timer over.</p><div class="cb"><span class="cf">Aero_wave_detector.m</span><code><span class="cl">if tr.score &gt; model.threshold</span><span class="cl">if isnan(tr.waveStart), tr.waveStart = tNow; end</span><span class="cl">elseif isnan(tr.lastAbove) || tNow - tr.lastAbove &gt; graceSeconds</span><span class="cl">tr.waveStart = NaN;</span></code></div>
+          </div><figure class="still"><img src="../../img/supply-drop-drone/steps/14.webp" width="1048" height="776" loading="lazy" alt="One person’s score over time staying mostly above 0.51 while a timer fills to 3 seconds and sends DROP"><figcaption>Real scores from one of our test clips, taken every 0.2 s</figcaption></figure>
+        </section>
+        <section class="step tall" data-scene="serial">
+          <div class="box">
+            <span class="num">15</span>
+            <h2>One word down the wire</h2>
+            <p>At three seconds, MATLAB writes one word to the USB port. The Arduino has been waiting for exactly that word, and it answers when it starts and when it’s done.</p><div class="cb"><span class="cf">Aero_wave_detector.m</span><code><span class="cl">writeline(ard, "DROP");</span></code></div><div class="cb"><span class="cf">Aero_drop_on_command.ino</span><code><span class="cl">if (command == "DROP") {</span><span class="cl">Serial.println("DROPPING");</span><span class="cl">drop();</span><span class="cl">Serial.println("DONE");</span></code></div>
+          </div><figure class="still"><img src="../../img/supply-drop-drone/steps/15.webp" width="1187" height="800" loading="lazy" alt="Messages between the laptop and the Arduino: READY, DROP, DROPPING, and DONE"></figure>
+        </section>
+        <section class="step tall" data-scene="servo">
+          <div class="box">
+            <span class="num">16</span>
+            <h2>The servos let go</h2>
+            <p>The Arduino steers each servo with short pulses, and the length of the pulse sets the angle. Both arms turn from 45° to 135°, wait 5 seconds, and turn back.</p><div class="cb"><span class="cf">Aero_drop_on_command.ino</span><code><span class="cl">servo1.write(OUT_ANGLE);</span><span class="cl">servo2.write(OUT_ANGLE);</span><span class="cl">delay(HOLD_MS);</span><span class="cl">servo1.write(IN_ANGLE);</span><span class="cl">servo2.write(IN_ANGLE);</span></code></div>
+          </div><figure class="still"><img src="../../img/supply-drop-drone/steps/16.webp" width="1111" height="835" loading="lazy" alt="The trapdoor with both arms swung open at 135 degrees, beside a photo of the real trapdoor and the servo’s pulses"><figcaption>The trapdoor on the left is a drawing</figcaption></figure>
+        </section>
+        <section class="step tall" data-scene="try">
+          <div class="box">
+            <span class="num">17</span>
+            <h2><span class="fx-on">Try to get a drop</span><span class="fx-off">The whole chain at once</span></h2>
+            <p><span class="fx-on">Here’s the whole chain in one place. Pick what the person does, then watch the score, the timer, and the trapdoor.</span><span class="fx-off">Here’s the whole chain in one place: the score, the timer, and the trapdoor.</span></p><p>One arm shouldn’t be enough. That’s one reason the waving has to last <b>three seconds</b> before anything drops. We saw a few false positives in testing, so the next step is recording more training clips and tuning the model.</p>
+          </div><figure class="still"><img src="../../img/supply-drop-drone/steps/17.webp" width="1050" height="752" loading="lazy" alt="A waving figure with a high score, a full 3-second timer, and an open trapdoor: DROP sent"><figcaption>A simulation: the scores are made up, the timer rules are the real ones</figcaption></figure>
+        </section>
+        <section class="step tall" data-scene="replay">
+          <div class="box">
+            <span class="num">18</span>
+            <h2>On clips it had never seen</h2>
+            <p><span class="fx-on">Here are three real test clips, replayed with the</span><span class="fx-off">Here are two real test clips, with the</span> <b>real scores</b> the detector gave them.</p><p>Waving both arms keeps the score up for 3 seconds, so it drops. One arm keeps slipping below the line<span class="fx-on">, and arms held still barely score at all</span>.</p>
+          </div><figure class="still"><img src="../../img/supply-drop-drone/steps/18a.webp" width="1069" height="783" loading="lazy" alt="Nathaniel waving both arms, with the score above the line for 3 seconds and DROP on the screen"><img src="../../img/supply-drop-drone/steps/18b.webp" width="1069" height="783" loading="lazy" alt="Nathaniel waving one arm, with the score at or below the line and the timer at zero"><figcaption>Real clips and real scores. Yellow: the head it found. Blue: where it looks for moving arms</figcaption></figure>
+        </section>
+        <section class="step tall" data-scene="limits">
+          <div class="box">
+            <span class="num">19</span>
+            <h2>Where it stands</h2>
+            <p>On video it had never seen, the detector was right about <b>80%</b> of the time. Nearly all of the waves it missed were filmed outdoors, so more outdoor training clips should help.</p><p>We tested it <b>on the bench</b>, not in flight. It needs a laptop, and a one-cell micro drone can’t lift one. Next: a bigger drone with the processing on board.</p>
+          </div><figure class="still"><img src="../../img/supply-drop-drone/steps/19.webp" width="823" height="818" loading="lazy" alt="The three of us in the lab with the finished drone"><figcaption>Our team with the finished drone</figcaption></figure>
+        </section>
+      </div>
+        <div class="stage"></div>
+      </div>
+    </section>
+    <nav class="walk-rail" id="walk-rail" aria-label="Jump to a step, or the top or bottom of the page"><button type="button" class="wr-end" data-jump="top" aria-label="Top of page" title="Top of page">↑</button><ol id="walk-rail-steps"></ol><button type="button" class="wr-end" data-jump="end" aria-label="Bottom of page" title="Bottom of page">↓</button></nav>
+
+    <div class="wrap">
+      <section class="docs" id="docs">
+        <div class="sec-label"><span class="num">↓</span>Project documents</div>
+        <div class="doc-list">
+          <a class="doc" href="../../docs/supply-drop-drone/Wave-detector-MATLAB-code.zip" download><span class="d-kind">ZIP · 31 KB</span><span class="d-title">Wave detector, MATLAB</span><span class="d-desc">The recorder, the trainer, the live detector, and our trained model. Runs with any webcam, with or without the Arduino. Needs the Computer Vision Toolbox, its YOLO v4 add-on, and the USB webcam support package; training also needs the Statistics and Machine Learning Toolbox.</span><span class="d-go">Download ↓</span></a>
+          <a class="doc" href="../../docs/supply-drop-drone/Aero_drop_on_command.ino" download><span class="d-kind">Arduino · .ino file</span><span class="d-title">Servo code</span><span class="d-desc">Waits for the word DROP over USB, then opens and closes the two servos on pins 9 and 10.</span><span class="d-go">Download ↓</span></a>
+        </div>
+      </section>
+      <div class="pager">
+        <a href="../gait-model/"><small>Previous</small><span>← Modeling how added weight affects gait</span></a>
+        <a class="next" href="../am-radio/"><small>Next project</small><span>Building a working AM radio →</span></a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span><span class="cmark">©</span> <span id="year">2026</span> Nathaniel McCullagh</span>
+      <span><a href="mailto:nathaniel.mccullagh@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/nathaniel-mccullagh" target="_blank" rel="noopener">LinkedIn</a> · <a href="../../resume/Nathaniel-McCullagh-Resume.pdf">Resume</a> · <a href="../../projects/">Portfolio</a> · <a href="../../beyond/">Beyond</a> · <a href="../../about/">About</a></span>
+    </div>
+  </footer>
+  <script src="../../js/site.js?v=154"></script>
+  <script src="../../js/effects.js?v=154"></script>
+  <script src="../../js/narration.js?v=154"></script>
+  <script src="../../js/flow.js?v=154"></script>
+  <script src="../../js/solid.js?v=154"></script>
+  <script src="../../js/walks/drone-data.js?v=154"></script>
+  <script src="../../js/walks/drone-clips.js?v=154"></script>
+  <script src="../../js/walks/supply-drop-drone.js?v=154"></script>
+  <script src="../../js/walk-rail.js?v=154"></script>
+</body>
+</html>

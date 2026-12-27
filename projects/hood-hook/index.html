@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-fx="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hood Hook: helping a hiker raise her hood · Nathaniel McCullagh</title>
+  <meta name="description" content="Client-centered design of two fully mechanical devices that let a hiker with limited arm mobility raise her raincoat hood on her own.">
+  <link rel="canonical" href="https://nmccullagh05.github.io/projects/hood-hook/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nathaniel McCullagh">
+  <meta property="og:title" content="Hood Hook: helping a hiker raise her hood · Nathaniel McCullagh">
+  <meta property="og:description" content="Client-centered design of two fully mechanical devices that let a hiker with limited arm mobility raise her raincoat hood on her own.">
+  <meta property="og:url" content="https://nmccullagh05.github.io/projects/hood-hook/">
+  <meta property="og:image" content="https://nmccullagh05.github.io/img/hood-hook/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#12110f">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preload" href="../../fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("fun")==="on")document.documentElement.removeAttribute("data-fx")}catch(e){}</script>
+  <link rel="stylesheet" href="../../css/style.css?v=154">
+  <link rel="stylesheet" href="../../css/walkthrough.css?v=154">
+  <link rel="stylesheet" href="../../css/colours.css?v=154">
+</head>
+<body class="read flow" data-root="../../" style="--hue: var(--c-hood)">
+  <header class="site-header">
+    <div class="bar">
+      <button class="theme-btn" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+      <a class="brand" href="../../">Nathaniel McCullagh</a>
+      <nav class="hdr-nav" aria-label="Site"><a href="../../projects/" aria-current="page">Portfolio</a><a href="../../about/">About</a><a href="../../beyond/">Beyond<span class="nav-long"> Engineering</span></a><a class="hdr-resume" href="../../resume/Nathaniel-McCullagh-Resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+    <div class="project-hero">
+      <a class="back" href="../">← Portfolio</a>
+      <h1>Hood Hook: helping a hiker raise her hood</h1>
+      <div class="summary">
+        <div><span class="sum-k">What I did</span><p>Our client can’t move her elbows and has limited finger dexterity, so she couldn’t raise her raincoat hood by herself. My team built two devices that assisted her in independently accomplishing this task that many take for granted. It all started with a phone call and some cardboard.</p></div>
+        <div><span class="sum-k">Result</span><p>Both devices met our goals for weight and strength, as noted in the walkthrough. The Leverage Hood successfully raised the hood far enough in 90% of our trials. We gave the final devices to our client.</p></div>
+      </div>
+      <div class="walk-start"><a class="big-btn main" href="#walkthrough"><span class="fx-on">Scroll to walk through it yourself</span><span class="fx-off">Walk through it step by step</span> <span aria-hidden="true">↓</span></a><a class="big-btn" href="#docs">Skip to the documentation <span aria-hidden="true">→</span></a><a class="big-btn" href="../../docs/hood-hook/Nathaniel-McCullagh-Hood-Hook-Walkthrough.pdf" download>Download this walkthrough (PDF) <span aria-hidden="true">⤓</span></a></div>
+      <dl class="facts">
+        <div><dt>Course</dt><dd>Intro to Human-Centered Engineering</dd></div>
+        <div><dt>When</dt><dd>Spring 2025</dd></div>
+        <div><dt>Role</dt><dd>Team of 4, work shared across every part</dd></div>
+        <div><dt>Tools</dt><dd>Autodesk Fusion, 3D printing, cardboard prototyping</dd></div>
+      </dl>
+    </div>
+    </div>
+
+    <section class="walkband" id="walkthrough">
+      <div class="walk-head fx-off"><div class="sec-label"><span class="num">↓</span>Walkthrough</div><p>This is the simple version, with text and pictures. To see each step move as you scroll, turn on <b>The Better Experience</b> at the top of the page.</p></div>
+      <div class="scrolly three nocode">
+        <div class="steps">
+        <section class="step tall" data-scene="need">
+          <div class="box">
+            <span class="num">01</span>
+            <h2>The need</h2>
+            <p>Our client has no elbow movement and limited finger dexterity, but can use her wrists and shoulders. She wanted to <b>put up her raincoat hood by herself</b> while hiking.</p>
+            <p>An arm that can’t bend keeps the hand a full arm’s length from the shoulder. The hood hangs much closer than that.</p>
+          </div><figure class="still"><img src="../../img/hood-hook/steps/01.webp" width="961" height="815" loading="lazy" alt="A person with a straight arm raised, and a dotted line showing the hand is still too far from the hood"><figcaption>Illustration, with the proportions of an average adult</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="objectives">
+          <div class="box">
+            <span class="num">02</span>
+            <h2>Turning the need into objectives</h2>
+            <p>We worked with her to define what a good solution had to do. Those six goals shaped both of the devices we built.</p>
+          </div><figure class="still"><img src="../../img/hood-hook/steps/02.webp" width="1147" height="632" loading="lazy" alt="Six goals around a figure: works precisely, light and packs small, takes rain and wind, blends in, usable on her own, and works with her other devices"><figcaption>What a good solution had to do</figcaption></figure>
+        </section>
+
+        <section class="step tall tour" data-scene="iterations">
+          <div class="box">
+            <span class="num">03</span>
+            <h2>Cardboard to print</h2>
+            <p>We started with <b>cardboard mockups</b> because a shape takes minutes to cut. Once an idea worked, we modeled it in <b>Autodesk Fusion</b> and 3D printed it.</p>
+          </div><figure class="still"><img src="../../img/hood-hook/steps/03.webp" width="1165" height="854" loading="lazy" alt="Our prototypes in a row, from a long cardboard hook to the printed case and hook"><figcaption>Our own prototypes, oldest on the left</figcaption></figure>
+        </section>
+
+        <section class="step tall tour" data-scene="parts">
+          <div class="box">
+            <span class="num">04</span>
+            <h2>Device 1: the Hood Hook</h2>
+            <p>The first device is a <b>retractable hook</b>. This is our deliverable, taken apart: four printed parts and four magnets.</p>
+            <p class="fx-on">Pick a part to look at, or drag to see it from any side.</p>
+            <p>It has rounded edges for a better grip. Magnet inserts lock the slide in place and help the end grab the hood.</p>
+          </div><figure class="still"><img src="../../img/hood-hook/steps/04.webp" width="576" height="658" loading="lazy" alt="The Hood Hook taken apart: the case, the lid, the hook and arm, and the lever"><figcaption>Our Fusion model</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="hook">
+          <div class="box">
+            <span class="num">05</span>
+            <h2>Slide it out</h2>
+            <p>Closed, the model is <b>14.7 inches</b> long. Push the lever along the slot and the hook slides out another 8.4 inches, following the curve of the case.</p>
+            <p class="fx-on">Try it: push the lever, and drag the hook to turn it.</p>
+          </div><figure class="still two"><img src="../../img/hood-hook/steps/05a.webp" width="805" height="771" loading="lazy" alt="The hook closed, 14.7 inches long"><img src="../../img/hood-hook/steps/05b.webp" width="805" height="771" loading="lazy" alt="The hook slid open, 21.6 inches long"><figcaption>Our Fusion model, closed and open</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="lock">
+          <div class="box">
+            <span class="num">06</span>
+            <h2>Magnets hold it</h2>
+            <p>There’s a magnet in the arm and one at each end of the case. They line up when the hook is fully closed and again when it’s fully open, so it stays put in both places.</p>
+          </div><figure class="still"><img src="../../img/hood-hook/steps/06.webp" width="727" height="783" loading="lazy" alt="The hook held open, with its case see-through and two magnets lined up"><figcaption>The same model, with the case made see-through</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="use">
+          <div class="box">
+            <span class="num">07</span>
+            <h2>Reaching the hood</h2>
+            <p>With the hook open, her arm can stay straight. The curve goes around the head, the barb catches the hood, and swinging the arm forward pulls it over.</p>
+            <p>There are two ways to grab the hood: with the hook, or with the <b>magnet in its tip</b>.</p>
+          </div><figure class="still"><img src="../../img/hood-hook/steps/07.webp" width="624" height="721" loading="lazy" alt="A person pulling the hood over their head with the hook and a straight arm"><figcaption>Illustration. The hook and the person are drawn to one scale</figcaption></figure>
+        </section>
+
+        <section class="step tall shots" data-scene="leverage">
+          <div class="box">
+            <span class="num">08</span>
+            <h2>Device 2: the Leverage Hood</h2>
+            <p>The second device goes on the raincoat itself. A <b>solid rim</b> lines the hood’s opening, and two <b>rigid drawstrings</b> join it at the base of the neck.</p>
+          </div><figure class="still two"><img src="../../img/hood-hook/steps/08a.webp" width="695" height="869" loading="lazy" alt="The raincoat with a solid rim around the opening of the hood"><img src="../../img/hood-hook/steps/08b.webp" width="695" height="869" loading="lazy" alt="The raincoat with two rigid drawstrings down the front"><figcaption>The Leverage Hood on the raincoat</figcaption></figure>
+        </section>
+
+        <section class="step tall shots" data-scene="lever">
+          <div class="box">
+            <span class="num">09</span>
+            <h2>Lift, lock, push</h2>
+            <p>She lifts the drawstrings until they point straight out from her chest, and they lock. Now they and the rim are one lever. Pushing the drawstrings down swings the hood up.</p>
+            <p>It only takes her shoulders and wrists, the motion she already has.</p>
+          </div><figure class="still"><img src="../../img/hood-hook/steps/09.webp" width="855" height="731" loading="lazy" alt="A person pushing the drawstrings down while the rim swings the hood up"><figcaption>Illustration, seen from the side</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="tests">
+          <div class="box">
+            <span class="num">10</span>
+            <h2>Testing</h2>
+            <p>Both devices held <b>50 lb</b> and weighed <b>under 3 lb</b>. The Leverage Hood raised the hood <b>at least 120° in 90% of trials</b>, and nothing larger than an inch was added to the outside of the hood.</p>
+          </div><figure class="still"><img src="../../img/hood-hook/steps/10.webp" width="1185" height="835" loading="lazy" alt="Test results: held 50 lb, under 3 lb, raised the hood 120 degrees or more in 9 of every 10 trials, and nothing over 1 inch added outside the hood"><figcaption>Our test results. The load and the weight cover both devices</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="tradeoffs">
+          <div class="box">
+            <span class="num">11</span>
+            <h2>Trade-offs, and what’s next</h2>
+            <p>We used <b>no motors or circuits</b>, so there’s nothing electrical to fail in the rain. We didn’t design for <b>one specific hood</b>, so both devices can work with different ones, at the cost of installing them first.</p>
+            <p>The final devices went to the client. The pins show what we’d improve next.</p>
+          </div><figure class="still"><img src="../../img/hood-hook/steps/11.webp" width="814" height="784" loading="lazy" alt="What we’d change next: a smoother slide and a cleaner finish on the hook, and a slimmer rim without the string"><figcaption>What we’d change next</figcaption></figure>
+        </section>
+      </div>
+        <div class="stage"></div>
+      </div>
+    </section>
+    <nav class="walk-rail" id="walk-rail" aria-label="Jump to a step, or the top or bottom of the page"><button type="button" class="wr-end" data-jump="top" aria-label="Top of page" title="Top of page">↑</button><ol id="walk-rail-steps"></ol><button type="button" class="wr-end" data-jump="end" aria-label="Bottom of page" title="Bottom of page">↓</button></nav>
+
+    <div class="wrap">
+<section class="docs" id="docs">
+        <div class="sec-label"><span class="num">↓</span>Project documents</div>
+        <div class="doc-list">
+          <a class="doc" href="../../docs/hood-hook/Nathaniel-McCullagh-Hood-Hook-Presentation.pdf" target="_blank" rel="noopener"><span class="d-kind">PDF · 12 slides</span><span class="d-title">Final presentation</span><span class="d-desc">The need, our design objectives, both devices, the test results, and next steps. Names are left out for privacy.</span><span class="d-go">Open →</span></a>
+        </div>
+      </section>
+      <div class="pager">
+        <a href="../am-radio/"><small>Previous</small><span>← Building a working AM radio</span></a>
+        <a class="next" href="../beam-test/"><small>Next project</small><span>Testing how 3D-printed beams fail →</span></a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span><span class="cmark">©</span> <span id="year">2026</span> Nathaniel McCullagh</span>
+      <span><a href="mailto:nathaniel.mccullagh@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/nathaniel-mccullagh" target="_blank" rel="noopener">LinkedIn</a> · <a href="../../resume/Nathaniel-McCullagh-Resume.pdf">Resume</a> · <a href="../../projects/">Portfolio</a> · <a href="../../beyond/">Beyond</a> · <a href="../../about/">About</a></span>
+    </div>
+  </footer>
+  <script src="../../js/site.js?v=154"></script>
+  <script src="../../js/effects.js?v=154"></script>
+  <script src="../../js/narration.js?v=154"></script>
+  <script src="../../js/flow.js?v=154"></script>
+  <script src="../../js/walks/hood-hook-model.js?v=154"></script>
+  <script src="../../js/walks/hood-hook.js?v=154"></script>
+  <script src="../../js/walk-rail.js?v=154"></script>
+</body>
+</html>

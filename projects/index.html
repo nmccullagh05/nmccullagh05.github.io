@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-fx="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio · Nathaniel McCullagh</title>
+  <meta name="description" content="Engineering projects by Nathaniel McCullagh: machine learning, biomechanical modeling, materials testing, circuits, CFD, and adaptive design.">
+  <link rel="canonical" href="https://nmccullagh05.github.io/projects/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nathaniel McCullagh">
+  <meta property="og:title" content="Portfolio · Nathaniel McCullagh">
+  <meta property="og:description" content="Engineering projects by Nathaniel McCullagh: machine learning, biomechanical modeling, materials testing, circuits, CFD, and adaptive design.">
+  <meta property="og:url" content="https://nmccullagh05.github.io/projects/">
+  <meta property="og:image" content="https://nmccullagh05.github.io/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#12110f">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="../fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("fun")==="on")document.documentElement.removeAttribute("data-fx")}catch(e){}</script>
+  <link rel="stylesheet" href="../css/style.css?v=154">
+  <link rel="stylesheet" href="../css/colours.css?v=154">
+</head>
+<body data-root="../">
+  <header class="site-header">
+    <div class="bar">
+      <button class="theme-btn" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+      <a class="brand" href="../">Nathaniel McCullagh</a>
+      <nav class="hdr-nav" aria-label="Site"><a href="../projects/" aria-current="page">Portfolio</a><a href="../about/">About</a><a href="../beyond/">Beyond<span class="nav-long"> Engineering</span></a><a class="hdr-resume" href="../resume/Nathaniel-McCullagh-Resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
+    </div>
+  </header>
+
+  <main class="projects-page">
+    <div class="wrap">
+      <div class="masthead">
+        <h1 class="pagetitle">Portfolio</h1>
+        <div class="sublabels"><span>Things I've built, tested, and modeled</span><span>9 projects</span></div>
+      </div>
+    </div>
+
+    <section class="wrap more-work featured" id="featured" aria-label="All projects">
+      <div class="mw-list packed">
+        <a class="mw" id="storms" href="storms/" style="--hue: var(--c-storm)"><span class="mw-star" role="img" aria-label="Featured"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6l-5.9 3.2 1.2-6.6L2.4 9.6l6.7-.9z" fill="currentColor"/></svg></span><div class="mw-media"><img src="../img/storms/cover.jpg" data-card="../img/cards/storms.jpg" alt="Weather map of one severe storm: radar rain in green, yellow, and red over gray satellite clouds" loading="lazy"></div><span class="mw-tag">Machine learning · Fall 2026 · Solo</span><h3>Classifying severe storms with deep learning</h3><p>I trained and tested an AI on satellite and radar pictures of 2,271 storms, then looked inside the model to see what it had learned.</p><span class="mw-read">Open the walkthrough →</span></a>
+        <a class="mw" id="gait-model" href="gait-model/" style="--hue: var(--c-gait)"><span class="mw-star" role="img" aria-label="Featured"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6l-5.9 3.2 1.2-6.6L2.4 9.6l6.7-.9z" fill="currentColor"/></svg></span><div class="mw-media"><img src="../img/gait-model/cover.jpg" data-card="../img/cards/gait-model.jpg" alt="Someone walking across the motion capture lab between cameras on tripods" loading="lazy"></div><span class="mw-tag">Modeling · Spring 2026 · Team of 3</span><h3>Modeling how added weight affects gait</h3><p>I wrote a model that predicts how carrying weight influences your gait. My team then recorded live trial data with an eight-camera setup to compare against the model’s predictions.</p><span class="mw-read">Open the walkthrough →</span></a>
+        <a class="mw" id="supply-drop-drone" href="supply-drop-drone/" style="--hue: var(--c-cfd)"><span class="mw-star" role="img" aria-label="Featured"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.6l-5.9 3.2 1.2-6.6L2.4 9.6l6.7-.9z" fill="currentColor"/></svg></span><div class="mw-media"><img src="../img/supply-drop-drone/cover.jpg" data-card="../img/cards/supply-drop-drone.jpg" alt="My team of three with the finished drone" loading="lazy"></div><span class="mw-tag">Aerospace · Fall 2026 · Team of 3</span><h3>Building a wave-triggered emergency supply drone</h3><p>My team built and flew a small drone. I designed the camera system that spots someone waving both arms for help.</p><span class="mw-read">Open the walkthrough →</span></a>
+        <a class="mw" id="am-radio" href="am-radio/" style="--hue: var(--c-radio)"><div class="mw-media"><img src="../img/am-radio/cover.jpg" data-card="../img/cards/am-radio.jpg" alt="The AM radio circuit wired on a breadboard" loading="lazy"></div><span class="mw-tag">Circuits · Fall 2025 · Solo</span><h3>Building a working AM radio</h3><p>I built a radio from individual parts, tuned it to a 600&nbsp;kHz transmitter, and measured the signal at every stage.</p><span class="mw-read">Open the walkthrough →</span></a>
+        <a class="mw" id="hood-hook" href="hood-hook/" style="--hue: var(--c-hood)"><div class="mw-media"><img src="../img/hood-hook/cover.jpg" data-card="../img/cards/hood-hook.jpg" alt="Hood Hook prototypes, from cardboard to the final 3D-printed part" loading="lazy"></div><span class="mw-tag">Design · Spring 2025 · Team of 4</span><h3>Hood Hook: helping a hiker raise her hood</h3><p>My team designed two devices to assist a hiker with limited arm movement in raising her own raincoat hood.</p><span class="mw-read">Open the walkthrough →</span></a>
+        <a class="mw" id="beam-test" href="beam-test/" style="--hue: var(--c-beam)"><div class="mw-media"><img src="../img/beam-test/cover.jpg" data-card="../img/cards/beam-test.jpg" alt="Printed beam folding on the Instron" loading="lazy"></div><span class="mw-tag">Testing · Fall 2025 · Team of 3</span><h3>Testing how 3D-printed beams fail</h3><p>I ran the machine that bent our printed plastic beams until they failed, and led the work to explain why.</p><span class="mw-read">Open the walkthrough →</span></a>
+        <a class="mw" id="cfd-heat-exchanger" href="cfd-heat-exchanger/" style="--hue: var(--c-cfd)"><div class="mw-media"><img src="../img/cfd-heat-exchanger/cover.jpg" data-card="../img/cards/cfd-heat-exchanger.jpg" alt="Velocity streamlines in the heat exchanger" loading="lazy"></div><span class="mw-tag">Thermal-fluids · Spring 2026 · Solo</span><h3>Simulating a heat exchanger</h3><p>I simulated hot water warming cold water through a metal heat exchanger at two speeds, then cross-checked the results by hand.</p><span class="mw-read">Open the walkthrough →</span></a>
+        <a class="mw" id="wind-tunnel" href="wind-tunnel/" style="--hue: var(--c-storm)"><div class="mw-media"><img src="../img/more/wind-tunnel.jpg" data-card="../img/cards/wind-tunnel.jpg" alt="Nathaniel and a friend in the lab beside the wind tunnel" loading="lazy"></div><span class="mw-tag">Aerospace and thermal-fluids · 2026</span><h3>Testing airfoils in a wind tunnel</h3><p>I used a wind tunnel to measure how air lifts, drags, and pushes on airfoils.</p><span class="mw-read">Open the walkthrough →</span></a>
+        <a class="mw" id="river-nitrate" href="river-nitrate/" style="--hue: var(--c-gait)"><div class="mw-media"><img src="../img/river-nitrate/map.jpg" data-card="../img/cards/river-nitrate.jpg" alt="Map of the United States in four raised blocks showing nitrate levels, with the Midwest far above the rest" loading="lazy"></div><span class="mw-tag">Data analysis · Spring 2026 · Team of 4</span><h3>Tracking nitrate pollution in US rivers</h3><p>My team combined 30 years of water records to identify where nitrate is highest and possible trends over time.</p><span class="mw-read">Open the walkthrough →</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span><span class="cmark">©</span> <span id="year">2026</span> Nathaniel McCullagh</span>
+      <span><a href="mailto:nathaniel.mccullagh@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/nathaniel-mccullagh" target="_blank" rel="noopener">LinkedIn</a> · <a href="../resume/Nathaniel-McCullagh-Resume.pdf">Resume</a> · <a href="../projects/">Portfolio</a> · <a href="../beyond/">Beyond</a> · <a href="../about/">About</a></span>
+    </div>
+  </footer>
+  <script src="../js/site.js?v=154"></script>
+  <script src="../js/deck.js?v=154"></script>
+  <script src="../js/effects.js?v=154"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-fx="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testing airfoils in a wind tunnel · Nathaniel McCullagh</title>
+  <meta name="description" content="Three wind tunnel labs: the drag of a flat plate and a streamlined body, lift and drag on a wing with an end plate and a raked winglet, and the pressure around a tapped airfoil.">
+  <link rel="canonical" href="https://nmccullagh05.github.io/projects/wind-tunnel/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nathaniel McCullagh">
+  <meta property="og:title" content="Testing airfoils in a wind tunnel · Nathaniel McCullagh">
+  <meta property="og:description" content="Three wind tunnel labs: the drag of a flat plate and a streamlined body, lift and drag on a wing with an end plate and a raked winglet, and the pressure around a tapped airfoil.">
+  <meta property="og:url" content="https://nmccullagh05.github.io/projects/wind-tunnel/">
+  <meta property="og:image" content="https://nmccullagh05.github.io/img/wind-tunnel/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#12110f">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preload" href="../../fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("fun")==="on")document.documentElement.removeAttribute("data-fx")}catch(e){}</script>
+  <link rel="stylesheet" href="../../css/style.css?v=154">
+  <link rel="stylesheet" href="../../css/walkthrough.css?v=154">
+  <link rel="stylesheet" href="../../css/colours.css?v=154">
+</head>
+<body class="read flow" data-root="../../" style="--hue: var(--c-storm)">
+  <header class="site-header">
+    <div class="bar">
+      <button class="theme-btn" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+      <a class="brand" href="../../">Nathaniel McCullagh</a>
+      <nav class="hdr-nav" aria-label="Site"><a href="../../projects/" aria-current="page">Portfolio</a><a href="../../about/">About</a><a href="../../beyond/">Beyond<span class="nav-long"> Engineering</span></a><a class="hdr-resume" href="../../resume/Nathaniel-McCullagh-Resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+    <div class="project-hero">
+      <a class="back" href="../">← Portfolio</a>
+      <h1>Testing airfoils in a wind tunnel</h1>
+      <div class="summary">
+        <div><span class="sum-k">What I did</span><p>Across three labs, I studied how air interacted with a variety of airfoils and other shapes in a wind tunnel. I collected data at various angles of attack and airspeeds, measuring dependent variables such as lift, drag, and pressure.</p></div>
+        <div><span class="sum-k">Result</span><p>A flat plate had many times the drag of a streamlined shape. Tilting a wing up gave it more lift, but only to a point. Past that angle, the air stopped following the wing and the lift dropped off, which is called a stall.</p></div>
+      </div>
+      <div class="walk-start"><a class="big-btn main" href="#walkthrough"><span class="fx-on">Scroll to walk through it yourself</span><span class="fx-off">Walk through it step by step</span> <span aria-hidden="true">↓</span></a><a class="big-btn" href="#docs">Skip to the documentation <span aria-hidden="true">→</span></a><a class="big-btn" href="../../docs/wind-tunnel/Nathaniel-McCullagh-Wind-Tunnel-Walkthrough.pdf" download>Download this walkthrough (PDF) <span aria-hidden="true">⤓</span></a></div>
+      <dl class="facts">
+        <div><dt>Courses</dt><dd>Human-Centered Aerospace Engineering Fundamentals; Engineering Foundations Studio III</dd></div>
+        <div><dt>When</dt><dd>Spring and fall 2026</dd></div>
+        <div><dt>Role</dt><dd>Solo for both aerospace labs. The drag lab was a team lab</dd></div>
+        <div><dt>Tools</dt><dd>TecQuipment AF1300 wind tunnel, force balance, and software, pressure display, Excel, Google Sheets</dd></div>
+      </dl>
+    </div>
+    </div>
+
+    <section class="walkband" id="walkthrough">
+      <div class="walk-head fx-off"><div class="sec-label"><span class="num">↓</span>Walkthrough</div><p>This is the simple version, with text and pictures. To see each step move as you scroll, turn on <b>The Better Experience</b> at the top of the page.</p></div>
+      <div class="scrolly three nocode">
+        <div class="steps">
+        <section class="step tall" data-scene="tunnel">
+          <div class="box">
+            <span class="num">01</span>
+            <h2>One tunnel, three labs</h2>
+            <p>All three labs ran in a <b>TecQuipment AF1300</b> wind tunnel. A fan pulls air past a model in the test section. In the first two, a <b>force balance</b> reads how hard the air pushes. In the third, small tubes read the pressure instead.</p>
+          </div><figure class="still"><img src="../../img/wind-tunnel/steps/01.webp" width="1184" height="805" loading="lazy" alt="A wind tunnel with a wing in its test section on a force balance, and the three labs: drag, lift, and pressure"><figcaption>Illustration of the tunnel</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="coef">
+          <div class="box">
+            <span class="num">02</span>
+            <h2>Turn a force into a fair number</h2>
+            <p>A bigger model or faster air makes a bigger force, so forces alone don’t compare. Dividing by the air’s density, its speed squared, and the model’s size leaves a <b>coefficient</b>: a number for the shape itself.</p>
+          </div><figure class="still"><img src="../../img/wind-tunnel/steps/02.webp" width="1059" height="683" loading="lazy" alt="The formula C = F divided by half rho V squared S, beside a cubic meter of air that weighs 1.2 kg"><figcaption>How a force becomes a coefficient</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="shapes">
+          <div class="box">
+            <span class="num">03</span>
+            <h2>Two shapes, very different air</h2>
+            <p>The balance also feels the stem that holds each model, so we measured a <b>dummy stem</b> on its own and subtracted it from every reading.</p>
+          </div><figure class="still"><img src="../../img/wind-tunnel/steps/03.webp" width="1185" height="812" loading="lazy" alt="Air breaking away behind a flat plate, and closing back up behind a streamlined shape"><figcaption>Illustration of the airflow. Both models are 50 mm across</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="drag">
+          <div class="box">
+            <span class="num">04</span>
+            <h2>Drag grows, the coefficient doesn’t</h2>
+            <p>From 15 to 35&nbsp;m/s, the plate’s drag climbs steeply with speed. Divide the speed out and it nearly flattens, at a coefficient of <b>1.35 to 1.56</b>.</p>
+            <p>The streamlined shape stayed <b>under 0.1</b>. One reading dipped below zero, which we put down to measurement error.</p>
+          </div><figure class="still"><img src="../../img/wind-tunnel/steps/04a.webp" width="1061" height="715" loading="lazy" alt="Drag force against speed: the flat plate climbs to 2 N while the streamlined shape stays near zero"><img src="../../img/wind-tunnel/steps/04b.webp" width="1061" height="715" loading="lazy" alt="Drag coefficient against speed: the flat plate stays between 1.35 and 1.56, and the streamlined shape stays under 0.1"><figcaption>Our measurements, with the stem’s own drag taken out: first the force, then the coefficient</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="tips">
+          <div class="box">
+            <span class="num">05</span>
+            <h2>One wing, two tips</h2>
+            <p>Next, I tested a small wing at <b>20&nbsp;m/s</b>, first with a flat end plate on the tip, then with a raked winglet. The winglet adds area, so its lift has to be divided by a bigger number.</p>
+          </div><figure class="still"><img src="../../img/wind-tunnel/steps/05.webp" width="1013" height="663" loading="lazy" alt="One wing from above with two tips: a flat end plate, 0.016 square meters, and a raked winglet, 0.020 square meters"><figcaption>The wing from above. Tip shapes are illustrations, sized to the areas I used</figcaption></figure>
+        </section>
+
+        <section class="step tall shots" data-scene="lift">
+          <div class="box">
+            <span class="num">06</span>
+            <h2>Tilt it and it lifts</h2>
+            <p>I tilted the wing about one degree at a time, from −5° to 20°, and read lift and drag at every stop. Lift climbs almost in a straight line while drag stays small.</p>
+            <p class="fx-on">Drag the angle yourself, and try both tips.</p>
+          </div><figure class="still"><img src="../../img/wind-tunnel/steps/06.webp" width="1155" height="766" loading="lazy" alt="The wing tilted to 12.9 degrees with 3.77 N of lift and 0.44 N of drag, above its lift curve"><figcaption>My measurements at 20 m/s. The arrows share one scale</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="stall">
+          <div class="box">
+            <span class="num">07</span>
+            <h2>Then it stalls</h2>
+            <p>Past a certain angle the air can’t follow the wing any more. Lift falls and drag jumps.</p>
+            <p>With the winglet, one more degree took drag from <b>0.58 to 1.06&nbsp;N</b>. Its lift peaked at <b>4.44&nbsp;N</b>, and the end plate’s at <b>3.68&nbsp;N</b>.</p>
+          </div><figure class="still"><img src="../../img/wind-tunnel/steps/07.webp" width="1035" height="745" loading="lazy" alt="Lift and drag from 10 to 20 degrees for both tips: lift peaks at 16 and 17 degrees, then falls as drag jumps"><figcaption>My measurements at 20 m/s, zoomed in on the last ten degrees</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="ratio">
+          <div class="box">
+            <span class="num">08</span>
+            <h2>How much lift per drag?</h2>
+            <p>Lift divided by drag tells you how efficient a wing is. With the winglet it peaked at <b>11.5 near 9°</b>.</p>
+            <p>With the end plate it’s all over the place. The balance read almost no drag at low angles, and dividing by nearly zero turns a tiny error into a huge swing.</p>
+          </div><figure class="still"><img src="../../img/wind-tunnel/steps/08a.webp" width="1083" height="730" loading="lazy" alt="Lift divided by drag with the winglet, peaking at 11.5 near 9 degrees"><img src="../../img/wind-tunnel/steps/08b.webp" width="1083" height="730" loading="lazy" alt="Lift divided by drag with the end plate, jumping to 216 where the drag read just 0.01 N"><figcaption>Lift divided by drag, worked out from the balance’s readings: first the winglet, then both tips</figcaption></figure>
+        </section>
+
+        <section class="step tall shots" data-scene="taps">
+          <div class="box">
+            <span class="num">09</span>
+            <h2>Twenty tiny holes</h2>
+            <p>In the last lab, I looked at where the lift comes from. This wing has <b>20 pressure taps</b>, small holes along both sides. I read every one at four angles and turned each into a <b>pressure coefficient</b>.</p>
+          </div><figure class="still"><img src="../../img/wind-tunnel/steps/09.webp" width="950" height="729" loading="lazy" alt="A wing with ten holes on each side, and how one hole’s reading becomes a pressure coefficient of -3.19"><figcaption>Tap positions are to scale along a 150 mm wing, on the sides I logged. The outline is an illustration</figcaption></figure>
+        </section>
+
+        <section class="step tall shots" data-scene="pressure">
+          <div class="box">
+            <span class="num">10</span>
+            <h2>Suction at the front</h2>
+            <p>Tilt the wing and the suction just behind the front edge deepens, from <b>−0.38 at 0°</b> to <b>−3.19 at 8°</b> and <b>−4.20 at 12°</b>. At 16° it collapses to <b>−0.71</b>: the wing has stalled.</p>
+          </div><figure class="still"><img src="../../img/wind-tunnel/steps/10.webp" width="1155" height="765" loading="lazy" alt="Pressure arrows around the wing at 8 degrees, longest just behind the front edge, with a peak of -3.19"><figcaption>Arrows out are suction, arrows in are pressure. Drawn the way I logged the taps, with the two sides swapped</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="integral">
+          <div class="box">
+            <span class="num">11</span>
+            <h2>Add it up and you get lift</h2>
+            <p>Adding up the pressure from tap to tap gives the lift. At 8° I got a coefficient of <b>−0.87</b>, about <b>9.3&nbsp;N</b>.</p>
+            <p>The minus sign is a clue. The suction sat on the taps I logged as the lower side, and a wing tilted up has it on top. The two sides got swapped in my log, so the wing was really lifting up. I’ve since fixed it in the report.</p>
+          </div><figure class="still"><img src="../../img/wind-tunnel/steps/11.webp" width="1087" height="715" loading="lazy" alt="The area between the two pressure curves at 8 degrees, adding up to a lift coefficient of -0.87, or -9.3 N"><figcaption>The area between each curve and zero, added up tap by tap</figcaption></figure>
+        </section>
+      </div>
+        <div class="stage"></div>
+      </div>
+    </section>
+    <nav class="walk-rail" id="walk-rail" aria-label="Jump to a step, or the top or bottom of the page"><button type="button" class="wr-end" data-jump="top" aria-label="Top of page" title="Top of page">↑</button><ol id="walk-rail-steps"></ol><button type="button" class="wr-end" data-jump="end" aria-label="Bottom of page" title="Bottom of page">↓</button></nav>
+
+    <div class="wrap">
+      <section class="docs" id="docs">
+        <div class="sec-label"><span class="num">↓</span>Project documents</div>
+        <div class="doc-list">
+          <a class="doc" href="../../docs/wind-tunnel/Nathaniel-McCullagh-Drag-Lab.pdf" target="_blank" rel="noopener"><span class="d-kind">PDF · 3 pages</span><span class="d-title">Drag lab report</span><span class="d-desc">Drag coefficients for the flat plate and the streamlined body from 15 to 35 m/s, and how each shape's drag changes with speed. A team report; names are left out for privacy. Corrected December 2026.</span><span class="d-go">Open →</span></a>
+          <a class="doc" href="../../docs/wind-tunnel/Nathaniel-McCullagh-Wing-Lab.pdf" target="_blank" rel="noopener"><span class="d-kind">PDF · 10 pages</span><span class="d-title">Wing and winglet lab report</span><span class="d-desc">Lift, drag, and pitching moment for the end plate and the raked winglet, with every table and plot. Corrected December 2026.</span><span class="d-go">Open →</span></a>
+          <a class="doc" href="../../docs/wind-tunnel/Nathaniel-McCullagh-Pressure-Lab.pdf" target="_blank" rel="noopener"><span class="d-kind">PDF · 9 pages</span><span class="d-title">Pressure tap lab report</span><span class="d-desc">Every tap reading at 0°, 8°, 12°, and 16°, the pressure coefficient plots, and the lift integration. Corrected December 2026.</span><span class="d-go">Open →</span></a>
+        </div>
+      </section>
+      <div class="pager">
+        <a href="../cfd-heat-exchanger/"><small>Previous</small><span>← Simulating a heat exchanger</span></a>
+        <a class="next" href="../river-nitrate/"><small>Next project</small><span>Tracking nitrate pollution in US rivers →</span></a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span><span class="cmark">©</span> <span id="year">2026</span> Nathaniel McCullagh</span>
+      <span><a href="mailto:nathaniel.mccullagh@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/nathaniel-mccullagh" target="_blank" rel="noopener">LinkedIn</a> · <a href="../../resume/Nathaniel-McCullagh-Resume.pdf">Resume</a> · <a href="../../projects/">Portfolio</a> · <a href="../../beyond/">Beyond</a> · <a href="../../about/">About</a></span>
+    </div>
+  </footer>
+  <script src="../../js/site.js?v=154"></script>
+  <script src="../../js/effects.js?v=154"></script>
+  <script src="../../js/narration.js?v=154"></script>
+  <script src="../../js/flow.js?v=154"></script>
+  <script src="../../js/walks/wind-tunnel.js?v=154"></script>
+  <script src="../../js/walk-rail.js?v=154"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-fx="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulating a heat exchanger · Nathaniel McCullagh</title>
+  <meta name="description" content="ANSYS CFD of a shell-and-tube heat exchanger at two flow speeds, checked against NTU-effectiveness hand calculations.">
+  <link rel="canonical" href="https://nmccullagh05.github.io/projects/cfd-heat-exchanger/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nathaniel McCullagh">
+  <meta property="og:title" content="Simulating a heat exchanger · Nathaniel McCullagh">
+  <meta property="og:description" content="ANSYS CFD of a shell-and-tube heat exchanger at two flow speeds, checked against NTU-effectiveness hand calculations.">
+  <meta property="og:url" content="https://nmccullagh05.github.io/projects/cfd-heat-exchanger/">
+  <meta property="og:image" content="https://nmccullagh05.github.io/img/cfd-heat-exchanger/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#12110f">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preload" href="../../fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("fun")==="on")document.documentElement.removeAttribute("data-fx")}catch(e){}</script>
+  <link rel="stylesheet" href="../../css/style.css?v=154">
+  <link rel="stylesheet" href="../../css/walkthrough.css?v=154">
+  <link rel="stylesheet" href="../../css/colours.css?v=154">
+</head>
+<body class="read flow" data-root="../../" style="--hue: var(--c-cfd)">
+  <header class="site-header">
+    <div class="bar">
+      <button class="theme-btn" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+      <a class="brand" href="../../">Nathaniel McCullagh</a>
+      <nav class="hdr-nav" aria-label="Site"><a href="../../projects/" aria-current="page">Portfolio</a><a href="../../about/">About</a><a href="../../beyond/">Beyond<span class="nav-long"> Engineering</span></a><a class="hdr-resume" href="../../resume/Nathaniel-McCullagh-Resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+    <div class="project-hero">
+      <a class="back" href="../">← Portfolio</a>
+      <h1>Simulating a heat exchanger</h1>
+      <div class="summary">
+        <div><span class="sum-k">What I did</span><p>A heat exchanger warms cold water by running it past hot water, without the two ever mixing. On a computer, I simulated two trials: one where the water moves at 0.5&nbsp;m/s and one where it moves at 0.05&nbsp;m/s. I then cross-checked the results against my hand calculations.</p></div>
+        <div><span class="sum-k">Result</span><p>In my hand calculations, running the water ten times slower raised its exit temperature from 15.3&nbsp;°C to 39.1&nbsp;°C. The simulation showed the same trend halfway through the heat exchanger, but the hot water cooled much more than I had calculated.</p></div>
+      </div>
+      <div class="walk-start"><a class="big-btn main" href="#walkthrough"><span class="fx-on">Scroll to walk through it yourself</span><span class="fx-off">Walk through it step by step</span> <span aria-hidden="true">↓</span></a><a class="big-btn" href="#docs">Skip to the documentation <span aria-hidden="true">→</span></a><a class="big-btn" href="../../docs/cfd-heat-exchanger/Nathaniel-McCullagh-CFD-Walkthrough.pdf" download>Download this walkthrough (PDF) <span aria-hidden="true">⤓</span></a></div>
+      <dl class="facts">
+        <div><dt>Course</dt><dd>Engineering Foundations Studio III</dd></div>
+        <div><dt>When</dt><dd>Spring 2026</dd></div>
+        <div><dt>Role</dt><dd>Solo. Geometry and mesh were provided; I set up and ran the cases, post-processed, and did the hand calcs</dd></div>
+        <div><dt>Tools</dt><dd>ANSYS 2025 R2 (Student), NTU-effectiveness method</dd></div>
+      </dl>
+    </div>
+    </div>
+
+    <section class="walkband" id="walkthrough">
+      <div class="walk-head fx-off"><div class="sec-label"><span class="num">↓</span>Walkthrough</div><p>This is the simple version, with text and pictures. To see each step move as you scroll, turn on <b>The Better Experience</b> at the top of the page.</p></div>
+      <div class="scrolly three nocode">
+        <div class="steps">
+        <section class="step tall" data-scene="exchanger">
+          <div class="box">
+            <span class="num">01</span>
+            <h2>Two streams, one wall</h2>
+            <p>In a <b>shell-and-tube heat exchanger</b>, hot water flows through the outer shell and cold water through the tube inside. They never touch. In <b>counter-flow</b> they run in opposite directions, which keeps a temperature difference along the whole length.</p>
+          </div><figure class="still"><img src="../../img/cfd-heat-exchanger/steps/01.webp" width="1160" height="814" loading="lazy" alt="A shell-and-tube heat exchanger, with hot water in at 95 °C and cold water in at 12 °C, running in opposite directions"><figcaption>Drawn from the same view and proportions as my ANSYS model</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="wall">
+          <div class="box">
+            <span class="num">02</span>
+            <h2>Everything goes through the wall</h2>
+            <p>All the heat has to cross the tube’s wall, so three things set how much gets through: how much wall there is, how easily heat passes, and how different the two sides are.</p>
+          </div><figure class="still"><img src="../../img/cfd-heat-exchanger/steps/02.webp" width="917" height="606" loading="lazy" alt="The exchanger seen from the end: cold water in the tube, hot water around it, 31.4 square meters of wall, and 1,500 watts per square meter for each degree"><figcaption>End view, to scale. The 1,500 W/m²·K was given in the assignment</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="setup">
+          <div class="box">
+            <span class="num">03</span>
+            <h2>Two runs, ten times apart</h2>
+            <p>I ran two cases in ANSYS, at <b>0.5 m/s</b> and <b>0.05 m/s</b>, with hot water coming in at 95&nbsp;°C and cold at 12&nbsp;°C. At those speeds water crosses a 10 m tube in 20 seconds, or in 200.</p>
+            <p>The geometry and mesh were provided. I set up and ran the cases and did the rest.</p>
+          </div><figure class="still"><img src="../../img/cfd-heat-exchanger/steps/03.webp" width="1035" height="749" loading="lazy" alt="After 18 seconds, the fast water is 9.1 m along the tube and the slow water is 0.9 m along"><figcaption>How far water gets at each inlet speed</figcaption></figure>
+        </section>
+
+        <section class="step tall shots" data-scene="handcalc">
+          <div class="box">
+            <span class="num">04</span>
+            <h2>Hand calculations first</h2>
+            <p>Before trusting a simulation, I wanted my own prediction. The <b>NTU-effectiveness method</b> compares the wall with the flow, and tells you what share of the possible heat gets across.</p>
+            <p>Slow water leaves far warmer, but look at the total: with a tenth of the water, only about 18% <i>less</i> heat crosses.</p>
+          </div><figure class="still"><img src="../../img/cfd-heat-exchanger/steps/04.webp" width="1186" height="818" loading="lazy" alt="A table of my hand calculation: the cold water leaves at 15.3 °C at 0.5 m/s, and at 39.1 °C at 0.05 m/s"><figcaption>My hand calculation, start to finish</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="profile">
+          <div class="box">
+            <span class="num">05</span>
+            <h2><span class="fx-on">Change the speed yourself</span><span class="fx-off">What slowing the water does</span></h2>
+            <p>Here’s that calculation along the whole exchanger. Slow the water down and the cold line climbs, because each liter spends longer next to the hot side.</p>
+            <p>I kept U at the given 1,500 W/m²·K. Really, slower flow lowers U too, so the true gain would be smaller.</p>
+          </div><figure class="still"><img src="../../img/cfd-heat-exchanger/steps/05.webp" width="1105" height="765" loading="lazy" alt="Hot and cold temperatures along the exchanger at the slow speed: the cold line climbs from 12 to 39.1 °C"><figcaption>My hand calculation along the exchanger, with the same 1,500 W/m²·K at every speed</figcaption></figure>
+        </section>
+
+        <section class="step tall tour" data-scene="temperature">
+          <div class="box">
+            <span class="num">06</span>
+            <h2>What the CFD shows</h2>
+            <p>This is my <b>ANSYS</b> result at 0.5 m/s, sliced down the middle. The hand calculation gives one number for each outlet. The simulation shows what happens everywhere in between.</p>
+          </div><figure class="still"><img src="../../img/cfd-heat-exchanger/steps/06.webp" width="1042" height="811" loading="lazy" alt="A slice through the simulated exchanger: a cold core, hot water in the shell, and a thin band of change at the wall"><figcaption>My ANSYS result at 0.5 m/s: a slice down the middle</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="slow">
+          <div class="box">
+            <span class="num">07</span>
+            <h2>Slow it down 10×</h2>
+            <p>At a tenth of the speed, the heat has time to reach the center. Halfway along, the middle of the tube goes from about <b>14&nbsp;°C</b> to about <b>54&nbsp;°C</b>.</p>
+          </div><figure class="still"><img src="../../img/cfd-heat-exchanger/steps/07.webp" width="1042" height="844" loading="lazy" alt="The two runs side by side: a cold core at 0.5 m/s, and a much warmer one at 0.05 m/s"><figcaption>Two ANSYS runs, one color scale</figcaption></figure>
+        </section>
+
+        <section class="step tall shots" data-scene="bands">
+          <div class="box">
+            <span class="num">08</span>
+            <h2>Who’s still cold, who’s still hot</h2>
+            <p>I also plotted narrow bands of temperature. At full speed, water under 30&nbsp;°C runs the whole length of the tube. Slowed down, it’s mostly gone past the first few meters, and nothing in the shell is above 70&nbsp;°C beyond the inlet pipe.</p>
+          </div><figure class="still"><img src="../../img/cfd-heat-exchanger/steps/08a.webp" width="1044" height="844" loading="lazy" alt="Water between 10 and 30 °C fills the tube in the fast run and only the first few meters in the slow run"><img src="../../img/cfd-heat-exchanger/steps/08b.webp" width="1044" height="844" loading="lazy" alt="Water between 70 and 90 °C fills part of the shell in the fast run and only the inlet pipe in the slow run"><figcaption>The same two runs, zoomed in to one band of temperatures: first the cold water, then the hot</figcaption></figure>
+        </section>
+
+        <section class="step tall shots" data-scene="velocity">
+          <div class="box">
+            <span class="num">09</span>
+            <h2>How the water actually moves</h2>
+            <p>The hand method treats each stream as one even flow. The streamlines show the tube moving fast while the shell water drifts and curls around it.</p>
+          </div><figure class="still"><img src="../../img/cfd-heat-exchanger/steps/09.webp" width="1042" height="810" loading="lazy" alt="Streamlines through the exchanger, with the tube outlined as the fast lane at about 0.6 m/s"><figcaption>My ANSYS streamlines at 0.5 m/s. Color is speed</figcaption></figure>
+        </section>
+
+        <section class="step tall snug" data-scene="differ">
+          <div class="box">
+            <span class="num">10</span>
+            <h2>Do they agree?</h2>
+            <p>Halfway along, they agree on the direction: slowing down warms the cold water and cools the hot water in both. They don’t agree on the size. In the simulation the hot water cools far more than I calculated, and in the slow run the cold water warms far more too.</p>
+            <p>Part of it is the hot flow. By hand I ran it at full speed through the whole <b>3.5&nbsp;m²</b> shell. In the simulation it enters through a much narrower pipe, so there’s less hot water and it cools further. That doesn’t explain the extra warming. The slow run also looks wrong near the tube’s outlet: the water cools from about <b>54&nbsp;°C</b> to about <b>27&nbsp;°C</b> there, which heating can’t do. I’d check the outlet’s settings before trusting the sizes.</p>
+          </div><figure class="still"><img src="../../img/cfd-heat-exchanger/steps/10.webp" width="1160" height="776" loading="lazy" alt="Hand calculation against ANSYS halfway along: 13.7 and 14 °C, 26.7 and 54 °C, 94.7 and 71 °C, and 93.0 and 56 °C"><figcaption>Halfway along the exchanger. The ANSYS values are approximate, read by color in the middle of each stream</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="change">
+          <div class="box">
+            <span class="num">11</span>
+            <h2>What I’d change</h2>
+            <p>The brief asked if the shell water could go on a garden. By my hand calculation it leaves above 90&nbsp;°C, far too hot. I proposed more tube area or fins, baffles to stir the flow, thinner copper walls, and <b>slower hot-side flow</b>.</p>
+            <p><span class="fx-on">Try it: more area</span><span class="fx-off">More area</span> only helps up to a point. Cutting the hot flow is what moves the limit.</p>
+          </div><figure class="still"><img src="../../img/cfd-heat-exchanger/steps/11.webp" width="1110" height="792" loading="lazy" alt="Outlet temperatures as the tube area grows to 20 times: both curves level off, and the hot water can’t leave below 81.9 °C"><figcaption>My hand calculation at 0.05 m/s, with a bigger exchanger</figcaption></figure>
+        </section>
+      </div>
+        <div class="stage"></div>
+      </div>
+    </section>
+    <nav class="walk-rail" id="walk-rail" aria-label="Jump to a step, or the top or bottom of the page"><button type="button" class="wr-end" data-jump="top" aria-label="Top of page" title="Top of page">↑</button><ol id="walk-rail-steps"></ol><button type="button" class="wr-end" data-jump="end" aria-label="Bottom of page" title="Bottom of page">↓</button></nav>
+
+    <div class="wrap">
+<section class="docs" id="docs">
+        <div class="sec-label"><span class="num">↓</span>Project documents</div>
+        <div class="doc-list">
+          <a class="doc" href="../../docs/cfd-heat-exchanger/Nathaniel-McCullagh-CFD-Report.pdf" target="_blank" rel="noopener"><span class="d-kind">PDF · 13 pages</span><span class="d-title">CFD report</span><span class="d-desc">The setup, the contours and streamlines at both speeds, the NTU-effectiveness hand calculations, and the design changes. Corrected December 2026.</span><span class="d-go">Open →</span></a>
+        </div>
+      </section>
+      <div class="pager">
+        <a href="../beam-test/"><small>Previous</small><span>← Testing how 3D-printed beams fail</span></a>
+        <a class="next" href="../wind-tunnel/"><small>Next project</small><span>Testing airfoils in a wind tunnel →</span></a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span><span class="cmark">©</span> <span id="year">2026</span> Nathaniel McCullagh</span>
+      <span><a href="mailto:nathaniel.mccullagh@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/nathaniel-mccullagh" target="_blank" rel="noopener">LinkedIn</a> · <a href="../../resume/Nathaniel-McCullagh-Resume.pdf">Resume</a> · <a href="../../projects/">Portfolio</a> · <a href="../../beyond/">Beyond</a> · <a href="../../about/">About</a></span>
+    </div>
+  </footer>
+  <script src="../../js/site.js?v=154"></script>
+  <script src="../../js/effects.js?v=154"></script>
+  <script src="../../js/narration.js?v=154"></script>
+  <script src="../../js/flow.js?v=154"></script>
+  <script src="../../js/walks/cfd-heat-exchanger.js?v=154"></script>
+  <script src="../../js/walk-rail.js?v=154"></script>
+</body>
+</html>

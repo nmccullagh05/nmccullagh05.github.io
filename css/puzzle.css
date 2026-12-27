@@ -1,0 +1,88 @@
+/* Beyond engineering, Fun Mode: a conveyor belt of puzzle pieces (js/puzzle.js). Nothing here shows with Fun Mode off. */
+/* the plain board stays out of sight until the puzzle is ready. If the script never arrives, the board shows by itself */
+html:not([data-fx="off"]):not(.belted) .board { visibility: hidden; animation: board-show 1ms 3s forwards !important; }
+@keyframes board-show { to { visibility: visible; } }
+.bt-svh { position: absolute; left: 0; top: 0; width: 0; height: 100vh; height: 100svh; visibility: hidden; pointer-events: none; }
+.bt-run { position: relative; }
+.bt-stage { position: sticky; }
+.belted .bt-stage .hero { padding-bottom: 14px !important; }
+.belted .bt-stage .board-sec { max-width: none; margin: 0; padding: 0; }
+.belted .site-footer { margin-top: 20px; }
+
+/* the belt: a rail along each edge, ribbed rubber between them */
+.board.conv {
+  display: block; columns: auto; width: var(--vw); margin: 0; padding: 0; aspect-ratio: auto; container-type: normal; border: 0; border-radius: 0; box-sizing: border-box;
+  background: #35322e; overflow: hidden; overflow: clip; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.board.conv.pulling, .board.conv.pulling .jig { cursor: grabbing !important; }
+.board.conv::before, .board.conv::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 9px; z-index: 60; pointer-events: none;
+  background: linear-gradient(#e2ddd3, #a39c90 55%, #7d766b); box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+}
+.board.conv::before { top: 0; } .board.conv::after { bottom: 0; }
+.bt { position: absolute; left: 0; top: 0; height: 100%; will-change: transform; }
+.bt::before {
+  content: ""; position: absolute; inset: 9px 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, #f2c200 0 26px, transparent 26px 52px) 0 5px / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, #f2c200 0 26px, transparent 26px 52px) 0 calc(100% - 5px) / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.055) 0 2px, transparent 2px 24px, rgba(0, 0, 0, 0.16) 24px 26px);
+}
+
+/* a piece */
+.board.conv .pin.jig:not([hidden]) {
+  display: block; position: absolute; left: 0; top: 0; margin: 0; padding: 0; background: none; border-radius: 0; box-shadow: none; pointer-events: none; cursor: grab; outline: none; transform-origin: 50% 50%;
+  transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.15), translate 0.18s ease; -webkit-tap-highlight-color: transparent;
+}
+.board.conv .pin.jig::before, .board.conv .pin.jig::after { display: none; }
+.jig { --jc: var(--pb); --ji: #fff; --pc: var(--pb); }
+.jig[data-tone="r"] { --jc: var(--pr); --pc: var(--pr); }
+.jig[data-tone="y"] { --jc: var(--py); --ji: #12110f; --pc: var(--py); }
+[data-theme="dark"] .jig { --ji: #12110f; }
+.jig-cut { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.jig-side { fill: color-mix(in srgb, var(--jc) 45%, #000); stroke: rgba(0, 0, 0, 0.35); stroke-width: 1.6; transform: translateY(1.7px); pointer-events: none; }
+.jig-face { fill: var(--jc); stroke: rgba(255, 255, 255, 0.6); stroke-width: 0.8; pointer-events: auto; }
+[data-theme="dark"] .jig-face { stroke: rgba(0, 0, 0, 0.45); }
+.jig-fit { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; pointer-events: none; }
+.jig:hover .jig-face { stroke: #fff; stroke-width: 1.6; }
+.jig:focus-visible:not(.tapped) .jig-face { stroke: #fff; stroke-width: 3; }
+.board.conv .pin.jig.held { cursor: grabbing; translate: 0 -5px; transition: translate 0.18s ease; }
+.jig.held .jig-side { transform: translateY(5px); fill: rgba(0, 0, 0, 0.45); stroke: none; }
+.jig .pz { display: block; position: absolute; inset: 0; pointer-events: none; color: var(--ji); }
+.jig .pz-in { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.jig .pz-in > img, .jig .pz-in > .art, .jig .pz-in > video { flex: none; display: block; aspect-ratio: auto; object-fit: contain; margin: 0; border-radius: 3px; }
+.jig .pz-in > .art { overflow: hidden; background: #12110f; }
+.jig .pz-in > .art svg { display: block; width: 100%; height: 100%; }
+.jig figcaption { flex: none; width: 100%; margin: calc(var(--k) * 3.4px) 0 0 !important; padding: 0; font-size: 0 !important; line-height: 0 !important; color: inherit !important; }
+.jig figcaption b { display: block; margin: 0; font-size: var(--fs); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; color: inherit; }
+.jig.bare figcaption { display: none; }
+.board.conv .jig .pz-in > q { display: block; margin: 0; font-family: var(--font); font-size: var(--fs); font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; color: inherit; }
+.board.conv .jig .pz-in > small { display: block; margin: calc(var(--fs) * 0.5) 0 0; font-size: max(calc(var(--fs) * 0.72), 10px); font-weight: 600; line-height: 1.2; letter-spacing: 0; text-transform: none; color: inherit; }
+.board.conv .jig.short .pz-in > q { font-size: 0; line-height: 0; }
+.board.conv .jig.short .pz-in > q::before { content: "“"; display: block; height: calc(var(--fs) * 1.5); font: 800 calc(var(--fs) * 2.6) / 1 var(--font); opacity: 0.8; }
+.board.conv .jig.short .pz-in > q::after { content: none; }
+.board.conv .jig.short .pz-in > small { margin: 0; font-size: var(--fs); font-weight: 700; line-height: 1.15; }
+.board.conv .jig.bare .pz-in > small { display: none; }
+
+/* where the piece in hand will click in */
+.bt-glow { position: absolute; left: 0; top: 0; z-index: 9999; pointer-events: none; }
+.bt-glow svg { display: block; overflow: visible; }
+.bt-glow path { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; filter: drop-shadow(0 0 5px #fff); }
+.board.conv .pin.jig.click { animation: jig-click 0.34s ease calc(var(--n) * 0.05s); }
+@keyframes jig-click { 40% { translate: 0 -7px; } }
+.board.conv.whole .pin.jig.click { animation: jig-wave 0.7s ease calc(0.25s + var(--n) * 0.1s); }
+@keyframes jig-wave { 40% { translate: 0 -14px; } }
+.board.conv.still .pin.jig:not([hidden]) { transition: none; }
+
+/* under the belt: how far along it is, and what's joined */
+.bt-bar { display: flex; align-items: center; justify-content: flex-end; gap: 14px; box-sizing: border-box; height: 44px; padding: 0 24px; font-size: 14.5px; color: var(--ink-2); }
+.bt-way { flex: 1; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 14%, transparent); overflow: hidden; }
+.bt-way i { display: block; height: 100%; border-radius: 2px; background: var(--pb); transform: scaleX(var(--way, 0)); transform-origin: 0 50%; }
+.bt-count { font-weight: 600; color: var(--ink); }
+.bt-count:empty { display: none; }
+.bt-again { display: none; padding: 7px 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font: 600 13.5px/1.1 var(--font); cursor: pointer; }
+.bt-bar.some .bt-again { display: block; }
+.bt-again:hover { border-color: var(--ink); }
+.bt-again:focus-visible { outline: 3px solid var(--pb); outline-offset: 2px; }
+@media (max-width: 700px) { .bt-bar { padding: 0 12px; gap: 10px; font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .board.conv .pin.jig:not([hidden]) { transition: none; } .board.conv .pin.jig.click, .board.conv.whole .pin.jig.click { animation: none; } }

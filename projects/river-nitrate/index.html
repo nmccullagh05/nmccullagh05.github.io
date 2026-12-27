@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" data-fx="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tracking nitrate pollution in US rivers · Nathaniel McCullagh</title>
+  <meta name="description" content="Thirty years of public water records, cleaned and compared in MATLAB to find where nitrate is highest in US rivers and whether it is rising.">
+  <link rel="canonical" href="https://nmccullagh05.github.io/projects/river-nitrate/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nathaniel McCullagh">
+  <meta property="og:title" content="Tracking nitrate pollution in US rivers · Nathaniel McCullagh">
+  <meta property="og:description" content="Thirty years of public water records, cleaned and compared in MATLAB to find where nitrate is highest in US rivers and whether it is rising.">
+  <meta property="og:url" content="https://nmccullagh05.github.io/projects/river-nitrate/">
+  <meta property="og:image" content="https://nmccullagh05.github.io/img/river-nitrate/map.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#12110f">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preload" href="../../fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("fun")==="on")document.documentElement.removeAttribute("data-fx")}catch(e){}</script>
+  <link rel="stylesheet" href="../../css/style.css?v=154">
+  <link rel="stylesheet" href="../../css/walkthrough.css?v=154">
+  <link rel="stylesheet" href="../../css/colours.css?v=154">
+</head>
+<body class="read flow" data-root="../../" style="--hue: var(--c-gait)">
+  <header class="site-header">
+    <div class="bar">
+      <button class="theme-btn" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+      <a class="brand" href="../../">Nathaniel McCullagh</a>
+      <nav class="hdr-nav" aria-label="Site"><a href="../../projects/" aria-current="page">Portfolio</a><a href="../../about/">About</a><a href="../../beyond/">Beyond<span class="nav-long"> Engineering</span></a><a class="hdr-resume" href="../../resume/Nathaniel-McCullagh-Resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+    <div class="project-hero">
+      <a class="back" href="../">← Portfolio</a>
+      <h1>Tracking nitrate pollution in US rivers</h1>
+      <div class="summary">
+        <div><span class="sum-k">What I did</span><p>Nitrate is a form of nitrogen that washes into rivers from fertilizer and wastewater, where it can harm wildlife and drinking water. My team combined and cleaned 30 years of public water records. Then we looked for where nitrate is highest and whether it’s getting worse.</p></div>
+        <div><span class="sum-k">Result</span><p>The Midwest stood out. Its typical nitrate level was more than twice the West’s and about three times the Northeast’s. In our cleaned data, it was also the only region where nitrate clearly climbed over the 30 years.</p></div>
+      </div>
+      <div class="walk-start"><a class="big-btn main" href="#walkthrough"><span class="fx-on">Scroll to walk through it yourself</span><span class="fx-off">Walk through it step by step</span> <span aria-hidden="true">↓</span></a><a class="big-btn" href="#docs">Skip to the documentation <span aria-hidden="true">→</span></a><a class="big-btn" href="../../docs/river-nitrate/Nathaniel-McCullagh-Nitrate-Walkthrough.pdf" download>Download this walkthrough (PDF) <span aria-hidden="true">⤓</span></a></div>
+      <dl class="facts">
+        <div><dt>Course</dt><dd>Engineering Foundations Studio IV</dd></div>
+        <div><dt>When</dt><dd>Spring 2026</dd></div>
+        <div><dt>Role</dt><dd>Team of 4, work shared across every part</dd></div>
+        <div><dt>Tools</dt><dd>MATLAB, EPA and USGS water data, hypothesis testing</dd></div>
+      </dl>
+    </div>
+    </div>
+
+    <section class="walkband" id="walkthrough">
+      <div class="walk-head fx-off"><div class="sec-label"><span class="num">↓</span>Walkthrough</div><p>This is the simple version, with text and pictures. To see each step move as you scroll, turn on <b>The Better Experience</b> at the top of the page.</p></div>
+      <div class="scrolly three nocode">
+        <div class="steps">
+        <section class="step tall" data-scene="ask">
+          <div class="box">
+            <span class="num">01</span>
+            <h2>Three questions</h2>
+            <p>Nitrate is a form of nitrogen. Rain washes it off fertilized fields and into rivers. Some also comes from wastewater. Too much can harm wildlife and drinking water.</p>
+            <p>We had public water records from <b>1990 to 2019</b>, and three questions to answer.</p>
+          </div><figure class="still"><img src="../../img/river-nitrate/steps/01.webp" width="1205" height="800" loading="lazy" alt="Rain washing fertilizer off a field into a river, wastewater from a building, and our three questions: where, when, and getting worse"><figcaption>An illustration of how nitrate gets into a river</figcaption></figure>
+        </section>
+
+        <section class="step tall shots" data-scene="merge">
+          <div class="box">
+            <span class="num">02</span>
+            <h2>Match each measurement to a place</h2>
+            <p>The records came from the EPA and the US Geological Survey in six files: three of measurements and three of places.</p>
+            <p>A measurement only came with a site number. We matched the numbers so each one also had a <b>latitude and longitude</b>.</p>
+            <div class="cb"><span class="cf">Nitrogen_Task1.m</span><code><span class="cl">site = unique(site, 'rows');</span><span class="cl">data = innerjoin(bio, site, 'Keys', 'MonitoringLocationIdentifier');</span></code></div>
+          </div><figure class="still"><img src="../../img/river-nitrate/steps/02.webp" width="886" height="749" loading="lazy" alt="Four measurements matched to their places by site number, 4,463,357 in all"><figcaption>Four real rows from our data</figcaption></figure>
+        </section>
+
+        <section class="step tall shots" data-scene="sift">
+          <div class="box">
+            <span class="num">03</span>
+            <h2>Keep only what we can use</h2>
+            <p>The files held measurements of every kind. We kept <b>nitrate</b>, its close relative nitrite, and the two measured together.</p>
+            <p>Then we dropped blank results and anything under 0.001 milligrams per liter (mg/L). About one in seven measurements was left.</p>
+            <div class="cb"><span class="cf">Nitrogen_Task1.m</span><code><span class="cl wide">isNitrite = contains(name,"Nitrite","IgnoreCase",true);</span><span class="cl wide">isNitrate = contains(name,"Nitrate","IgnoreCase",true) &amp; ~isNitrite;</span><span class="cl">data = data(isNitrate | isNitrite, :);</span><span class="cl">data = data(data.ResultMeasureValue &gt;= 0.001, :);</span></code></div>
+          </div><figure class="still two"><img src="../../img/river-nitrate/steps/03a.webp" width="961" height="708" loading="lazy" alt="A big grid of gray dots for 4,463,357 measurements of all kinds"><img src="../../img/river-nitrate/steps/03b.webp" width="961" height="708" loading="lazy" alt="A small grid of green dots for the 632,165 we could use"><figcaption>Each dot is 10,000 measurements</figcaption></figure>
+        </section>
+
+        <section class="step tall shots" data-scene="sort">
+          <div class="box">
+            <span class="num">04</span>
+            <h2>Sort them into four regions</h2>
+            <p>We drew a box on the map for each region, using latitude and longitude. Where two boxes overlap, the later one wins.</p>
+            <div class="cb"><span class="cf">Nitrogen_Task1.m</span><code><span class="cl">data.Region(lat &gt;= 24 &amp; lat &lt;= 37 &amp; lon &gt;= -106 &amp; lon &lt;= -75) = "South";</span><span class="cl">data.Region(lat &gt;= 36 &amp; lat &lt;= 50 &amp; lon &gt;= -105 &amp; lon &lt;= -80) = "Midwest";</span><span class="cl">data.Region(lat &gt;= 38 &amp; lat &lt;= 48 &amp; lon &gt;= -82 &amp; lon &lt;= -66) = "Northeast";</span><span class="cl">data.Region(lat &gt;= 31 &amp; lat &lt;= 49 &amp; lon &gt;= -125 &amp; lon &lt;= -102) = "West";</span><span class="cl">data(data.Region == "Unknown", :) = [];</span></code></div>
+          </div><figure class="still"><img src="../../img/river-nitrate/steps/04.webp" width="1122" height="745" loading="lazy" alt="A US map of measuring places colored by region: West, Midwest, South, and Northeast"><figcaption>Each dot is a place where nitrate was measured. A sample of 1,680</figcaption></figure>
+        </section>
+
+        <section class="step tall shots" data-scene="trim">
+          <div class="box">
+            <span class="num">05</span>
+            <h2>Trim the extremes</h2>
+            <p>Some readings were huge. To decide what counts as extreme, we measured how far a typical reading sits from the median. That distance is called the <b>MAD</b>.</p>
+            <div class="eq"><span class="cf">Spread, and the cutoff</span><math display="block"><mrow><mtext>MAD</mtext><mo>=</mo><mtext>median</mtext><mrow><mo>(</mo><mrow><mo>|</mo><mi>x</mi><mo>−</mo><mtext>median</mtext><mo>|</mo></mrow><mo>)</mo></mrow></mrow></math><p>Keep readings within 3 MADs of the median: 0.083 + 3 × 0.078 = 0.317.</p></div>
+            <div class="cb"><span class="cf">Nitrogen_Task1.m</span><code><span class="cl">med = median(x);</span><span class="cl">madVal = mad(x,1);</span><span class="cl">high = med + 3*madVal;</span><span class="cl">data = data(x &gt;= low &amp; x &lt;= high, :);</span></code></div>
+          </div><figure class="still"><img src="../../img/river-nitrate/steps/05.webp" width="1111" height="668" loading="lazy" alt="Most readings are near zero: the median is 0.083, and readings past the 0.317 cutoff are in pink"><figcaption>How often each nitrate or nitrite level turned up, in mg/L</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="shape">
+          <div class="box">
+            <span class="num">06</span>
+            <h2>Most readings are low</h2>
+            <p>Now we could look at nitrate alone. Most readings are low, with a long tail of higher ones.</p>
+            <p>The tail pulls the average up to 0.092. The median, the reading in the middle, is only <b>0.052</b>. So we mostly compared medians.</p>
+            <div class="eq"><span class="cf">The average</span><math display="block"><mrow><mover accent="true"><mi>x</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub></mrow></math><p>Every reading counts, so a few high ones pull it up.</p></div>
+            <div class="cb"><span class="cf">Nitrogen_Task2.m</span><code><span class="cl">nitrateStats = computeStats(nitrate.ResultMeasureValue);</span></code></div>
+          </div><figure class="still"><img src="../../img/river-nitrate/steps/06.webp" width="1100" height="644" loading="lazy" alt="Nitrate readings with a long tail to the right: the median is 0.052, and the mean is 0.092"><figcaption>All 85,207 nitrate readings, in mg/L</figcaption></figure>
+        </section>
+
+        <section class="step tall shots" data-scene="bell">
+          <div class="box">
+            <span class="num">07</span>
+            <h2>Is it a bell curve?</h2>
+            <p>Many common tests assume the data follows a bell curve. This test finds the <b>widest gap</b> between our data and a perfect one.</p>
+            <p>Ours was 0.175, and the limit was about 0.003. Taking logs helped, but not enough. So we used tests that compare ranks instead.</p>
+            <div class="eq"><span class="cf">Lilliefors test</span><math display="block"><mrow><mi>D</mi><mo>=</mo><mtext>max</mtext><mrow><mo>|</mo><mi>F</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>−</mo><mi>Φ</mi><mrow><mo>(</mo><mfrac><mrow><mrow><mi>x</mi><mo>−</mo><mover accent="true"><mi>x</mi><mo>¯</mo></mover></mrow></mrow><mrow><mi>s</mi></mrow></mfrac><mo>)</mo></mrow><mo>|</mo></mrow></mrow></math><p>F is our data. Φ is a bell curve with the same average and spread.</p></div>
+            <div class="cb"><span class="cf">Nitrogen_Task4.m</span><code><span class="cl">[h_all, p_all] = lillietest(x);</span><span class="cl">x_log = log(x(x &gt; 0));</span><span class="cl">[h_log, p_log] = lillietest(x_log);</span></code></div>
+          </div><figure class="still"><img src="../../img/river-nitrate/steps/07.webp" width="1132" height="666" loading="lazy" alt="Our readings against a perfect bell curve, with a widest gap of 0.175"><figcaption>Share of readings at or below each level</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="regions">
+          <div class="box">
+            <span class="num">08</span>
+            <h2>The Midwest has the most</h2>
+            <p>The typical reading in the <b>Midwest</b> was more than twice the West’s, three times the Northeast’s, and over five times the South’s.</p>
+            <p>A likely reason is farming. The Midwest grows a lot of corn and soybeans, which often use nitrogen fertilizer.</p>
+            <div class="cb"><span class="cf">Nitrogen_Task2.m</span><code><span class="cl">region_median = groupsummary(nitrate,"Region","median","ResultMeasureValue");</span></code></div>
+          </div><figure class="still"><img src="../../img/river-nitrate/steps/08.webp" width="1029" height="660" loading="lazy" alt="A US map with block heights for the median reading: Midwest 0.170, West 0.070, Northeast 0.056, and South 0.032"><figcaption>Block height is the median reading, in mg/L</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="range">
+          <div class="box">
+            <span class="num">09</span>
+            <h2>But the regions overlap</h2>
+            <p>Each box holds the middle half of a region’s readings. The line across it is the median.</p>
+            <p>All four boxes share some of the same levels. So we had to check that the gaps between regions are <b>real</b>, and not just luck.</p>
+            <div class="cb"><span class="cf">Nitrogen_Task3.m</span><code><span class="cl">boxchart(categorical(nitrate.Region), nitrate.ResultMeasureValue);</span></code></div>
+          </div><figure class="still"><img src="../../img/river-nitrate/steps/09.webp" width="1112" height="687" loading="lazy" alt="Box plots of the four regions: the Midwest is highest, but all four boxes share some of the same levels"><figcaption>Nitrate in mg/L. The box is the middle half of the readings</figcaption></figure>
+        </section>
+
+        <section class="step tall shots" data-scene="ranks">
+          <div class="box">
+            <span class="num">10</span>
+            <h2>Put every reading in order</h2>
+            <p>This test lines up all 85,207 readings from lowest to highest and numbers them. If the regions were alike, their average ranks would match.</p>
+            <p>They don’t. A score above 7.8 would be rare by luck. Ours was over <b>9,500</b>.</p>
+            <div class="eq"><span class="cf">Kruskal–Wallis test</span><math display="block"><mrow><mi>H</mi><mo>=</mo><mfrac><mrow><mn>12</mn></mrow><mrow><mrow><mi>N</mi><mrow><mo>(</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow></mrow></mfrac><mo>∑</mo><msub><mi>n</mi><mi>r</mi></msub><msup><mrow><mrow><mo>(</mo><msub><mover accent="true"><mi>R</mi><mo>¯</mo></mover><mi>r</mi></msub><mo>−</mo><mfrac><mrow><mrow><mi>N</mi><mo>+</mo><mn>1</mn></mrow></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></math><p>How far each region’s average rank sits from the middle rank.</p></div>
+            <div class="cb"><span class="cf">Nitrogen_Task6.m</span><code><span class="cl">[p_kw,~,~] = kruskalwallis(nitrate.ResultMeasureValue, nitrate.Region, 'off');</span></code></div>
+          </div><figure class="still"><img src="../../img/river-nitrate/steps/10.webp" width="1031" height="765" loading="lazy" alt="Where each region’s readings land in the full order, with the Midwest’s average rank highest and a score of 9,517"><figcaption>Where each region’s readings land when all 85,207 are lined up</figcaption></figure>
+        </section>
+
+        <section class="step tall shots" data-scene="pairs">
+          <div class="box">
+            <span class="num">11</span>
+            <h2>Then two at a time</h2>
+            <p>That test says the regions differ, but not which ones. So we compared every pair.</p>
+            <p>Pick one random reading from the Midwest and one from the South. The Midwest’s is higher about <b>76%</b> of the time.</p>
+            <div class="eq"><span class="cf">Rank-sum test</span><math display="block"><mrow><mtext>chance</mtext><mo>=</mo><mfrac><mrow><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>−</mo><mfrac><mrow><mrow><msub><mi>n</mi><mn>1</mn></msub><mrow><mo>(</mo><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></mrow><mrow><mrow><msub><mi>n</mi><mn>1</mn></msub><msub><mi>n</mi><mn>2</mn></msub></mrow></mrow></mfrac></mrow></math><p>R₁ is the first region’s ranks added up. n₁ and n₂ are how many readings each has.</p></div>
+            <div class="cb"><span class="cf">Nitrogen_Task6.m</span><code><span class="cl">x1 = nitrate.ResultMeasureValue(nitrate.Region == r1);</span><span class="cl">x2 = nitrate.ResultMeasureValue(nitrate.Region == r2);</span><span class="cl">[p,h] = ranksum(x1, x2);</span></code></div>
+          </div><figure class="still"><img src="../../img/river-nitrate/steps/11.webp" width="783" height="759" loading="lazy" alt="The six pairs compared: the Midwest is higher than the South 76% of the time, the Northeast 70%, and the West 68%"><figcaption>Chance that a random reading from the left region is the higher one</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="months">
+          <div class="box">
+            <span class="num">12</span>
+            <h2>Spring is the peak</h2>
+            <p>Next we looked at the time of year. Nitrate is highest in <b>April</b> and lowest in November.</p>
+            <p>We also tested summer against winter. Winter’s typical reading is higher, and the gap is too big to be luck.</p>
+            <div class="cb"><span class="cf">Nitrogen_Task3.m</span><code><span class="cl">monthly = groupsummary(nitrate,"Month","mean","ResultMeasureValue");</span></code></div>
+            <div class="cb"><span class="cf">Nitrogen_Task6.m</span><code><span class="cl">[p,h] = ranksum(summer, winter);</span></code></div>
+          </div><figure class="still"><img src="../../img/river-nitrate/steps/12.webp" width="1159" height="633" loading="lazy" alt="Average nitrate by month: highest in April at 0.104, and lowest in November at 0.080"><figcaption>Average reading each month, all 30 years together, in mg/L</figcaption></figure>
+        </section>
+
+        <section class="step tall shots" data-scene="seasons">
+          <div class="box">
+            <span class="num">13</span>
+            <h2>Each region has its own season</h2>
+            <p>The Northeast peaks in spring. The West and South peak in winter. A likely reason is that rain and melting snow wash fertilizer into the water before plants can use it.</p>
+            <p>The Midwest is different. Its highest season is <b>summer</b>.</p>
+            <div class="cb"><span class="cf">Nitrogen_Task3.m</span><code><span class="cl">rs = groupsummary(nitrate,["Region","Season"],"mean","ResultMeasureValue");</span></code></div>
+          </div><figure class="still"><img src="../../img/river-nitrate/steps/13.webp" width="1035" height="660" loading="lazy" alt="A US map with block heights for summer averages: Midwest 0.168, its highest season, West 0.086, Northeast 0.083, and South 0.056"><figcaption>Summer. Block height is the average reading that season, in mg/L</figcaption></figure>
+        </section>
+
+        <section class="step tall shots" data-scene="fit">
+          <div class="box">
+            <span class="num">14</span>
+            <h2>Is it getting worse?</h2>
+            <p>Each dot is one year’s average. We tilted a line until the <b>red squares</b> were as small as possible.</p>
+            <p>The best line slopes up. It explains about a third of the change from year to year.</p>
+            <div class="eq wide"><span class="cf">The best line</span><math display="block"><mrow><mtext>slope</mtext><mo>=</mo><mfrac><mrow><mrow><mo>∑</mo><mrow><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>¯</mo></mover><mo>)</mo></mrow><mrow><mo>(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>y</mi><mo>¯</mo></mover><mo>)</mo></mrow></mrow></mrow><mrow><mrow><mo>∑</mo><msup><mrow><mrow><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>¯</mo></mover><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></mrow></mfrac></mrow></math></div>
+            <div class="eq"><span class="cf">How well it fits</span><math display="block"><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mrow><mo>∑</mo><msup><mrow><mrow><mo>(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></mrow><mrow><mrow><mo>∑</mo><msup><mrow><mrow><mo>(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>y</mi><mo>¯</mo></mover><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></mrow></mfrac></mrow></math><p>The red squares around the best line, over the red squares around a flat one.</p></div>
+            <div class="cb"><span class="cf">Nitrogen_Task5.m</span><code><span class="cl">mdl_all = fitlm(allAnnual.Year, allAnnual.mean_ResultMeasureValue);</span></code></div>
+          </div><figure class="still"><img src="../../img/river-nitrate/steps/14.webp" width="1110" height="652" loading="lazy" alt="Yearly averages from 1990 to 2019 with the best line, rising 0.0016 a year, and red squares for how far each year misses it"><figcaption>Average nitrate each year, all regions together, in mg/L</figcaption></figure>
+        </section>
+
+        <section class="step tall shots" data-scene="lines">
+          <div class="box">
+            <span class="num">15</span>
+            <h2>One line for each region</h2>
+            <p>Then we fit a line to each region on its own.</p>
+            <p>The <b>Midwest</b> climbs, and its line explains 71% of the change. In our cleaned data, the other three have no clear slope. (p is the chance of seeing a slope that steep by luck.)</p>
+            <div class="cb"><span class="cf">Nitrogen_Task5.m</span><code><span class="cl">temp = annual(annual.Region == r, :);</span><span class="cl">mdl = fitlm(temp.Year, temp.mean_ResultMeasureValue);</span><span class="cl">slopes(i) = mdl.Coefficients.Estimate(2);</span><span class="cl">r2vals(i) = mdl.Rsquared.Ordinary;</span></code></div>
+          </div><figure class="still"><img src="../../img/river-nitrate/steps/15.webp" width="1051" height="649" loading="lazy" alt="A trend line for each region: the Midwest rises 0.0052 a year, and the other three are flat"><figcaption>Average nitrate each year in each region, in mg/L</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="change">
+          <div class="box">
+            <span class="num">16</span>
+            <h2>The first five years against the last five</h2>
+            <p>A line can hide things, so we also compared the start with the end.</p>
+            <p>The Midwest’s typical reading went from 0.073 to 0.260. That’s <b>more than triple</b>.</p>
+            <div class="eq"><span class="cf">Percent change</span><math display="block"><mrow><mtext>change</mtext><mo>=</mo><mn>100</mn><mo>×</mo><mfrac><mrow><mrow><mtext>last</mtext><mo>−</mo><mtext>first</mtext></mrow></mrow><mrow><mtext>first</mtext></mrow></mfrac></mrow></math></div>
+            <div class="cb"><span class="cf">Nitrogen_Task5.m</span><code><span class="cl">med_first = median(firstData.ResultMeasureValue);</span><span class="cl">med_last = median(lastData.ResultMeasureValue);</span><span class="cl">pctChange(i) = 100 * (med_last - med_first) / med_first;</span></code></div>
+          </div><figure class="still"><img src="../../img/river-nitrate/steps/16.webp" width="1050" height="708" loading="lazy" alt="The first five years against the last five: Midwest up 256%, West up 71%, Northeast up 35%, and South down 17%"><figcaption>Median reading in each region, in mg/L</figcaption></figure>
+        </section>
+
+        <section class="step tall shots" data-scene="spearman">
+          <div class="box">
+            <span class="num">17</span>
+            <h2>A check that doesn’t need a line</h2>
+            <p>This last test asks a simpler question: do later years tend to have higher readings?</p>
+            <p>A score of 1 means always, and 0 means no pattern. The Midwest scored <b>0.44</b>. The West and Northeast stayed close to zero. The South scored −0.15, a slight fall.</p>
+            <div class="eq"><span class="cf">Spearman’s correlation</span><math display="block"><mrow><mi>ρ</mi><mo>=</mo><mfrac><mrow><mrow><mo>∑</mo><mrow><mo>(</mo><mi>a</mi><mo>−</mo><mover accent="true"><mi>a</mi><mo>¯</mo></mover><mo>)</mo></mrow><mrow><mo>(</mo><mi>b</mi><mo>−</mo><mover accent="true"><mi>b</mi><mo>¯</mo></mover><mo>)</mo></mrow></mrow></mrow><mrow><msqrt><mrow><mo>∑</mo><msup><mrow><mrow><mo>(</mo><mi>a</mi><mo>−</mo><mover accent="true"><mi>a</mi><mo>¯</mo></mover><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow><mrow><mo>∑</mo><msup><mrow><mrow><mo>(</mo><mi>b</mi><mo>−</mo><mover accent="true"><mi>b</mi><mo>¯</mo></mover><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></mrow></math><p>a is the rank of the year. b is the rank of the reading.</p></div>
+            <div class="cb"><span class="cf">Nitrogen_Task6.m</span><code><span class="cl">temp = nitrate(nitrate.Region == r, :);</span><span class="cl">[rho, p] = corr(temp.Year, temp.ResultMeasureValue, 'Type','Spearman');</span></code></div>
+          </div><figure class="still"><img src="../../img/river-nitrate/steps/17.webp" width="1048" height="667" loading="lazy" alt="Each region’s average rank by year, with scores of 0.44 for the Midwest, 0.05 for the Northeast, 0.01 for the West, and -0.15 for the South"><figcaption>Each region’s average rank by year, and its score</figcaption></figure>
+        </section>
+
+        <section class="step tall shots" data-scene="careful">
+          <div class="box">
+            <span class="num">18</span>
+            <h2>The line isn’t perfect</h2>
+            <p>Here is how far each year sits from the line. <b>2018 and 2019</b> are far above it. Without them, the rise is less than half as steep.</p>
+            <p>Records are also missing for some places and years. The data shows where nitrate went up. It doesn’t prove why.</p>
+            <div class="eq"><span class="cf">What’s left over</span><math display="block"><mrow><msub><mi>e</mi><mi>i</mi></msub><mo>=</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub></mrow></math><p>The real average minus what the line predicted.</p></div>
+            <div class="cb"><span class="cf">Nitrogen_Task5.m</span><code><span class="cl">residuals = mdl_all.Residuals.Raw;</span></code></div>
+          </div><figure class="still"><img src="../../img/river-nitrate/steps/18.webp" width="1063" height="703" loading="lazy" alt="How far each year sits from the trend line, with 2018 and 2019 far above it"><figcaption>How far each year’s average sits from the trend line</figcaption></figure>
+        </section>
+
+        <section class="step tall shots" data-scene="check">
+          <div class="box">
+            <span class="num">19</span>
+            <h2>What our trim changed</h2>
+            <p>One of our next steps was to check the extremes we cut. The cut took out <b>52%</b> of the Midwest’s nitrate readings, but only 22% of the South’s.</p>
+            <p>With every reading back in, the Midwest is still the highest over the full 30 years. But all four regions rise, even the South, and in the last five years the West was higher. So how much each region rose is less certain.</p>
+          </div><figure class="still"><img src="../../img/river-nitrate/steps/19a.webp" width="1126" height="765" loading="lazy" alt="Change by region after the trim: Midwest up 256%, West up 71%, Northeast up 35%, and South down 17%"><img src="../../img/river-nitrate/steps/19b.webp" width="1126" height="765" loading="lazy" alt="Change by region with every reading: West up 398%, South up 212%, Midwest up 80%, and Northeast up 39%"><figcaption>Median reading in mg/L, after the trim and then with every reading. Bars: how much of each region the trim cut</figcaption></figure>
+        </section>
+
+        <section class="step tall" data-scene="answers">
+          <div class="box">
+            <span class="num">20</span>
+            <h2>What it’s good for</h2>
+            <p>Water agencies could test more often in <b>spring</b> and early summer, when nitrate is highest. Planting strips along rivers and using fertilizer more carefully could keep it out of the water.</p>
+            <p>The next step is to compare these readings with how the land is used: crops, fertilizer, livestock, and cities.</p>
+          </div><figure class="still"><img src="../../img/river-nitrate/steps/20.webp" width="1205" height="800" loading="lazy" alt="The same river with our three answers: the Midwest, spring overall, and yes in the Midwest"><figcaption>The same river, with our three answers</figcaption></figure>
+        </section>
+      </div>
+        <div class="stage"></div>
+      </div>
+    </section>
+    <nav class="walk-rail" id="walk-rail" aria-label="Jump to a step, or the top or bottom of the page"><button type="button" class="wr-end" data-jump="top" aria-label="Top of page" title="Top of page">↑</button><ol id="walk-rail-steps"></ol><button type="button" class="wr-end" data-jump="end" aria-label="Bottom of page" title="Bottom of page">↓</button></nav>
+
+    <div class="wrap">
+      <section class="docs" id="docs">
+        <div class="sec-label"><span class="num">↓</span>Project documents</div>
+        <div class="doc-list">
+          <a class="doc" href="../../docs/river-nitrate/Nathaniel-McCullagh-Nitrate-Report.pdf" target="_blank" rel="noopener"><span class="d-kind">PDF · 30 pages</span><span class="d-title">Final report</span><span class="d-desc">The data cleaning, every chart, the statistical tests, and the MATLAB code. A team report; names are left out for privacy. Corrected December 2026.</span><span class="d-go">Open →</span></a>
+        </div>
+      </section>
+      <div class="pager">
+        <a href="../wind-tunnel/"><small>Previous</small><span>← Testing airfoils in a wind tunnel</span></a>
+        <a class="next" href="../storms/"><small>Back to the start</small><span>Classifying severe storms with deep learning →</span></a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span><span class="cmark">©</span> <span id="year">2026</span> Nathaniel McCullagh</span>
+      <span><a href="mailto:nathaniel.mccullagh@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/nathaniel-mccullagh" target="_blank" rel="noopener">LinkedIn</a> · <a href="../../resume/Nathaniel-McCullagh-Resume.pdf">Resume</a> · <a href="../../projects/">Portfolio</a> · <a href="../../beyond/">Beyond</a> · <a href="../../about/">About</a></span>
+    </div>
+  </footer>
+  <script src="../../js/site.js?v=154"></script>
+  <script src="../../js/effects.js?v=154"></script>
+  <script src="../../js/narration.js?v=154"></script>
+  <script src="../../js/flow.js?v=154"></script>
+  <script src="../../js/solid.js?v=154"></script>
+  <script src="../../js/walk-kit.js?v=154"></script>
+  <script src="../../js/walks/river-nitrate-data.js?v=154"></script>
+  <script src="../../js/walks/river-nitrate.js?v=154"></script>
+  <script src="../../js/walk-rail.js?v=154"></script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" data-fx="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modeling how added weight affects gait · Nathaniel McCullagh</title>
+  <meta name="description" content="A multi-segment MATLAB walking model validated against eight-camera motion capture under ankle, wrist, and vest loading.">
+  <link rel="canonical" href="https://nmccullagh05.github.io/projects/gait-model/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nathaniel McCullagh">
+  <meta property="og:title" content="Modeling how added weight affects gait · Nathaniel McCullagh">
+  <meta property="og:description" content="A multi-segment MATLAB walking model validated against eight-camera motion capture under ankle, wrist, and vest loading.">
+  <meta property="og:url" content="https://nmccullagh05.github.io/projects/gait-model/">
+  <meta property="og:image" content="https://nmccullagh05.github.io/img/gait-model/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#12110f">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preload" href="../../fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("fun")==="on")document.documentElement.removeAttribute("data-fx")}catch(e){}</script>
+  <link rel="stylesheet" href="../../css/style.css?v=154">
+  <link rel="stylesheet" href="../../css/walkthrough.css?v=154">
+  <link rel="stylesheet" href="../../css/colours.css?v=154">
+</head>
+<body class="read flow" data-root="../../" style="--hue: var(--c-gait)">
+  <header class="site-header">
+    <div class="bar">
+      <button class="theme-btn" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+      <a class="brand" href="../../">Nathaniel McCullagh</a>
+      <nav class="hdr-nav" aria-label="Site"><a href="../../projects/" aria-current="page">Portfolio</a><a href="../../about/">About</a><a href="../../beyond/">Beyond<span class="nav-long"> Engineering</span></a><a class="hdr-resume" href="../../resume/Nathaniel-McCullagh-Resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+    <div class="project-hero">
+      <a class="back" href="../">← Portfolio</a>
+      <h1>Modeling how added weight affects gait</h1>
+      <div class="summary">
+        <div><span class="sum-k">What I did</span><p>I wrote a computer model that predicts how carrying extra weight influences your gait. To test it, my team recorded two people walking with ankle weights, wrist weights, and a weighted vest. I then compared their measured strides to the model’s predictions.</p></div>
+        <div><span class="sum-k">Result</span><p>The model correctly predicted that ankle weights and a weighted vest shorten your steps. For the shorter person, the predicted change from ankle weights came within 6.1% of what we measured. For the taller person, it predicted steps 2.5% shorter, but we measured 8.3%. Part of the reason is that the model leaves out leg length.</p></div>
+      </div>
+      <div class="walk-start"><a class="big-btn main" href="#walkthrough"><span class="fx-on">Scroll to walk through it yourself</span><span class="fx-off">Walk through it step by step</span> <span aria-hidden="true">↓</span></a><a class="big-btn" href="#docs">Skip to the documentation <span aria-hidden="true">→</span></a><a class="big-btn" href="../../docs/gait-model/Nathaniel-McCullagh-Gait-Walkthrough.pdf" download>Download this walkthrough (PDF) <span aria-hidden="true">⤓</span></a></div>
+      <dl class="facts">
+        <div><dt>Course</dt><dd>Engineering Foundations Studio V</dd></div>
+        <div><dt>When</dt><dd>Spring 2026</dd></div>
+        <div><dt>Role</dt><dd>Team of 3. I wrote all the MATLAB code: model, data conversion, and analysis</dd></div>
+        <div><dt>Tools</dt><dd>MATLAB, Theia3D markerless motion capture</dd></div>
+      </dl>
+    </div>
+    </div>
+
+    <section class="walkband" id="walkthrough">
+      <div class="walk-head fx-off"><div class="sec-label"><span class="num">↓</span>Walkthrough</div><p>This is the simple version, with text and pictures. To see each step move as you scroll, turn on <b>The Better Experience</b> at the top of the page.</p></div>
+      <div class="scrolly three nocode">
+        <div class="steps">
+          <section class="step tall" data-scene="question">
+            <div class="box"><span class="num">01</span><span class="rep">Report 2.1 and 2.2 · Motivation and research question</span>
+              <h2>Does it matter where the weight sits?</h2>
+              <p>People walk with ankle weights, wrist weights, and weighted vests for exercise and rehab. Each one changes how they move.</p>
+              <p>Our question: <b>does where the weight sits matter more than how much there is?</b> We built a model to predict it, then took it to a motion-capture lab to see if it was right.</p></div><figure class="still"><img src="../../img/gait-model/steps/01.webp" width="889" height="732" loading="lazy" alt="A stick figure with weights on the vest, wrists, and ankles: 40 lb close to the center, 12.5 lb far from the shoulder, and 12.5 lb far from the hip"><figcaption>One of our recorded walks. The weights are drawn on</figcaption></figure>
+          </section>
+
+          <section class="step tall" data-scene="cycle">
+            <div class="box"><span class="num">02</span><span class="rep">Report 3.1 · Basic biomechanics of gait</span>
+              <h2>One stride, start to finish</h2>
+              <p>A stride runs from one foot landing to that same foot landing again. While it's down, that leg is in <b>stance</b>. While it's in the air, it's in <b>swing</b>.</p>
+              <p>Stance takes more than half the stride, so for a moment <b>both feet are down</b> at once. That overlap is what separates walking from running.</p></div><figure class="still"><img src="../../img/gait-model/steps/02.webp" width="1090" height="823" loading="lazy" alt="A walking stick figure over two bars that show when each foot is on the ground, with a short overlap when both are down"><figcaption>One real stride</figcaption></figure>
+          </section>
+
+          <section class="step tall" data-scene="pendulum">
+            <div class="box"><span class="num">03</span><span class="rep">Report 3.1 and 4.1.2 · The inverted pendulum</span>
+              <h2>Walking is a controlled fall</h2>
+              <p>Over a planted foot, the body works like an <b>upside-down pendulum</b>. It slows as it rises over the leg, then speeds up on the way down, trading motion energy for height energy and back.</p>
+              <p>In the ideal version, that trade is free. The cost is in the switches: one estimate we cited puts about <b>30%</b> of walking's energy into redirecting the body between steps, and another 30% into swinging the legs.</p></div><figure class="still"><img src="../../img/gait-model/steps/03.webp" width="1045" height="782" loading="lazy" alt="A weight on top of a stiff leg tracing a series of arcs, with bars for height energy and motion energy and a split of walking’s energy: about 30%, 40%, and 30%"><figcaption>The textbook idea our model builds on: a mass vaulting over a stiff leg</figcaption></figure>
+          </section>
+
+          <section class="step tall" data-scene="unused">
+            <div class="box"><span class="num">04</span><span class="rep">Report 4.1.1 · Unused models</span>
+              <h2>Three models we turned down</h2>
+              <p>A <b>spring leg</b> suits running, where the leg stores and returns energy. A <b>full force model</b> needs ground forces and segment inertias we hadn't measured. A <b>free-balancing</b> walker can go unstable.</p>
+              <p>Our question was about how movement changes, not about forces. So we chose <b>kinematics</b>: set the joint angles, and let geometry place the body.</p></div><figure class="still"><img src="../../img/gait-model/steps/04.webp" width="1155" height="846" loading="lazy" alt="Three models we turned down, a spring leg, full forces, and free balance, above the one we built, where we set the joint angles"><figcaption>Three models we looked at first</figcaption></figure>
+          </section>
+
+          <section class="step tall" data-scene="segments">
+            <div class="box"><span class="num">05</span><span class="rep">Report 4.1.2 · Final modeled solution</span>
+              <h2>A body made of straight pieces</h2>
+              <p>The model treats the body as <b>rigid segments</b> joined at the hips, knees, ankles, shoulders, and elbows. Real limbs flex a little; these don't.</p>
+              <p>Each segment is a fixed share of height, taken from <b>average male proportions</b>. That's a simplification, and leg length comes back to matter later.</p></div><figure class="still"><img src="../../img/gait-model/steps/05.webp" width="1109" height="734" loading="lazy" alt="The model’s figure beside its segment lengths as a share of height: thigh 24.5%, shank 24.6%, foot 15.2%, torso 28.8%, upper arm 18.6%, and forearm 14.6%"><figcaption>Our model, drawn from the MATLAB equations</figcaption></figure>
+          </section>
+
+          <section class="step tall" data-scene="kinematics">
+            <div class="box"><span class="num">06</span><span class="rep">Report 4.1.3 · Forward kinematics</span>
+              <h2>From angles to positions</h2>
+              <p>Start at the hip. The <b>hip angle</b> and the thigh's length place the knee. Subtract the <b>knee bend</b> to get the shank's angle, and the same math places the ankle.</p>
+              <p>That's <b>forward kinematics</b>: sine and cosine, one joint at a time, out to the toes and the hands.</p></div><figure class="still"><img src="../../img/gait-model/steps/06.webp" width="892" height="816" loading="lazy" alt="A leg drawn from the hip down: the hip angle places the knee, then the shank’s angle places the ankle"><figcaption>The same two lines of math, joint by joint</figcaption></figure>
+          </section>
+
+          <section class="step tall" data-scene="curves">
+            <div class="box"><span class="num">07</span><span class="rep">Report 4.1.3 · Joint angles over time</span>
+              <h2>Three curves that make it walk</h2>
+              <p>Something has to supply the angles: a curve each for the <b>hip</b>, <b>knee</b>, and <b>ankle</b>. The knee bends a little as weight lands on it, then up to <b>60°</b> so the foot clears the ground.</p>
+              <p>We <b>tuned these by hand</b> to look like a normal gait. They're straight pieces, not measured data. The other leg runs the same curves half a stride later.</p></div><figure class="still"><img src="../../img/gait-model/steps/07.webp" width="1142" height="763" loading="lazy" alt="The model’s figure beside its hip, knee, and ankle angles over one stride, with the knee peaking at 60 degrees"><figcaption>The three curves that make the model walk</figcaption></figure>
+          </section>
+
+          <section class="step tall" data-scene="inertia">
+            <div class="box"><span class="num">08</span><span class="rep">Report 4.1.2 and 4.1.3 · Moment of inertia</span>
+              <h2>Why the ankle is the worst place</h2>
+              <p>How hard something is to swing depends on its mass times its <b>distance squared</b>: <b>I&nbsp;=&nbsp;mr²</b>.</p>
+              <p>Slide the same weight from the knee to the ankle and it's about twice as far from the hip, so it resists the swing <b>about four times</b> as much. It isn't any heavier. It's just farther out.</p></div><figure class="still"><img src="../../img/gait-model/steps/08.webp" width="1156" height="819" loading="lazy" alt="A leg with a weight at the ankle beside a curve of resistance against distance: twice as far, four times the resistance"><figcaption>The same weight, slid down the leg</figcaption></figure>
+          </section>
+
+          <section class="step tall shots" data-scene="scaling">
+            <div class="box"><span class="num">09</span><span class="rep">Report 4.1.3 · Scaling factors</span>
+              <h2>Teaching the model about weight</h2>
+              <p>We didn't solve for forces. Instead, each load <b>shrinks a motion</b>, by its share of body weight times a coefficient we chose: bigger for the ankles and wrists, smaller for the vest.</p>
+              <p><span class="fx-on">The clip is our MATLAB animation. Then its blue figure steps out and runs live. <b>Drag the sliders</b>: red barely falls short of blue.</span><span class="fx-off">In the picture, blue walks with no weight and red carries a load. Red barely falls short of blue.</span> A few percent is hard to see by eye, so checking it took a lab.</p></div><figure class="still"><img src="../../img/gait-model/steps/09.webp" width="1146" height="664" loading="lazy" alt="The model walking with a load beside the change in its motion: leg swing down 2.6%, stride down 3.9%, and arm swing down 2.6%"><figcaption>The same model. Example person: 70 kg</figcaption></figure>
+          </section>
+
+          <section class="step tall" data-scene="predict">
+            <div class="box"><span class="num">10</span><span class="rep">Report 4.2 and 6.1.1 · Model results</span>
+              <h2>What the model predicted</h2>
+              <p>For each of our two people, the model says the <b>vest</b> shortens stride the most, because it's 3.2 times heavier. The <b>ankles</b> cut the leg angles the most, because they're farther out.</p>
+              <p>The <b>wrists</b> do nothing to the legs: the model has no term linking them. And wherever it predicts a change, the lighter person is hit harder. Now we had something to test.</p></div><figure class="still"><img src="../../img/gait-model/steps/10.webp" width="1095" height="792" loading="lazy" alt="Bar charts of the predicted change for both subjects: the vest shortens stride the most, and the ankles cut the leg angles the most"><figcaption>Predicted change from walking with no weight, in %</figcaption></figure>
+          </section>
+
+          <section class="step tall shots" data-scene="cameras">
+            <div class="box"><span class="num">11</span><span class="rep">Report 5.1.1.1 · Recording equipment</span>
+              <h2>Eight cameras, one walkway</h2>
+              <p><span class="fx-on">This is our lab, then the same room rebuilt from its calibration file.</span><span class="fx-off">This is our lab, rebuilt from its calibration file.</span> <b>Eight synchronized cameras</b> ringed the walkway.</p>
+              <p>One camera can't tell how far away something is, so each joint has to be seen by <b>at least two</b>. Filming a checkerboard first told the software exactly where every camera was.</p></div><figure class="still"><img src="../../img/gait-model/steps/11.webp" width="1083" height="735" loading="lazy" alt="Eight camera positions in a ring around a walking figure"><figcaption>Our real camera positions and one recorded walk</figcaption></figure>
+          </section>
+
+          <section class="step tall" data-scene="weights">
+            <div class="box"><span class="num">12</span><span class="rep">Report 5.1.1.2 and 5.1.2.2 · Weights, subjects and conditions</span>
+              <h2>Same weights, two different bodies</h2>
+              <p>Each person walked four ways: <b>no weight</b>, <b>12.5 lb on the ankles</b>, <b>12.5 lb on the wrists</b>, and a <b>40 lb vest</b>. Ankles and wrists are far from the body's center; the vest is close to it.</p>
+              <p>The same load isn't the same challenge. It was about <b>1.6 times</b> bigger a share of the lighter subject's body weight, and the model predicts from that share.</p></div><figure class="still"><img src="../../img/gait-model/steps/12.webp" width="1095" height="840" loading="lazy" alt="The taller and the shorter subject in the 40 lb vest, with a longer bar for the lighter subject’s share of body weight"></figure>
+          </section>
+
+          <section class="step tall shots" data-scene="setup">
+            <div class="box"><span class="num">13</span><span class="rep">Report 5.1.2.1 · Experimental setup</span>
+              <h2>Twenty-four walks</h2>
+              <p>Each walk was a straight line at a natural pace, about <b>five strides</b>. A stride is a full cycle: one foot landing to that same foot landing again.</p>
+              <p>Every person walked <b>three times</b> with every load, so one odd step couldn't decide the answer.</p></div><figure class="still"><img src="../../img/gait-model/steps/13.webp" width="1034" height="713" loading="lazy" alt="A row of real footprints with a walking figure, above a video frame of the same walk in the lab"><figcaption>One real walk, with every footprint where it landed</figcaption></figure>
+          </section>
+
+          <section class="step tall shots" data-scene="tracking">
+            <div class="box"><span class="num">14</span><span class="rep">Report 5.1.3.1 · Motion tracking extraction</span>
+              <h2>From video to a skeleton</h2>
+              <p>Nobody wore markers. Theia3D runs a <b>neural network</b> on each video to find the body's landmarks.</p>
+              <p>One view gives a direction to the knee, not a distance. <b>Where the lines from several cameras cross is the knee in 3D.</b> Then a skeleton is fitted to every frame.</p></div><figure class="still"><img src="../../img/gait-model/steps/14.webp" width="1181" height="847" loading="lazy" alt="Three camera views of the same person, with lines from the three cameras crossing at the knee"><figcaption>Our tracked joints, seen from three of the real cameras</figcaption></figure>
+          </section>
+
+          <section class="step tall" data-scene="matrix">
+            <div class="box"><span class="num">15</span><span class="rep">Report 5.1.3.1 and appendix 9.2 · My converter</span>
+              <h2>Turning a walk into a table</h2>
+              <p>What comes out isn't a picture. Every segment gets a <b>4 × 4 grid</b> per frame: nine numbers for which way it points, three for where it is, and a fixed bottom row.</p>
+              <p><b>I wrote the MATLAB converter</b> that reads three walks at a time, skips the bad frames, and writes one table.</p></div><figure class="still"><img src="../../img/gait-model/steps/15.webp" width="1153" height="701" loading="lazy" alt="One leg segment and the 4 by 4 grid of numbers that describes it, then three walks going through my code into one table"><figcaption>Real values from one recorded walk</figcaption></figure>
+          </section>
+
+          <section class="step tall" data-scene="metrics">
+            <div class="box"><span class="num">16</span><span class="rep">Report 5.1.3.2 · Gait metrics computed</span>
+              <h2>Three numbers from every walk</h2>
+              <p>My analysis code finds the <b>peak knee bend</b>, the <b>peak shank tilt</b> near it, and <b>stride length</b>: how far the hips travel between knee peaks.</p>
+              <p>It drops strides far from the rest, like the last one here, where the walker had started to slow down. Dividing stride by <b>height</b> lets us compare a tall person with a short one.</p></div><figure class="still"><img src="../../img/gait-model/steps/16.webp" width="1155" height="832" loading="lazy" alt="Knee and shank angles over one walk with their peaks marked, above the strides measured between them: 1.43, 1.47, 1.44, and 1.42 meters, with the last one dropped"><figcaption>Real knee and shank angles, no added weight</figcaption></figure>
+          </section>
+
+          <section class="step tall" data-scene="lab">
+            <div class="box"><span class="num">17</span><span class="rep">Report 5.2 · Validation results</span>
+              <h2>What really happened</h2>
+              <p>On average, <b>ankle weights</b> caused the biggest drop in all three measurements. Stride shortened <b>6.2%</b>, against 5.2% for a vest more than three times as heavy.</p>
+              <p>The <b>wrist weights</b> surprised us. They shortened stride by 3.2%, and the knees bent <b>more</b>, not less. That may be the body rebalancing, but we also had the fewest usable strides there.</p></div><figure class="still"><img src="../../img/gait-model/steps/17.webp" width="1187" height="882" loading="lazy" alt="Measured change for each load: ankles cut stride 6.2%, wrists 3.2%, and the vest 5.2%, with the knee bending 3% more with wrist weights"><figcaption>Measured change in %. Dots: blue is the taller subject, purple the shorter</figcaption></figure>
+          </section>
+
+          <section class="step tall" data-scene="compare">
+            <div class="box"><span class="num">18</span><span class="rep">Report 6.1.1 and 6.2 · Stride and percent error</span>
+              <h2>Right for one person, wrong for the other</h2>
+              <p>For the shorter subject, the model came close: off by <b>6.1%</b> with ankle weights and <b>23.9%</b> with the vest.</p>
+              <p>For the taller subject, it badly undershot: off by <b>70%</b> and 43%. It said the lighter person would change more. With the ankle weights, the taller one changed about <b>twice as much</b>.</p></div><figure class="still"><img src="../../img/gait-model/steps/18.webp" width="1179" height="778" loading="lazy" alt="Model against lab for each load: close for the shorter subject, and far apart for the taller one"><figcaption>Change in stride length, model against lab</figcaption></figure>
+          </section>
+
+          <section class="step tall" data-scene="joints">
+            <div class="box"><span class="num">19</span><span class="rep">Report 6.1.2 · Shank and knee angles</span>
+              <h2>Right direction, wrong size</h2>
+              <p>For the <b>shank</b>, the model got the direction right for the ankles and the vest, but predicted about <b>twice</b> the change we measured.</p>
+              <p>The <b>knee</b> was weaker still. The model ties every leg joint to one number, so it can't bend a knee more while the stride gets shorter. <b>Real people adjust</b>; ours only shrinks.</p></div><figure class="still"><img src="../../img/gait-model/steps/19.webp" width="1121" height="812" loading="lazy" alt="Predicted and measured change in shank tilt and knee bend for each load, with the shank predicted at about twice what we measured"><figcaption>Change in peak joint angle, in %</figcaption></figure>
+          </section>
+
+          <section class="step tall" data-scene="leglength">
+            <div class="box"><span class="num">20</span><span class="rep">Report 6.1.1 and 7.1 · The missing variable</span>
+              <h2>The missing variable: leg length</h2>
+              <p>The model only knows how heavy a load is next to the body. It doesn't know how <b>far from the hip</b> it hangs. Our taller subject's legs were about 14% longer, and squared, that's <b>1.29 times</b> the resistance from the same ankle weight.</p>
+              <p>Adding that moves the prediction the right way, from −2.5% to about −3.2%. The lab said −8.3%, so <b>leg length is part of the answer, not all of it</b>.</p></div><figure class="still"><img src="../../img/gait-model/steps/20.webp" width="1187" height="760" loading="lazy" alt="The two subjects with squares for leg length squared, 1.29 against 1, and the taller one’s prediction moving from -2.5% to -3.2% while the lab said -8.3%"><figcaption>Same 12.5 lb on the ankles. Square areas compare leg length squared</figcaption></figure>
+          </section>
+
+          <section class="step tall" data-scene="next">
+            <div class="box"><span class="num">21</span><span class="rep">Report 6.3 and 7.3 · Shortcomings and next steps</span>
+              <h2>What I'd do next</h2>
+              <p>Two people can show that the model misses something. They can't prove <b>what</b>. So first: more people, of more sizes.</p>
+              <p>Then a leg-length term, a small wrist term, and a <b>treadmill</b> to hold walking speed steady, since a slower walk shortens stride all by itself.</p></div><figure class="still"><img src="../../img/gait-model/steps/21.webp" width="1205" height="795" loading="lazy" alt="Ten walking figures, two in color for the people we measured, above what held us back and what comes next"><figcaption>Two people measured. The gray ones are who we’d still like to test</figcaption></figure>
+          </section>
+        </div>
+        <div class="stage"></div>
+      </div>
+    </section>
+    <nav class="walk-rail" id="walk-rail" aria-label="Jump to a step, or the top or bottom of the page"><button type="button" class="wr-end" data-jump="top" aria-label="Top of page" title="Top of page">↑</button><ol id="walk-rail-steps"></ol><button type="button" class="wr-end" data-jump="end" aria-label="Bottom of page" title="Bottom of page">↓</button></nav>
+
+    <div class="wrap">
+<section class="docs" id="docs">
+        <div class="sec-label"><span class="num">↓</span>Project documents</div>
+        <div class="doc-list">
+          <a class="doc" href="../../docs/gait-model/Nathaniel-McCullagh-Gait-Report.pdf" target="_blank" rel="noopener"><span class="d-kind">PDF · 21 pages</span><span class="d-title">Final report</span><span class="d-desc">The model, the motion-capture method, and every result table. Corrected December 2026.</span><span class="d-go">Open →</span></a>
+          <a class="doc" href="../../docs/gait-model/code/Multi_Segment_Gait_Model.m" download><span class="d-kind">MATLAB · .m file</span><span class="d-title">Walking model</span><span class="d-desc">Runs on its own: open it and press Run. Prints the predictions and animates both walkers. The height and body mass in it are example values. Needs the Signal Processing Toolbox.</span><span class="d-go">Download ↓</span></a>
+          <a class="doc" href="../../docs/gait-model/code/EFS5_json_combiner.m" download><span class="d-kind">MATLAB · .m file</span><span class="d-title">Motion-capture combiner</span><span class="d-desc">Turns three Theia3D trial files into one CSV. Needs your own Theia3D exports.</span><span class="d-go">Download ↓</span></a>
+          <a class="doc" href="../../docs/gait-model/code/EFS5_data_analysis.m" download><span class="d-kind">MATLAB · .m file</span><span class="d-title">Data analysis</span><span class="d-desc">Finds stride length, peak shank angle, and peak knee angle in that CSV. Needs the Signal Processing Toolbox.</span><span class="d-go">Download ↓</span></a>
+        </div>
+      </section>
+      <div class="pager">
+        <a href="../storms/"><small>Previous</small><span>← Classifying severe storms with deep learning</span></a>
+        <a class="next" href="../supply-drop-drone/"><small>Next project</small><span>Building a wave-triggered emergency supply drone →</span></a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span><span class="cmark">©</span> <span id="year">2026</span> Nathaniel McCullagh</span>
+      <span><a href="mailto:nathaniel.mccullagh@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/nathaniel-mccullagh" target="_blank" rel="noopener">LinkedIn</a> · <a href="../../resume/Nathaniel-McCullagh-Resume.pdf">Resume</a> · <a href="../../projects/">Portfolio</a> · <a href="../../beyond/">Beyond</a> · <a href="../../about/">About</a></span>
+    </div>
+  </footer>
+  <script src="../../js/site.js?v=154"></script>
+  <script src="../../js/effects.js?v=154"></script>
+  <script src="../../js/narration.js?v=154"></script>
+  <script src="../../js/walks/gait-data.js?v=154"></script>
+  <script src="../../js/walks/gait-model.js?v=154"></script>
+  <script src="../../js/walk-rail.js?v=154"></script>
+</body>
+</html>

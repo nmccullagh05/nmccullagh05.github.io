@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-fx="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classifying severe storms with deep learning · Nathaniel McCullagh</title>
+  <meta name="description" content="Fine-tuning ResNet networks on 2,271 SEVIR satellite and radar storm events in MATLAB, then mapping the learned features with PCA, t-SNE, and K-means.">
+  <link rel="canonical" href="https://nmccullagh05.github.io/projects/storms/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nathaniel McCullagh">
+  <meta property="og:title" content="Classifying severe storms with deep learning · Nathaniel McCullagh">
+  <meta property="og:description" content="Fine-tuning ResNet networks on 2,271 SEVIR satellite and radar storm events in MATLAB, then mapping the learned features with PCA, t-SNE, and K-means.">
+  <meta property="og:url" content="https://nmccullagh05.github.io/projects/storms/">
+  <meta property="og:image" content="https://nmccullagh05.github.io/img/storms/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#12110f">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preload" href="../../fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("fun")==="on")document.documentElement.removeAttribute("data-fx")}catch(e){}</script>
+  <link rel="stylesheet" href="../../css/style.css?v=154">
+  <link rel="stylesheet" href="../../css/walkthrough.css?v=154">
+  <link rel="stylesheet" href="../../css/colours.css?v=154">
+</head>
+<body class="read" data-root="../../" style="--hue: var(--c-storm)">
+  <header class="site-header">
+    <div class="bar">
+      <button class="theme-btn" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+      <a class="brand" href="../../">Nathaniel McCullagh</a>
+      <nav class="hdr-nav" aria-label="Site"><a href="../../projects/" aria-current="page">Portfolio</a><a href="../../about/">About</a><a href="../../beyond/">Beyond<span class="nav-long"> Engineering</span></a><a class="hdr-resume" href="../../resume/Nathaniel-McCullagh-Resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+    <div class="project-hero">
+      <a class="back" href="../">← Portfolio</a>
+      <h1>Classifying severe storms with deep learning</h1>
+      <div class="summary">
+        <div><span class="sum-k">What I did</span><p>I trained an AI to look at satellite and radar pictures of 2,271 severe storms and sort them with four labels: flash flood, hail, thunderstorm wind, and tornado.</p></div>
+        <div><span class="sum-k">Result</span><p>The four kinds of storm I analyzed look much more alike than their names suggest. The trained deep learning neural network placed them in one cloud instead of four subgroups. The clearest explanation is that these storms are named for what they do on the ground, rather than how they look in the sky.</p></div>
+      </div>
+      <div class="walk-start"><a class="big-btn main" href="#walkthrough"><span class="fx-on">Scroll to walk through it yourself</span><span class="fx-off">Walk through it step by step</span> <span aria-hidden="true">↓</span></a><a class="big-btn" href="#docs">Skip to the documentation <span aria-hidden="true">→</span></a><a class="big-btn" href="../../docs/storms/Nathaniel-McCullagh-Storm-Walkthrough.pdf" download>Download this walkthrough (PDF) <span aria-hidden="true">⤓</span></a></div>
+      <dl class="facts">
+        <div><dt>Course</dt><dd>Intro to Statistical Data Analysis &amp; Machine Learning</dd></div>
+        <div><dt>When</dt><dd>Fall 2026</dd></div>
+        <div><dt>Role</dt><dd>Solo project, 15-page report</dd></div>
+        <div><dt>Tools</dt><dd>MATLAB, ResNet18 / ResNet50, PCA, t-SNE, K-means</dd></div>
+      </dl>
+    </div>
+    </div>
+
+    <section class="walkband" id="walkthrough">
+      <div class="walk-head fx-off"><div class="sec-label"><span class="num">↓</span>Walkthrough</div><p>This is the simple version, with text and pictures. To see each step move as you scroll, turn on <b>The Better Experience</b> at the top of the page.</p></div>
+      <div class="scrolly three code-closed">
+        <div class="steps">
+          <section class="step tall mid" data-scene="grid">
+            <div class="box"><span class="num">01</span><h2>2,271 storms</h2><p>Every dot is one severe storm from the SEVIR dataset, 2018-2019, labeled with what happened on the ground: <b>flash flood, hail, thunderstorm wind, or tornado</b>.</p><p>The question: if a network learns to recognize storms from above, does it sort them the same way? The white dot is the storm I'll follow through every step.</p><p class="fns"><span>MATLAB</span> <a href="https://www.mathworks.com/help/matlab/ref/readtable.html" target="_blank" rel="noopener">readtable</a> <a href="https://www.mathworks.com/help/matlab/ref/double.ismember.html" target="_blank" rel="noopener">ismember</a> <a href="https://www.mathworks.com/help/matlab/ref/table.innerjoin.html" target="_blank" rel="noopener">innerjoin</a></p></div><figure class="still"><img src="../../img/storms/steps/01.webp" width="882" height="607" loading="lazy" alt="Two grids of dots, satellite and radar, with the same storm circled in both: 2,271 storms in both, matched by event ID"></figure>
+          </section>
+          <section class="step tall long" data-scene="image">
+            <div class="box"><span class="num">02</span><h2>Two sensors, one image</h2><p>For each storm I took the middle frame (25 of 49) from two sensors: <b>satellite infrared</b> (IR107, how cold the cloud tops are) and <b>radar</b> (VIL, how much liquid water is in the column of air above each point).</p><p>I resized the radar to 192 × 192 to match, scaled both to 0-1, and stacked them with their average as the <b>red, green, and blue</b> layers of one image.</p><p class="fns"><span>MATLAB</span> <a href="https://www.mathworks.com/help/matlab/ref/h5read.html" target="_blank" rel="noopener">h5read</a> <a href="https://www.mathworks.com/help/matlab/ref/imresize.html" target="_blank" rel="noopener">imresize</a> <a href="https://www.mathworks.com/help/matlab/ref/rescale.html" target="_blank" rel="noopener">rescale</a> <a href="https://www.mathworks.com/help/matlab/ref/double.cat.html" target="_blank" rel="noopener">cat</a></p></div><figure class="still"><img src="../../img/storms/steps/02.webp" width="692" height="573" loading="lazy" alt="A red satellite image plus a green radar image plus a blue average equals one stacked color image"></figure>
+          </section>
+          <section class="step tall xlong" data-scene="train">
+            <div class="box"><span class="num">03</span><h2>Teaching a network the four labels</h2><p>I started from <b>ResNet18</b>, pretrained on over a million ImageNet photos, and swapped its last layer for my four storm types. I split the storms <b>80 / 10 / 10</b>: train, check while training (validation), and a test it never sees. ResNet18 takes <b>224 × 224</b> images, the size it was built for, so each 192 × 192 composite is enlarged to 224 × 224 as it goes in.</p><p>After every batch of 32 images, backpropagation adjusts every weight a little to lower the loss. This part is <b>supervised</b>: it learns from the labels.</p><p>MATLAB kept the network from iteration 400 of 560, where validation loss was lowest: <b>74.6%</b> train, <b>59.0%</b> validation (a gap that points to overfitting), <b>55.3%</b> test. Always guessing thunderstorm wind (53% of storms) would score <b>53.1%</b>, and none of the 14 test tornadoes was labeled right.</p><p class="fns"><span>MATLAB</span> <a href="https://www.mathworks.com/help/matlab/ref/matlab.io.datastore.imagedatastore.html" target="_blank" rel="noopener">imageDatastore</a> <a href="https://www.mathworks.com/help/matlab/ref/matlab.io.datastore.imagedatastore.spliteachlabel.html" target="_blank" rel="noopener">splitEachLabel</a> <a href="https://www.mathworks.com/help/deeplearning/ref/imagepretrainednetwork.html" target="_blank" rel="noopener">imagePretrainedNetwork</a> <a href="https://www.mathworks.com/help/deeplearning/ref/trainingoptions.html" target="_blank" rel="noopener">trainingOptions</a> <a href="https://www.mathworks.com/help/deeplearning/ref/trainnet.html" target="_blank" rel="noopener">trainnet</a> <a href="https://www.mathworks.com/help/deeplearning/ref/testnet.html" target="_blank" rel="noopener">testnet</a> <a href="https://www.mathworks.com/help/deeplearning/ref/confusionchart.html" target="_blank" rel="noopener">confusionchart</a> <a href="https://www.mathworks.com/help/deeplearning/ref/augmentedimagedatastore.html" target="_blank" rel="noopener">augmentedImageDatastore</a> <a href="https://www.mathworks.com/help/matlab/ref/rng.html" target="_blank" rel="noopener">rng</a></p></div><figure class="still"><img src="../../img/storms/steps/03.webp" width="881" height="711" loading="lazy" alt="ResNet18's layers, training and validation accuracy over 560 iterations, and a test grid that got 125 of 226 storms right"></figure>
+          </section>
+          <section class="step tall x7" data-scene="pixels">
+            <div class="box"><span class="num">04</span><h2>Inside the last layer: 7 × 7 maps</h2><p>The image runs through the network to its last layer of filters, which gives <b>512 maps</b>. Each is a <b>7 × 7 grid</b>: every cell lines up with one 32 × 32-pixel patch of the 224 × 224 image (and sees well beyond it), and is brighter where that map's pattern shows up.</p><p><b>pool5</b> averages each map's 49 cells into one number. Shown here are the 16 strongest of this storm's 512 maps, the real values from my network.</p><p class="fns"><span>MATLAB</span> <a href="https://www.mathworks.com/help/deeplearning/ref/minibatchpredict.html" target="_blank" rel="noopener">minibatchpredict</a></p></div><figure class="still"><img src="../../img/storms/steps/04.webp" width="926" height="699" loading="lazy" alt="A storm image under a 7 by 7 grid, beside 16 small maps of blue squares, above a bar chart of the 512 averages"><figcaption>The 16 strongest maps, then the averages of all 512</figcaption></figure>
+          </section>
+          <section class="step tall long" data-scene="features">
+            <div class="box"><span class="num">05</span><h2>One storm, one point</h2><p>Those 512 averages are this storm's <b>512 numbers</b>, each zero or more. Nobody picked these features by hand: the network learned them first from ImageNet photos, then adjusted them while learning the four labels.</p><p>Together they are this storm's coordinates: <b>one storm is one point</b> in 512-dimensional space.</p><p class="fns"><span>MATLAB</span> <a href="https://www.mathworks.com/help/matlab/ref/squeeze.html" target="_blank" rel="noopener">squeeze</a></p></div><figure class="still"><img src="../../img/storms/steps/05.webp" width="563" height="225" loading="lazy" alt="One circled dot labeled 1 storm = 1 point, with 512 coordinates"></figure>
+          </section>
+          <section class="step tall long" data-scene="table">
+            <div class="box"><span class="num">06</span><h2>Every storm is a row</h2><p>Doing that for all 2,271 storms gives a table: <b>2,271 rows × 512 columns</b>. This is the real table, shrunk to fit (about 4 storms per pixel row), sorted by storm type. Brighter means a bigger number. The green row is the storm from step 2: one thin line out of 2,271.</p><p>Each row is one storm's point in 512 dimensions. Nobody can look at 512 axes, so the question becomes: <b>which few directions show the most?</b></p></div><figure class="still"><img src="../../img/storms/steps/06.webp" width="823" height="596" loading="lazy" alt="A gray table of 2,271 storms by 512 features, sorted by storm type, with one green row marked as this storm"></figure>
+          </section>
+          <section class="step tall x5" data-scene="pca">
+            <div class="box"><span class="num">07</span><h2>What PCA does</h2><p>Here are just two of the 512 columns (features 301 and 164): each storm becomes a point, centered on the averages. <span class="fx-on">A line spins through the middle, and for each angle the page measures how spread out the storms are along it</span><span class="fx-off">Picture a line spinning through the middle, measuring at each angle how spread out the storms are along it</span>: the <b>variance</b>. The best line wins.</p><p>PCA does this in all 512 dimensions at once. <b>PC1</b> is the direction with the most variance, <b>PC2</b> the most at a right angle to PC1, and so on. MATLAB's <code>pca</code> centers the data (no scaling) and finds them with an SVD, which is the same as the eigenvectors of the covariance matrix.</p><p>Each storm's new coordinates are <b>score = (X − mean) · coeff</b>. The sign of each direction is arbitrary.</p><p class="fns"><span>MATLAB</span> <a href="https://www.mathworks.com/help/stats/pca.html" target="_blank" rel="noopener">pca</a></p></div><figure class="still"><img src="../../img/storms/steps/07.webp" width="884" height="720" loading="lazy" alt="A cloud of dots with a white line through its longest direction, PC1, and a green line at a right angle to it, PC2"></figure>
+          </section>
+          <section class="step tall long" data-scene="variance">
+            <div class="box"><span class="num">08</span><h2>How much each direction keeps</h2><p>PC1 keeps <b>6.8%</b> of the variance, PC2 <b>5.5%</b>, and PC3 <b>2.9%</b>. Adding them up, it takes <b>83</b> directions to reach 70%, <b>194</b> for 90%, and <b>266</b> for 95%.</p><p>So the 3D cloud next shows about <b>15%</b> of the information and the flat map about <b>12%</b>. The map is a shadow, which is why I checked what it shows in all 512 dimensions.</p><p class="fns"><span>MATLAB</span> <a href="https://www.mathworks.com/help/matlab/ref/double.cumsum.html" target="_blank" rel="noopener">cumsum</a> <a href="https://www.mathworks.com/help/matlab/ref/find.html" target="_blank" rel="noopener">find</a></p></div><figure class="still"><img src="../../img/storms/steps/08.webp" width="837" height="688" loading="lazy" alt="Bars for the share of variance each direction keeps, above a running total that reaches 70% at 83 directions, 90% at 194, and 95% at 266"></figure>
+          </section>
+          <section class="step tall long" data-scene="map3d">
+            <div class="box"><span class="num">09</span><h2>All 2,271 points in 3D</h2><p>The first three directions become three axes, PC1, PC2, and PC3, and here are all 2,271 storms on them. The white dot is the storm from step 2.</p><p class="fx-on"><b>Scroll to turn the cloud, or drag it.</b></p></div><figure class="still"><img src="../../img/storms/steps/09.webp" width="656" height="563" loading="lazy" alt="A round cloud of gray dots on three axes, with one white dot labeled the storm I'm following"><figcaption>PC1, PC2, and PC3 of all 2,271 storms (about 15% of the variance)</figcaption></figure>
+          </section>
+          <section class="step tall long" data-scene="flatten">
+            <div class="box"><span class="num">10</span><h2>Flatten it into a map</h2><p>Turn the cloud to look straight down PC3 and it flattens into the <b>PC1 / PC2 map</b>. Storms close on this map are close along PC1 and PC2, but can still be far apart in the other 510 directions.</p><p class="fns"><span>MATLAB</span> <a href="https://www.mathworks.com/help/stats/gscatter.html" target="_blank" rel="noopener">gscatter</a></p></div><figure class="still"><img src="../../img/storms/steps/10.webp" width="838" height="720" loading="lazy" alt="The same cloud seen flat, with PC1 across, PC2 up, and the white dot below the middle"><figcaption>Looking straight down PC3 (about 12% of the variance)</figcaption></figure>
+          </section>
+          <section class="step tall mid" data-scene="labels">
+            <div class="box"><span class="num">11</span><h2>Color by storm type</h2><p>If the network sorted storms the way the storm reports label them, we'd see four separate groups. Instead it's <b>one overlapping cloud</b>.</p></div><figure class="still"><img src="../../img/storms/steps/11.webp" width="938" height="720" loading="lazy" alt="The flat map colored by storm type: the four colors overlap in one cloud, with more hail on the right and more flash floods on the left"></figure>
+          </section>
+          <section class="step tall mid" data-scene="explore">
+            <div class="box"><span class="num">12</span><h2><span class="fx-on">One type at a time</span><span class="fx-off">Where each type sits</span></h2><p><span class="fx-on">Pick a storm type to see where it sits. </span>The key at the top names each color, and each <b>✕</b> marks one type's average position (worked out for this page).</p><label class="type-pick"><span>Select storm type</span><select id="type-pick"><option value="all">All four</option><option value="Hail">Hail</option><option value="FlashFlood">Flash flood</option><option value="Tornado">Tornado</option><option value="ThunderstormWind">Thunderstorm wind</option></select></label><p class="type-note" id="type-note"></p></div><figure class="still"><img src="../../img/storms/steps/12.webp" width="938" height="720" loading="lazy" alt="The colored map with an X at each type's average position, all close to the middle"><figcaption>Averages worked out for this page from the same PCA scores</figcaption></figure>
+          </section>
+          <section class="step tall long" data-scene="tsne">
+            <div class="box"><span class="num">13</span><h2>A second map: t-SNE</h2><p>t-SNE builds a different 2D map from all 512 numbers, each scaled to mean 0 and standard deviation 1 (perplexity 30). It tries to keep every storm next to its nearest neighbors, so its <b>axes and the gaps between groups mean nothing</b>.</p><p>Even keeping neighbors together, the four types still don't pull apart.</p><p class="fns"><span>MATLAB</span> <a href="https://www.mathworks.com/help/stats/zscore.html" target="_blank" rel="noopener">zscore</a> <a href="https://www.mathworks.com/help/stats/tsne.html" target="_blank" rel="noopener">tsne</a> <a href="https://www.mathworks.com/help/matlab/ref/rng.html" target="_blank" rel="noopener">rng</a></p></div><figure class="still"><img src="../../img/storms/steps/13.webp" width="741" height="663" loading="lazy" alt="A second map of the same storms in four colors, one round cloud with the colors still mixed"><figcaption>t-SNE axes have no units or meaning: only who sits next to whom</figcaption></figure>
+          </section>
+          <section class="step tall long" data-scene="clusters">
+            <div class="box"><span class="num">14</span><h2>K-means never saw the labels</h2><p>K-means sorted all 2,271 storms into 4 groups using all 512 numbers, not the map. It never saw the labels, though the 512 numbers came from a network trained on them. I picked 4 because there are four storm types. The cluster numbers themselves are arbitrary.</p><p>The counts: <b>66%</b> of hail storms fell in clusters 3 and 4, and <b>78%</b> of flash floods and of tornadoes in clusters 1 and 2. On the map they're four neighboring slices of one cloud. K-means isn't supervised, and it still finds <b>the same lean</b>.</p><p class="fns"><span>MATLAB</span> <a href="https://www.mathworks.com/help/stats/kmeans.html" target="_blank" rel="noopener">kmeans</a> <a href="https://www.mathworks.com/help/matlab/ref/heatmap.html" target="_blank" rel="noopener">heatmap</a></p></div><figure class="still"><img src="../../img/storms/steps/14.webp" width="938" height="720" loading="lazy" alt="The map split into four colored slices by k-means, with a table of how many storms of each type fell in each cluster"></figure>
+          </section>
+          <section class="step tall xxlong" data-scene="stable">
+            <div class="box"><span class="num">15</span><h2>Is it real?</h2><p>I retrained ResNet18 four more times (seeds 0-3, batch 16): <b>54.8 ± 1.3%</b> test. Each run makes its own map, which can come out <b>mirrored, turned, or larger or smaller</b>.</p><p><b>Procrustes</b> slides, flips, turns, and scales one map onto the other without bending it. The leftover, divided by the first map's spread, is the distance: <b>0</b> = same map, about <b>1</b> = no relationship.</p><p>Between seeds: <b>0.14 to 0.28</b>. ResNet50 vs the main map: <b>0.59</b> (57.1% test, 1.8 points above ResNet18, inside the 3-point spread between seeds). A shuffled copy: <b>1.00</b>. The map holds across seeds, and every run levels off near 55%, which points to the data and its labels rather than the network.</p><p class="fns"><span>MATLAB</span> <a href="https://www.mathworks.com/help/stats/procrustes.html" target="_blank" rel="noopener">procrustes</a> <a href="https://www.mathworks.com/help/matlab/ref/double.randperm.html" target="_blank" rel="noopener">randperm</a></p></div><figure class="still"><img src="../../img/storms/steps/15.webp" width="1075" height="920" loading="lazy" alt="Distances between maps: 0.14 to 0.28 between seeds, 0.59 for ResNet50, and 1.00 for a shuffled copy, above a cloud crossed with gold lines"><figcaption>A shuffled copy against seed 0's map. Gold lines: how far each storm moved</figcaption></figure>
+          </section>
+          <section class="step tall frames" data-scene="path">
+            <div class="box"><span class="num">16</span><h2>One storm, four hours</h2><p><span class="fx-on">Scroll slowly. </span>This is one hail storm through all <b>49 frames</b>, five minutes apart. Each frame goes through the same network and lands on the <b>same map</b>: score = (x − mean of the 2,271) · coeff. PCA isn't refit, so each frame is a shadow on the old map.</p><p>The check: frame 25 is the image from step 2, and it lands <b>0.15</b> from its own dot. The small gap comes from doing the resize and the 8-bit rounding in a different order. Separately, each frame is scaled to 0-1 on its own, so a change in its brightest or darkest pixels can shift it: one reason for the <b>zigzag</b>.</p><p>It stays in one small patch, in the mixed region rather than on the hail side.</p></div><figure class="still"><img src="../../img/storms/steps/16.webp" width="938" height="720" loading="lazy" alt="A white zigzag line joining one storm's 49 frames in one small patch of the map, with frame 49 shown beside it"><figcaption>The white line follows one storm through its 49 frames</figcaption></figure>
+          </section>
+          <section class="step tall long" data-scene="end">
+            <div class="box"><span class="num">17</span><h2>What it means, and what's next</h2><p>The labels describe what happened on the ground, which a snapshot from above can't fully see. Only 4 of the catalog's 8 event types were kept, and some dropped ones are close cousins of kept ones (Flood and Flash Flood, Funnel Cloud and Tornado). That points to the data and its labels, not the network.</p><p>Next I want to run all 49 frames for <b>every</b> storm and test whether storm types move through this space differently. A clear "no" would still be a good answer. I'd also balance the four types (tornadoes are only 6% of the storms) and train separate satellite and radar networks to see which sensor shows which type.</p><p><span class="fx-on">Keep scrolling and the map lifts back into 3D, with the storm's path using PC3 as well. <b>Drag it</b> to see how the frames move through the space.</span><span class="fx-off">The picture puts the map back into 3D, with the storm's path using PC3 as well.</span></p></div><figure class="still"><img src="../../img/storms/steps/17.webp" width="567" height="554" loading="lazy" alt="The cloud of storms in 3D, with one storm's white path in a small patch of it"><figcaption>The white line is the storm's 49 frames, now with PC3 as depth</figcaption></figure>
+          </section>
+        </div>
+        <div class="stage">
+          <canvas id="stage"></canvas>
+          <div class="frame" id="frame"><img id="frame-img" draggable="false" src="../../img/storms/frames/01.jpg" alt="Current frame of the hail storm"><span id="frame-label">Frame 1 of 49</span></div>
+          <div class="legend" id="legend"></div>
+          <div class="stage-note" id="stage-note"></div>
+        </div>
+        <aside class="code-panel" aria-label="The MATLAB code for each step">
+          <button class="code-tab" id="code-tab" type="button" aria-expanded="false" aria-controls="code"><span class="ct-open">View my code</span><span class="ct-close">Hide code ›</span></button>
+          <div class="code-head"><span class="code-file" id="code-file">Project3_P1.m</span><span class="code-tag">MATLAB · my code</span></div>
+          <pre class="code" id="code"></pre>
+        </aside>
+      </div>
+    </section>
+      <nav class="walk-rail" id="walk-rail" aria-label="Jump to a step, or the top or bottom of the page"><button type="button" class="wr-end" data-jump="top" aria-label="Top of page" title="Top of page">↑</button><ol id="walk-rail-steps"></ol><button type="button" class="wr-end" data-jump="end" aria-label="Bottom of page" title="Bottom of page">↓</button></nav>
+
+    <div class="wrap">
+      <section class="docs" id="docs">
+        <div class="sec-label"><span class="num">↓</span>Project documents</div>
+        <div class="doc-list">
+          <a class="doc" href="../../docs/storms/Nathaniel-McCullagh-Storm-Report.pdf" target="_blank" rel="noopener"><span class="d-kind">PDF · 15 pages</span><span class="d-title">Final report</span><span class="d-desc">The full write-up: every figure, the accuracy tables, and the seed and ResNet50 comparisons.</span><span class="d-go">Open →</span></a>
+          <a class="doc" href="../../docs/storms/Nathaniel-McCullagh-Storm-Project.zip" download><span class="d-kind">ZIP · 4.5 MB</span><span class="d-title">Project files</span><span class="d-desc">My five MATLAB scripts, the 15 figures, the report, and how to run it. Runs from wherever you unzip it.</span><span class="d-go">Download ↓</span></a>
+          <a class="doc" href="https://registry.opendata.aws/sevir/" target="_blank" rel="noopener"><span class="d-kind">Dataset</span><span class="d-title">SEVIR</span><span class="d-desc">The public storm dataset (satellite and radar) the project is built on.</span><span class="d-go">Visit →</span></a>
+        </div>
+      </section>
+      <div class="pager">
+        <a class="next" href="../gait-model/"><small>Next project</small><span>Modeling how added weight affects gait →</span></a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span><span class="cmark">©</span> <span id="year">2026</span> Nathaniel McCullagh</span>
+      <span><a href="mailto:nathaniel.mccullagh@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/nathaniel-mccullagh" target="_blank" rel="noopener">LinkedIn</a> · <a href="../../resume/Nathaniel-McCullagh-Resume.pdf">Resume</a> · <a href="../../projects/">Portfolio</a> · <a href="../../beyond/">Beyond</a> · <a href="../../about/">About</a></span>
+    </div>
+  </footer>
+  <script src="../../js/site.js?v=154"></script>
+  <script src="../../js/effects.js?v=154"></script>
+  <script src="../../js/narration.js?v=154"></script>
+  <script src="../../js/storms-walkthrough.js?v=154"></script>
+</body>
+</html>
