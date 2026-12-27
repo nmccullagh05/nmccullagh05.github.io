@@ -27,7 +27,7 @@
   });
 
   // ---------- Fun Mode (beside light / dark; off until someone turns it on, then remembered) ----------
-  // Off: data-fx="off" on <html>. One grey tone with green highlights, nothing moves on its own, and the project
+  // Off: data-fx="off" on <html>. One grey tone with red highlights, nothing moves on its own, and the project
   // walkthroughs are plain text and pictures.
   // On: the red, blue and yellow colours, every effect, the animated walkthroughs, and the Beyond engineering puzzle.
   var html = document.documentElement;

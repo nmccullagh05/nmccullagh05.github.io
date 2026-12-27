@@ -1,6 +1,6 @@
 /* Two looks, loaded after the other stylesheets so these are the final colours.
    Fun Mode: red, blue and yellow (everything down to the last block).
-   Fun Mode off, which is how the site starts: one grey tone with green highlights (the last block). */
+   Fun Mode off, which is how the site starts: one grey tone with red highlights (the last block). */
 :root {
   --c-storm: #1f4fd1;
   --c-gait: #c8232c;
@@ -132,7 +132,7 @@ body.read .walkband .step.active .box::before { background: var(--dbands-v); }
 .walkband::before, .walkband::after { background: var(--dbands); }
 .controls .seg button[aria-pressed="true"] { background: var(--d1); }
 
-/* ---------- Fun Mode off: one grey tone, green highlights ---------- */
+/* ---------- Fun Mode off: one grey tone, red highlights ---------- */
 :root[data-fx="off"] {
   --ink: #171717;
   --ink-2: #4f4f4f;
@@ -141,10 +141,10 @@ body.read .walkband .step.active .box::before { background: var(--dbands-v); }
   --paper: #f6f6f6;
   --card: #ffffff;
   --line: #dcdcdc;
-  --hi: #137a3a;
-  --d1: #4fd083;
-  --d2: #4fd083;
-  --d3: #4fd083;
+  --hi: #c8232c;
+  --d1: #ff6b6b;
+  --d2: #ff6b6b;
+  --d3: #ff6b6b;
 }
 :root[data-fx="off"][data-theme="dark"] {
   --ink: #ededed;
@@ -154,7 +154,7 @@ body.read .walkband .step.active .box::before { background: var(--dbands-v); }
   --paper: #111111;
   --card: #1a1a1a;
   --line: #2f2f2f;
-  --hi: #4fd083;
+  --hi: #ff6b6b;
 }
 :root[data-fx="off"], :root[data-fx="off"][data-theme="dark"] {
   --c-storm: var(--hi);
