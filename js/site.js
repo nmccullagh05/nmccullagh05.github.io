@@ -474,7 +474,7 @@
     });
     nav.innerHTML = '<button type="button" aria-label="Previous">‹</button><span></span><button type="button" aria-label="Next">›</button>';
     var prev = nav.firstChild, count = nav.children[1], next = nav.lastChild;
-    media.classList.add("many"); media.appendChild(strip); media.appendChild(nav); body.appendChild(now);
+    media.classList.add("many"); media.appendChild(strip); media.appendChild(nav); body.insertBefore(now, body.querySelector(".po-link")); // above a "Read it", if there is one
     function show(i) {
       if (i === at) return;
       at = i; now.innerHTML = "";
