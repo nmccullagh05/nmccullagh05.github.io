@@ -1039,12 +1039,16 @@ q.ask { quotes: none; } /* a question, not a quotation */
 
 /* ---------- Beyond Engineering in Fun Mode: the title sits on one line, so the puzzle belt (puzzle.css) gets the room ---------- */
 :root:not([data-fx="off"]) .beyond .hero { padding-top: 22px; }
-:root:not([data-fx="off"]) .beyond .hero .wrap { display: grid; grid-template-columns: auto minmax(0, 620px); column-gap: 48px; align-items: center; justify-content: space-between; }
-:root:not([data-fx="off"]) .beyond .hero .eyebrow { grid-column: 1; margin: 0 0 2px; }
-:root:not([data-fx="off"]) .beyond .hero h1 { grid-column: 1; margin: 0; }
-:root:not([data-fx="off"]) .beyond .hero .lede { grid-column: 2; grid-row: 1 / 3; margin: 0; font-size: 15px; line-height: 1.55; }
+.beyond .hero .lede { font-size: 18px; max-width: 800px; color: var(--ink); text-wrap: pretty; }
+.beyond .hero .lede strong { display: block; font-size: 1.24em; line-height: 1.35; margin-bottom: 4px; color: var(--ink); }
+:root:not([data-fx="off"]) .beyond .hero .wrap { max-width: 1320px; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(28px, 4vw, 64px); align-items: center; }
+:root:not([data-fx="off"]) .beyond .hero .eyebrow { grid-column: 1; align-self: end; margin: 0 0 4px; }
+:root:not([data-fx="off"]) .beyond .hero h1 { grid-column: 1; align-self: start; margin: 0; font-size: clamp(38px, min(4.9vw, 7.8vh), 70px); line-height: 1; white-space: nowrap; }
+:root:not([data-fx="off"]) .beyond .hero .lede { grid-column: 2; grid-row: 1 / 3; max-width: none; margin: 0; padding: 2px 0 2px clamp(20px, 2.4vw, 36px); border-left: 4px solid; border-image: var(--bands-v) 1; font-size: clamp(15px, min(1.25vw, 2vh), 18px); line-height: 1.5; }
 :root:not([data-fx="off"]) .board-sec { padding-top: 16px; padding-bottom: 20px; }
-@media (max-width: 860px) { :root:not([data-fx="off"]) .beyond .hero .wrap { display: block; } :root:not([data-fx="off"]) .beyond .hero .lede { margin-top: 6px; } }
+@media (min-width: 861px) and (max-height: 820px) { :root:not([data-fx="off"]) .beyond .hero { padding-top: 14px; } :root:not([data-fx="off"]) .beyond .hero .wrap { column-gap: 30px; } :root:not([data-fx="off"]) .beyond .hero h1 { font-size: clamp(38px, min(4.4vw, 7vh), 48px); } :root:not([data-fx="off"]) .beyond .hero .lede { padding: 0 0 0 24px; font-size: clamp(15px, 1.14vw, 15.6px); line-height: 1.45; } :root:not([data-fx="off"]) .beyond .hero .lede strong { margin-bottom: 1px; } :root:not([data-fx="off"]) .beyond .board-sec { padding-top: 12px; } }
+@media (min-width: 861px) and (max-width: 1399px) { :root:not([data-fx="off"]) .beyond .hero .lede { text-wrap: balance; } }
+@media (max-width: 860px) { :root:not([data-fx="off"]) .beyond .hero .wrap { display: block; } :root:not([data-fx="off"]) .beyond .hero h1 { font-size: 40px; } :root:not([data-fx="off"]) .beyond .hero .lede { margin-top: 12px; padding-left: 16px; font-size: 15px; } }
 
 /* ---------- Fun Mode: the Portfolio page is a deck of cards (deck.js shuffles, deals and spreads them) ---------- */
 /* The title sits on one line and the table fills what's left of the screen. Cards are drawn at one size (--b) and scaled down. */
@@ -1134,7 +1138,8 @@ q.ask { quotes: none; } /* a question, not a quotation */
 /* ---------- Top bar with four links, and larger short descriptions under the page names ---------- */
 .site-header .bar { max-width: 1320px; }
 @media (max-width: 1180px) { .hdr-nav { gap: 18px; } .hdr-nav a { font-size: 12px; letter-spacing: 0.04em; } }
-@media (max-width: 1020px) { .nav-long { display: none; } }
+.hdr-nav a { white-space: nowrap; }
+@media (max-width: 1120px) { .nav-long { display: none; } }
 .sublabels { font-size: clamp(15px, 1.5vw, 21px); font-weight: 600; letter-spacing: 0.02em; line-height: 1.25; color: var(--ink); }
 /* Portfolio: the name in the middle, what the page is on the left, how many on the right */
 .projects-page .masthead { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 28px; padding: 30px 0 6px; }
@@ -1156,8 +1161,9 @@ q.ask { quotes: none; } /* a question, not a quotation */
 .hce b { font-size: 21px; font-weight: 800; letter-spacing: -0.01em; text-transform: none; color: var(--ink); }
 @media (max-width: 660px) { .hdr-nav { gap: 11px; } .hdr-nav a { font-size: 10.5px; letter-spacing: 0; } }
 
-/* ---------- Phones: the page links sit in their own row under the header (every page but home) ---------- */
-@media (max-width: 600px) {
+/* ---------- Phones and small windows: the page links sit in their own row under the header (every page but home) ---------- */
+@media (max-width: 699px) {
+  body:not([data-root=""]) .bar .hdr-nav { display: none; }
   body:not([data-root=""]) .site-header { margin-bottom: 44px; } /* holds the row's space until site.js moves the links there */
   .site-header + .hdr-nav { display: flex; justify-self: stretch; justify-content: space-between; gap: 8px; height: 44px; margin-top: -44px; padding: 0 24px; border-bottom: 1px solid var(--line); }
   .site-header + .hdr-nav a, .site-header + .hdr-nav .hdr-resume { display: flex; align-items: center; height: 44px; padding: 0; font-size: 13px; letter-spacing: 0.03em; background-position: 0 calc(100% - 8px); }

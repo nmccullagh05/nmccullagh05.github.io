@@ -7,6 +7,15 @@
 
   function store(kind, key, val) { try { window[kind].setItem(key, val); } catch (e) {} }
 
+  // ---------- Email links ----------
+  // They open a new Gmail message in its own tab: a mailto link does nothing on a computer with no mail app set up.
+  // Phones always have a mail app, so there they become mailto links.
+  if (window.matchMedia("(hover: none) and (pointer: coarse)").matches) {
+    [].forEach.call(document.querySelectorAll("a[data-mail]"), function (a) {
+      a.href = "mailto:" + a.getAttribute("data-mail"); a.removeAttribute("target");
+    });
+  }
+
   // ---------- Light / dark ----------
   var themeBtn = document.querySelector(".theme-btn");
   if (themeBtn) { themeBtn.setAttribute("data-tip", "Toggle light and dark mode"); themeBtn.removeAttribute("title"); }
@@ -36,7 +45,7 @@
     fxBtn.innerHTML = '<span class="fx-name"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M0,0 L34,0 C40,0 40,4 38,8 C33,16 39,25 50,25 C61,25 67,16 62,8 C60,4 60,0 66,0 L95,0 L95,34 C95,40 99,40 103,38 C111,33 120,39 120,50 C120,61 111,67 103,62 C99,60 95,60 95,66 L95,95 L66,95 C60,95 60,99 62,103 C67,111 61,120 50,120 C39,120 33,111 38,103 C40,99 40,95 34,95 L0,95 L0,66 C0,60 4,60 8,62 C16,67 25,61 25,50 C25,39 16,33 8,38 C4,40 0,40 0,34 Z" fill="currentColor"/></svg><span>The Better Experience</span></span><span class="fx-sw" aria-hidden="true"></span>';
     hdrLeft.appendChild(fxBtn);
     fxBtn.setAttribute("aria-describedby", "fx-tip");
-    fxBtn.insertAdjacentHTML("afterend", '<span class="fx-tip" id="fx-tip" role="tooltip"><b>On</b> The full site, in color. Project walkthroughs move as you scroll, project cards shuffle and deal, Beyond Engineering turns into a puzzle, and my name on the home page reacts to your cursor.<b>Off</b> A simpler site for the technologically challenged. The same projects and the same words, with text and pictures that hold still.</span>');
+    fxBtn.insertAdjacentHTML("afterend", '<span class="fx-tip" id="fx-tip" role="tooltip"><b>On</b> The full site, in color. Project walkthroughs move as you scroll, project cards shuffle and deal, Beyond Engineering turns into a puzzle, and my name on the home page reacts to your cursor. Unnecessary, but has soul.<b>Off</b> A simpler site for the technologically challenged. The same projects and the same words, with text and pictures that hold still.</span>');
     var paintFx = function () {
       fxBtn.setAttribute("aria-checked", fxOff() ? "false" : "true");
       fxBtn.querySelector(".fx-sw").textContent = fxOff() ? "OFF" : "ON";
@@ -61,7 +70,7 @@
   if (hdrNav && hdr && !isHome) {
     var hdrBar = hdrNav.parentNode;
     var placeNav = function () {
-      var phone = window.matchMedia("(max-width: 600px)").matches;
+      var phone = window.matchMedia("(max-width: 699px)").matches;
       if (phone === (hdrNav.parentNode !== hdrBar)) return; // already in the right place
       if (phone) hdr.parentNode.insertBefore(hdrNav, hdr.nextSibling);
       else hdrBar.appendChild(hdrNav);
