@@ -233,6 +233,7 @@ figure.fig figcaption { font-size: 14px; color: var(--ink-3); margin-top: 8px; }
 .panel-text { display: flex; flex-direction: column; justify-content: center; min-height: 0; padding-right: 8px; }
 .panel-text .statement { font-size: clamp(28px, min(4.4vw, calc(var(--full, 500px) * 0.12)), 60px); margin-bottom: clamp(10px, 2vh, 20px); }
 .panel-text p { font-size: clamp(15px, calc(var(--full, 500px) * 0.036), 18px); line-height: 1.55; color: var(--ink-2); margin: 0; max-width: 460px; }
+.panel-text p + p { margin-top: 10px; }
 
 .stack-dots { position: absolute; right: 28px; top: 50%; transform: translateY(-50%); list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
 .stack-dots::before { content: "Sections"; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
