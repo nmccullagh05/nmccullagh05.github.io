@@ -221,29 +221,45 @@
   }
 
   // ---------- 7. Buttons lean toward the cursor ----------
+  // Only the closest button leans, never more than 7 px, and it eases there and back. Buttons sit further apart than that, so two can't meet.
   if (finePointer && !reduce) {
-    var mags = [].slice.call(document.querySelectorAll(".btn, .pill-link, .tabs [role='tab'], .walk-start .big-btn"));
-    var magQueued = false;
-    var pull = function () {
-      magQueued = false;
-      var stop = off();
-      var at = mags.map(function (b) { return b.getBoundingClientRect(); }); // look first, then move: mixing the two makes the browser lay out the page again for each button
-      mags.forEach(function (b, i) {
-        var r = at[i];
-        if (!r.width) return;
-        var big = b.classList.contains("big-btn"), cx = r.left + r.width / 2 - (b._mx || 0), cy = r.top + r.height / 2 - (b._my || 0);
-        var dx = mouse.x - cx, dy = mouse.y - cy, reach = Math.max(r.width, r.height) / 2 + 60, d = Math.hypot(dx, dy);
-        var k = d < reach && !stop ? 1 - d / reach : 0;
-        if (!k && !b._mx && !b._my) return;
-        b._mx = dx * (big ? 0.035 : 0.22) * k; b._my = dy * (big ? 0.06 : 0.3) * k; // the two big buttons only lean a few pixels
-        b.style.translate = k ? b._mx.toFixed(1) + "px " + b._my.toFixed(1) + "px" : "";
+    var REACH = 48, leaning = [], ticking = false, before = 0, away = false;
+    var aim = function () {
+      if (off() || away) return null;
+      var best = null, near = REACH;
+      (document.querySelector("dialog[open]") || document).querySelectorAll(".btn").forEach(function (b) {
+        if (b.closest(".panel:not(.open)")) return; // on a home page section that's folded shut
+        var r = b.getBoundingClientRect(), w = r.width / 2, h = r.height / 2;
+        if (!w) return;
+        var dx = mouse.x - (r.left + w - (b._mx || 0)), dy = mouse.y - (r.top + h - (b._my || 0));
+        var gap = Math.hypot(Math.max(0, Math.abs(dx) - w), Math.max(0, Math.abs(dy) - h));
+        if (gap >= near) return;
+        var k = (1 - gap / REACH) * (b.classList.contains("small") ? 0.5 : 1);
+        near = gap; best = { b: b, x: clamp(dx / w, -1, 1) * 7 * k, y: clamp(dy / h, -1, 1) * 5 * k };
       });
+      return best;
     };
-    document.addEventListener("fxchange", function () { if (off()) mags.forEach(function (b) { b._mx = b._my = 0; b.style.translate = ""; }); });
-    if (mags.length) window.addEventListener("pointermove", function (e) {
-      if (e.pointerType !== "mouse" || magQueued || off()) return;
-      magQueued = true; requestAnimationFrame(pull);
-    }, { passive: true });
+    var leanOn = function (now) {
+      var to = aim(), e = 1 - Math.exp(-Math.min(0.05, Math.max(0.008, (now - before) / 1000)) * 13), busy = false;
+      before = now;
+      if (to && leaning.indexOf(to.b) < 0) leaning.push(to.b);
+      leaning = leaning.filter(function (b) {
+        var mine = to && to.b === b, gx = mine ? to.x : 0, gy = mine ? to.y : 0;
+        b._mx = (b._mx || 0) + (gx - (b._mx || 0)) * e; b._my = (b._my || 0) + (gy - (b._my || 0)) * e;
+        var there = Math.abs(gx - b._mx) < 0.05 && Math.abs(gy - b._my) < 0.05;
+        if (!there) busy = true;
+        if (there && !mine) { b._mx = b._my = 0; b.style.translate = ""; return false; }
+        b.style.translate = b._mx.toFixed(2) + "px " + b._my.toFixed(2) + "px";
+        return true;
+      });
+      ticking = busy;
+      if (busy) requestAnimationFrame(leanOn);
+    };
+    var wake = function () { if (!ticking) { ticking = true; before = performance.now(); requestAnimationFrame(leanOn); } };
+    window.addEventListener("pointermove", function (e) { if (e.pointerType !== "mouse") return; away = false; if (leaning.length || !off()) wake(); }, { passive: true });
+    document.documentElement.addEventListener("mouseleave", function () { away = true; if (leaning.length) wake(); });
+    window.addEventListener("scroll", function () { if (leaning.length) wake(); }, { passive: true });
+    document.addEventListener("fxchange", function () { if (leaning.length) wake(); });
   }
 
   // ---------- 8. A line draws down the experience list as you scroll ----------

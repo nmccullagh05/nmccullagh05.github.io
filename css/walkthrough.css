@@ -148,13 +148,9 @@
 }
 
 /* Three big buttons at the top of every project page: walk through it, skip to the documents, or take it as a PDF */
-.walk-start { display: flex; flex-wrap: wrap; gap: 14px; margin: 26px 0 28px; }
-.big-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 62px; padding: 14px 28px; border-radius: 12px; border: 2px solid var(--ink); background: none; color: var(--ink); font: 700 19px/1.25 var(--font); text-decoration: none; text-align: center; transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease; }
-.big-btn:hover { transform: translateY(-2px); background: var(--ink); color: var(--paper); }
-.big-btn.main:hover { filter: brightness(1.07); }
-.big-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-@media (max-width: 1130px) { .walk-start { gap: 12px; } .big-btn { gap: 9px; padding: 12px 19px; font-size: 17px; } }
-@media (max-width: 700px) { .walk-start { flex-direction: column; gap: 10px; margin: 20px 0 22px; } .big-btn { min-height: 56px; font-size: 17px; padding: 12px 18px; } }
+.walk-start { display: flex; flex-wrap: wrap; gap: 16px; margin: 26px 0 28px; }
+@media (max-width: 1130px) { .walk-start .btn { padding-inline: 19px; font-size: 16.5px; } }
+@media (max-width: 700px) { .walk-start { flex-direction: column; gap: 12px; margin: 20px 0 22px; } }
 .stage .frame { pointer-events: none; user-select: none; }
 
 /* Storm page: pick a storm type (step 11) */

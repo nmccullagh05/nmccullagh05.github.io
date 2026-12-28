@@ -35,6 +35,8 @@
       var r = s.getBoundingClientRect();
       if (r.top <= mid) best = i;
     });
+    var next = steps[best + 1] && boxRange(steps[best + 1]); // on phones the text sits at the bottom: once it has settled, that's the step
+    if (next && window.scrollY >= next.y0 - 1) best++;
     var p = progressOf(steps[best]);
     if (best !== active) {
       if (active >= 0) steps[active].classList.remove("active");
@@ -43,6 +45,14 @@
       document.dispatchEvent(new CustomEvent("stepchange", { detail: { index: active, scene: steps[active].dataset.scene, progress: p } }));
     }
     document.dispatchEvent(new CustomEvent("stepprogress", { detail: { index: active, scene: steps[active].dataset.scene, progress: p } }));
+  }
+  // Where the page has to be for a step to be on screen: its text just settled, or in the plain version its number under the header.
+  function stepTop(s) {
+    var R = plain() ? null : boxRange(s), st = document.querySelector(".stage"), cs = st && getComputedStyle(st);
+    if (!R) return s.getBoundingClientRect().top + window.scrollY - 84;
+    // the first step's text can settle before its drawing does: wait for both
+    var pinned = cs && cs.position === "sticky" ? st.parentNode.getBoundingClientRect().top + window.scrollY - (parseFloat(cs.top) || 0) : 0;
+    return Math.min(Math.max(R.y0, pinned), R.y1 - 4) + 2;
   }
   // Switching between the two versions keeps the reader's place: site.js calls this just before the switch,
   // and calls what it returns just after.
@@ -55,10 +65,34 @@
     return function () {
       var y;
       if (i < 0) y = window.scrollY + band.getBoundingClientRect().bottom - gap;
-      else { var R = plain() ? null : boxRange(steps[i]); y = R ? R.y0 + 2 : steps[i].getBoundingClientRect().top + window.scrollY - 84; }
+      else y = stepTop(steps[i]);
       window.scrollTo({ top: y, behavior: "instant" });
     };
   };
+  // A link to projects/<name>/#step-6 opens at step 6. Fonts and pictures can still move things while the page loads,
+  // so it stays on the step until the page has settled or the reader does anything.
+  var goal = -1, until = 0, timer = 0;
+  function letGo() { goal = -1; clearInterval(timer); }
+  function land() {
+    if (goal < 0) return;
+    if (document.readyState !== "complete") until = performance.now() + 1500;
+    else if (performance.now() > until) return letGo();
+    var y = Math.round(stepTop(steps[goal]));
+    if (Math.abs(y - window.scrollY) > 1) window.scrollTo({ top: y, behavior: "instant" });
+  }
+  function fromHash() {
+    var m = /^#step-(\d+)$/.exec(location.hash);
+    letGo();
+    if (!m || !steps[m[1] - 1]) return;
+    goal = m[1] - 1; until = performance.now() + 1500; timer = setInterval(land, 80);
+    document.dispatchEvent(new CustomEvent("stepjump")); land();
+  }
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach(function (t) { window.addEventListener(t, letGo, { passive: true }); });
+  document.addEventListener("fxchange", letGo);
+  window.addEventListener("hashchange", fromHash);
+  var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  if (!nav || nav.type === "navigate" || nav.type === "prerender") fromHash(); // on a reload or Back, the browser returns to where the reader was
+
   document.addEventListener("fxchange", function () { if (!plain()) { window.dispatchEvent(new Event("resize")); active = -1; } });
   window.addEventListener("scroll", measure, { passive: true });
   window.addEventListener("resize", measure);

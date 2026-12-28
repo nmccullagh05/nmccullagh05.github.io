@@ -924,7 +924,8 @@
     if (Math.abs(y - sy) < 0.3) sy = y;
     frame(sy, still() ? 2.2 : Math.max(0, now - t0) / 1000, past);
   }
-  var rail = document.getElementById("walk-rail"); if (rail) rail.addEventListener("click", function () { for (var k in live) if (live[k].play) live[k].play.done = live[k].play.skip = true; }); // a step button goes straight there
+  var rail = document.getElementById("walk-rail"), skipClips = function () { for (var k in live) if (live[k].play) live[k].play.done = live[k].play.skip = true; };
+  if (rail) rail.addEventListener("click", skipClips); document.addEventListener("stepjump", skipClips); // a step button or a link to a step goes straight there
   measure(); requestAnimationFrame(loop);
   window.GaitWalk = { at: function (y) { sy = y; measure(); frame(y, 2.2); }, marks: function () { measure(); return marks; }, live: live }; // for checks
 })();

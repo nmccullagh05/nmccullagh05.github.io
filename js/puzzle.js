@@ -94,7 +94,7 @@
   function build() { // wrappers that only exist in Fun Mode
     run = box("bt-run"); stage = box("bt-stage"); belt = box("bt"); bar = box("bt-bar");
     hero.parentNode.insertBefore(run, hero); run.appendChild(stage); stage.appendChild(hero); stage.appendChild(sec); stage.appendChild(bar); board.appendChild(belt);
-    bar.innerHTML = '<span class="bt-way" aria-hidden="true"><i></i></span><span class="bt-count" role="status"></span><button class="bt-again" type="button">Start over</button>';
+    bar.innerHTML = '<span class="bt-way" aria-hidden="true"><i></i></span><span class="bt-count" role="status"></span><button class="btn small bt-again" type="button">Start over</button>';
     bar.querySelector(".bt-again").addEventListener("click", function () { var was = left() < N - 1; fresh(); lay(); if (was && !reduce) board.animate([{ opacity: 0.35 }, { opacity: 1 }], 350); });
     glow = document.createElement("div"); glow.className = "bt-glow"; belt.appendChild(glow);
     ids.slice().sort(function (a, b) { return S.at[a][0] + P[idx[a]].cx - S.at[b][0] - P[idx[b]].cx; }).forEach(function (id) { belt.appendChild(pins[id]); }); // Tab goes along the belt

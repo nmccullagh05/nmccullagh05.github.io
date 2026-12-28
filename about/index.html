@@ -18,8 +18,8 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="preload" href="../fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("fun")==="on")document.documentElement.removeAttribute("data-fx")}catch(e){}</script>
-  <link rel="stylesheet" href="../css/style.css?v=160">
-  <link rel="stylesheet" href="../css/colours.css?v=160">
+  <link rel="stylesheet" href="../css/style.css?v=161">
+  <link rel="stylesheet" href="../css/colours.css?v=161">
 </head>
 <body data-root="../">
   <header class="site-header">
@@ -43,9 +43,12 @@
             <b>What is Human-Centered Engineering?</b>
             <p>It's <a href="https://www.bc.edu/bc-web/schools/morrissey/departments/engineering/engineering-major.html" target="_blank" rel="noopener">Boston College's engineering degree</a>: mechanical, electrical, and computational work in one major, taught through hands-on design studios. Technical electives allow students to pursue niche specializations and explore their interests. Every lesson starts and ends from the perspective of the end user.</p>
           </div>
-          <div class="tabs" role="tablist" aria-label="About">
-            <button type="button" role="tab" id="tab-who" aria-controls="who" aria-selected="true">Who I am</button>
-            <button type="button" role="tab" id="tab-contact" aria-controls="touch" aria-selected="false" tabindex="-1">Get in touch</button>
+          <div class="tabs">
+            <div role="tablist" aria-label="About">
+              <button type="button" class="btn" role="tab" id="tab-who" aria-controls="who" aria-selected="true">Who I am</button>
+              <button type="button" class="btn" role="tab" id="tab-contact" aria-controls="touch" aria-selected="false" tabindex="-1">Get in touch</button>
+            </div>
+            <a class="btn tab-link" href="#letter">My letter to you</a>
           </div>
         </div>
         <div class="looking hero-look">
@@ -76,7 +79,7 @@
           <p><strong><a href="../beyond/#eagle-scout">Eagle Scout</a>:</strong> I planned and led the restoration of the Glacken Trail at Fresh Pond in Cambridge. I worked with the park rangers to get it approved, raised $1,155, and led 47 volunteers. Together we put in 156 hours.</p>
           <p><strong><a href="https://cambridgewrestling.org/rules" target="_blank" rel="noopener">Cambridge Rindge and Latin Wrestling</a>:</strong> I captained the varsity team for three years and won a sectional title in 2024. Now I'm back as a volunteer assistant coach for the same team.</p>
         </div>
-        <a class="pill-link" href="../projects/">See my portfolio →</a>
+        <a class="btn pill-link" href="../projects/">See my portfolio →</a>
       </div>
 
       <div>
@@ -100,7 +103,7 @@
             <li><b>Host and Busser</b><span class="xp-org">Russell House Tavern</span><span class="xp-when">2023 - 2024</span></li>
           </ul>
         </div>
-        <a class="pill-link" href="../beyond/">Beyond engineering →</a>
+        <a class="btn pill-link" href="../beyond/">Beyond engineering →</a>
       </div>
     </div>
 
@@ -109,24 +112,23 @@
         <h2>Let's talk.</h2>
         <p>Personal email is the fastest way to reach me.</p>
         <ul class="touch-list">
-          <li><span class="k">Email</span><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nathaniel.mccullagh@gmail.com" target="_blank" rel="noopener" data-mail="nathaniel.mccullagh@gmail.com">nathaniel.mccullagh@gmail.com</a><button class="chip" type="button" data-copy="nathaniel.mccullagh@gmail.com">Copy</button></li>
-          <li><span class="k">BC email</span><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mcculln@bc.edu" target="_blank" rel="noopener" data-mail="mcculln@bc.edu">mcculln@bc.edu</a><button class="chip" type="button" data-copy="mcculln@bc.edu">Copy</button></li>
+          <li><span class="k">Email</span><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nathaniel.mccullagh@gmail.com" target="_blank" rel="noopener" data-mail="nathaniel.mccullagh@gmail.com">nathaniel.mccullagh@gmail.com</a><button class="btn small chip" type="button" data-copy="nathaniel.mccullagh@gmail.com">Copy</button></li>
+          <li><span class="k">BC email</span><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mcculln@bc.edu" target="_blank" rel="noopener" data-mail="mcculln@bc.edu">mcculln@bc.edu</a><button class="btn small chip" type="button" data-copy="mcculln@bc.edu">Copy</button></li>
           <li><span class="k">LinkedIn</span><span><a href="https://www.linkedin.com/in/nathaniel-mccullagh" target="_blank" rel="noopener">nathaniel-mccullagh</a><small>Experience and updates</small></span></li>
-          <li><span class="k">Resume</span><span><a href="../resume/Nathaniel-McCullagh-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><small>One page: projects, research, and leadership</small></span><a class="chip" href="../resume/Nathaniel-McCullagh-Resume.pdf" download>Download</a></li>
+          <li><span class="k">Resume</span><span><a href="../resume/Nathaniel-McCullagh-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><small>One page: projects, research, and leadership</small></span><a class="btn small chip" href="../resume/Nathaniel-McCullagh-Resume.pdf" download>Download</a></li>
           <li><span class="k">Portfolio</span><span><a href="../projects/">9 projects</a><small>Each with a detailed walkthrough and documentation</small></span></li>
           <li><span class="k">School</span><span><b>Boston College, class of 2028</b><small>B.S. Human-Centered Engineering</small></span></li>
         </ul>
       </div>
       <section class="letter-col" id="letter" aria-labelledby="letter-title">
-        <h2 id="letter-title">A letter to you.</h2>
+        <h2 id="letter-title" tabindex="-1">A letter to you.</h2>
         <article class="letter" id="letter-text">
-          <p>I have always had a knack for connecting with people face to face. A good, deep conversation tells you about someone's desires, problems, and needs, and good engineering starts there.</p>
+          <p>I have always had a knack for connecting with people face to face. A good, deep conversation tells you about someone's desires, problems, and needs.</p>
           <p>I spent a semester of high school in an engineering class, learning CAD modeling, CNC routing, and milling. I felt at home with the people drawn to that work, and I found the same people at Boston College. My family has attended Boston College for three generations, but I was drawn to the school, especially the engineering program, because of the way it emphasizes the humanities alongside the technical work. The spirit of ambition, creativity, and kindness is deeply embedded in the culture of the Human-Centered Engineering community. I am lucky to be in the company of peers who truly embody the Jesuit mantra “men and women for others.”</p>
-          <p>Freshman year, our department chair, Professor Glenn Gaudette, told us about a generation of engineers who set out to help people, their communities, and the world. They were confident they knew the best solutions, but many of their designs failed the people who needed them. What struck me was why. Those engineers had overlooked the cultural, economic, and social sides of the problems they faced.</p>
-          <p>The same year, my team designed for a hiker who could not raise her raincoat hood by herself. When I presented our first ideas to her on a call, she told us which parts she would not be able to reach. We lowered the drawstrings on one design and added magnets to the other. I did not have her problem, and I did not know her experience. Now I start every design by asking who it affects and how I can best serve them.</p>
-          <p>I bring the same curiosity to technical work, whether it's a blown capacitor on a custom rover, a machine learning pipeline that blue-screens my laptop, or comparing 3D prints with a 1% difference in infill. A hidden pattern in data can be a little key to our world, but only if it holds up. Good engineers never try to prove themselves right. When my storm model placed four kinds of storms in one cloud, I retrained it from different starting points to see if the answer held. It did. There is always a boundary to be pushed and a better question to be asked.</p>
-          <p>The best leaders do not command. They listen. I constantly look for the humanity in every person I meet, because everyone has a different perspective to offer and something to teach me.</p>
-          <p>I am eager for the opportunity to help design sustainable solutions, whether that means fusion reactors, offshore wind, or recycled materials. I believe I can do the most good as a data analysis engineer, but not as one who stays behind a computer. Numbers only matter when they change something for a person. I want to talk with the people a design is meant for, find what the data says about their problem, and explain it in a way they can use. Whether the work is modeling, statistics, hardware specifications, or validation, I am always willing to challenge myself and to learn.</p>
+          <p>Freshman year, our department chair, Professor Glenn Gaudette, told us about a generation of engineers who set out to help people, their communities, and the world. They were confident they knew the best solutions, but many of their designs failed the people who needed them. What struck me was why. Those engineers had overlooked the cultural, economic, and social sides of the problems they faced. They lacked a worldly curiosity. That curiosity matters even more now, when it is easy to live inside a digital bubble and overlook the person across the city, border, or world.</p>
+          <p>The best leaders do not command. They listen. I constantly look for the humanity in every person I meet. Strong interpersonal character is an increasingly rare attribute. While the well-rounded engineer must be drilled thoroughly in the physical sciences, someone trained in <a href="../beyond/#research">integrative thinking</a> has the curiosity to understand <a href="../projects/hood-hook/#step-1">the story of a design problem</a> and the people it affects. Good engineering starts there.</p>
+          <p>I bring that necessary curiosity to all of my work. Whether it's a blown capacitor on a custom rover, <a href="../projects/storms/#step-3">a machine learning pipeline</a> that blue-screens my laptop, or <a href="../projects/beam-test/#step-9">comparing 3D prints</a> with a 1% difference in infill, there is always a boundary to be pushed and a better question to be asked. A hidden pattern in data can be a little key to our world, but <a href="../projects/storms/#step-15">only if it holds up</a>. Good engineers never search for a perfect solution. Instead, they try to prove themselves wrong.</p>
+          <p>I am eager for the opportunity to help design sustainable solutions. Whether that means fusion reactors, biomechanical technologies, or recycled materials, I believe I can do the most good as a data analysis engineer who specializes in field work. Numbers only matter when they change something for a person. I want to talk with the people for whom I design, find what the data says about their problem, and <a href="../projects/river-nitrate/#step-20">explain it in a way they can use</a>. Whether the work is <a href="../projects/gait-model/#step-6">modeling</a>, statistics, hardware specifications, or <a href="../projects/gait-model/#step-18">validation</a>, I am always willing to challenge myself and to learn.</p>
           <p>I see good conversation as an opportunity to grow. I would be delighted to talk thoroughly about any of my projects, but I would be even more excited to hear about your work. Please reach out.</p>
           <p class="letter-sign">Sincerely,<b>Nathaniel McCullagh</b></p>
           <div class="letter-more" hidden><button class="btn" type="button" aria-expanded="false" aria-controls="letter-text">Read the full letter ↓</button></div>
@@ -141,7 +143,7 @@
       <span><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nathaniel.mccullagh@gmail.com" target="_blank" rel="noopener" data-mail="nathaniel.mccullagh@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/nathaniel-mccullagh" target="_blank" rel="noopener">LinkedIn</a> · <a href="../resume/Nathaniel-McCullagh-Resume.pdf">Resume</a></span>
     </div>
   </footer>
-  <script src="../js/site.js?v=160"></script>
-  <script src="../js/effects.js?v=160"></script>
+  <script src="../js/site.js?v=161"></script>
+  <script src="../js/effects.js?v=161"></script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   background-clip: border-box;
   color: var(--pr);
 }
-.btn.primary, .walk-start .big-btn.main, .pill-link:hover {
+.btn.primary, .btn.primary:hover {
   background: var(--pr);
   border-color: transparent;
   color: #fff;
@@ -108,7 +108,7 @@
   border-color: transparent;
   color: #fff;
 }
-[data-theme="dark"] .btn.primary, [data-theme="dark"] .walk-start .big-btn.main, [data-theme="dark"] .pill-link:hover, [data-theme="dark"] .tabs [role="tab"][aria-selected="true"] {
+[data-theme="dark"] .btn.primary, [data-theme="dark"] .tabs [role="tab"][aria-selected="true"] {
   color: #12110f;
 }
 ::selection { background: color-mix(in srgb, var(--py) 55%, transparent); }

@@ -420,7 +420,7 @@
       });
     });
     var fromHash = function () {
-      if (location.hash === "#contact") pick("touch");
+      if (location.hash === "#contact" || location.hash === "#letter") pick("touch");
     };
     fromHash();
     window.addEventListener("hashchange", fromHash);
@@ -436,11 +436,32 @@
       moreBtn.textContent = shut ? "Read the full letter ↓" : "Show less ↑";
     };
     more.hidden = false; fold(true);
+    letterCol.addEventListener("focusin", function (e) { // tabbing to a link in the folded part opens the letter
+      if (letterCol.classList.contains("shut") && e.target.closest("p a") && e.target.matches(":focus-visible")) fold(false);
+    });
     moreBtn.addEventListener("click", function () {
       var shut = !letterCol.classList.contains("shut"); fold(shut);
       // closing it from the bottom brings the reader back to the top of the letter
       if (shut && letterCol.getBoundingClientRect().top < 80) window.scrollTo({ top: letterCol.getBoundingClientRect().top + window.pageYOffset - 100, behavior: "instant" });
     });
+    // "My letter to you" (here and on the home page) goes to about/#letter: the letter, already unfolded
+    var toLetter = function (how) {
+      pick("touch"); fold(false);
+      if (how) window.scrollTo({ top: letterCol.getBoundingClientRect().top + window.pageYOffset - 96, behavior: how });
+    };
+    document.querySelector('.tabs a[href="#letter"]').addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); history.replaceState(null, "", "#letter");
+      toLetter(reduce ? "instant" : "smooth"); document.getElementById("letter-title").focus({ preventScroll: true });
+    });
+    window.addEventListener("hashchange", function () { if (location.hash === "#letter") toLetter("instant"); });
+    if (location.hash === "#letter") {
+      var came = performance.getEntriesByType("navigation")[0], fresh = !came || came.type === "navigate" || came.type === "prerender";
+      toLetter(fresh && "instant"); // on a reload or Back, the browser returns to where the reader was
+      var stay = function () { if (fresh) toLetter("instant"); }; // the photo above can still push the letter down while the page loads
+      ["wheel", "touchstart", "pointerdown", "keydown"].forEach(function (t) { window.addEventListener(t, function () { fresh = false; }, { passive: true, once: true }); });
+      window.addEventListener("load", function () { stay(); setTimeout(stay, 150); setTimeout(function () { stay(); fresh = false; }, 500); });
+    }
   }
 
   // ---------- Pinboard: click a card to open it ----------
