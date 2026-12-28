@@ -132,7 +132,7 @@ body.read .walkband .step.active .box::before { background: var(--dbands-v); }
 .walkband::before, .walkband::after { background: var(--dbands); }
 .controls .seg button[aria-pressed="true"] { background: var(--d1); }
 
-/* ---------- Fun Mode off: one grey tone, red highlights ---------- */
+/* ---------- Fun Mode off: one grey tone, red highlights, and a few touches of gold for Boston College ---------- */
 :root[data-fx="off"] {
   --ink: #171717;
   --ink-2: #4f4f4f;
@@ -142,6 +142,8 @@ body.read .walkband .step.active .box::before { background: var(--dbands-v); }
   --card: #ffffff;
   --line: #dcdcdc;
   --hi: #c8232c;
+  --gold: #bd9b4a;
+  --gold-d: #e0c274;
   --d1: #ff6b6b;
   --d2: #ff6b6b;
   --d3: #ff6b6b;
@@ -155,6 +157,7 @@ body.read .walkband .step.active .box::before { background: var(--dbands-v); }
   --card: #1a1a1a;
   --line: #2f2f2f;
   --hi: #ff6b6b;
+  --gold: #d3b465;
 }
 :root[data-fx="off"], :root[data-fx="off"][data-theme="dark"] {
   --c-storm: var(--hi);
@@ -183,4 +186,8 @@ body.read .walkband .step.active .box::before { background: var(--dbands-v); }
 [data-fx="off"] .frame figcaption { color: #4f4f4f; }
 [data-fx="off"] .frame figcaption b { color: #171717; }
 [data-fx="off"] .pin.pile { --under: 5px 5px 0 -1px #efefef, 5px 5px 0 0 #c9c9c9, 10px 10px 0 -1px #e6e6e6, 10px 10px 0 0 #bdbdbd; }
-[data-fx="off"] .mw-star, [data-fx="off"] .mw-star svg { color: var(--d1); }
+/* gold: the footer line, the rule under a project title, the stars, and what's about Boston College */
+[data-fx="off"] .site-footer::before, [data-fx="off"] .project-hero h1::after, [data-fx="off"] #education h2::before { background: var(--gold); }
+[data-fx="off"] .hce { border-image: none; border-left-color: var(--gold); }
+[data-fx="off"] .glance:not(.reach) li:nth-child(2)::before { background: var(--gold-d); }
+[data-fx="off"] .mw-star, [data-fx="off"] .mw-star svg { color: var(--gold-d); }
